@@ -134,7 +134,8 @@ export default async function AIToolPage({
               <ScienceTutorBox />
             )}
 
-            <section>
+            {tool.slug !== "ai-science-tutor" && (
+<section>
               <h2>
                 Start using {tool.name}
               </h2>
@@ -145,6 +146,7 @@ export default async function AIToolPage({
                 explanations, and personalized learning support.
               </p>
             </section>
+            )}
 
 
           </article>

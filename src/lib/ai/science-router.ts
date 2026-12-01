@@ -18,6 +18,7 @@ const scienceRoutes: ScienceRoute[] = [
   {
     topic: "physics",
     keywords: [
+      "density",
       "force",
       "mass",
       "acceleration",
@@ -39,7 +40,7 @@ const scienceRoutes: ScienceRoute[] = [
       "/calculators/momentum-calculator",
     ],
     guides: [
-      "/guides/newtons-law-explained",
+      "/guides/newtons-second-law-explained",
     ],
   },
 
@@ -69,6 +70,40 @@ const scienceRoutes: ScienceRoute[] = [
       "/guides/molarity-explained",
       "/guides/molality-explained",
     ],
+  },
+
+  {
+    topic: "biology",
+    keywords: [
+      "biology",
+      "dna",
+      "dna replication",
+      "genetic material",
+      "genes",
+      "genetics",
+      "cell",
+      "cells",
+      "microbiology",
+      "bacteria",
+      "virus",
+      "viruses",
+      "photosynthesis",
+      "protein",
+      "evolution",
+      "heredity",
+      "dna ki naqal",
+      "dna ki nakal",
+      "dna ki replication",
+      "kaise banti hai",
+      "ڈی این اے",
+      "جینیات",
+      "خلیہ",
+      "خلیات",
+      "بیکٹیریا",
+    ],
+    formulas: [],
+    calculators: [],
+    guides: [],
   },
 
   {

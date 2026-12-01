@@ -8,7 +8,7 @@
     "start": "node scripts/start-standalone.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:links && pnpm build && pnpm check:seo && pnpm check:performance",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:links && pnpm build && pnpm check:seo && pnpm seo:audit:rendered && pnpm check:performance",
     "check:links": "node scripts/check-internal-links.mjs",
     "check:seo": "node scripts/check-seo-routes.mjs",
     "test": "vitest run",
@@ -16,10 +16,11 @@
     "check:performance": "node scripts/check-performance-budget.mjs",
     "check:a11y": "node scripts/check-accessibility.mjs",
     "seo:audit": "node scripts/seo/audit-pages.mjs",
-    "seo:audit:live": "node scripts/seo/audit-live-site.mjs"
+    "seo:audit:live": "node scripts/seo/audit-live-site.mjs",
+    "seo:audit:rendered": "python3 scripts/seo/audit-rendered.py"
   },
   "dependencies": {
-    "next": "16.2.9",
+    "next": "16.4.6",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -30,11 +31,13 @@
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.2.9",
+    "eslint-config-next": "16.4.6",
     "playwright-core": "^1.61.1",
     "tailwindcss": "4.3.1",
     "typescript": "5.9.3",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.9",
+    "@opennextjs/cloudflare": "1.20.19",
+    "wrangler": "4.169.0"
   },
   "description": "Interactive science learning, laboratory calculations, experiment planning, and report support from ALH Science Hub.",
   "license": "UNLICENSED",
