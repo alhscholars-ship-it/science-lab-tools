@@ -369,14 +369,17 @@ function resolveCanonical(
   );
 }
 
+function hasDynamicMetadataExport(text) {
+  return /export\s+(?:async\s+)?function\s+generateMetadata/.test(
+    text,
+  );
+}
+
 function hasMetadataExport(text) {
   return (
     /export\s+const\s+metadata(?:\s*:\s*Metadata)?\s*=/.test(
       text,
-    ) ||
-    /export\s+(?:async\s+)?function\s+generateMetadata/.test(
-      text,
-    )
+    ) || hasDynamicMetadataExport(text)
   );
 }
 
@@ -531,6 +534,9 @@ const pages = walk(appDirectory)
     const ownMetadata =
       hasMetadataExport(text);
 
+    const hasDynamicMetadata =
+      !isHomepage && hasDynamicMetadataExport(text);
+
     const hasMetadata =
       ownMetadata ||
       (isHomepage &&
@@ -557,7 +563,7 @@ const pages = walk(appDirectory)
 
     const dynamicInternalLinks = countMatches(
       text,
-      /href=\{(?:calculator|resource|category|link)\.href\}/g,
+      /href=\{[^}]+\}/g,
     );
 
     const componentInternalLinks =
@@ -613,16 +619,26 @@ const pages = walk(appDirectory)
       issues.push("missing-metadata");
     }
 
+    const hasUnresolvedDynamicTitle =
+      hasDynamicMetadata &&
+      (ownTitle.includes("<") ||
+        ownTitle.includes("${") ||
+        !ownTitle);
+
     if (!title) {
       issues.push("missing-title");
-    } else if (title.length < 20) {
-      issues.push("short-title");
-    } else if (title.length > 65) {
-      issues.push("long-title");
+    } else if (!hasUnresolvedDynamicTitle) {
+      if (title.length < 20) {
+        issues.push("short-title");
+      } else if (title.length > 65) {
+        issues.push("long-title");
+      }
     }
 
     if (!description) {
-      issues.push("missing-description");
+      if (!hasDynamicMetadata) {
+        issues.push("missing-description");
+      }
     } else if (description.length < 100) {
       issues.push(
         "short-description",
@@ -633,7 +649,7 @@ const pages = walk(appDirectory)
       );
     }
 
-    if (!canonical) {
+    if (!canonical && !hasDynamicMetadata) {
       issues.push("missing-canonical");
     }
 

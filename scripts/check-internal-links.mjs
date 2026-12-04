@@ -74,6 +74,16 @@ function extractNavigationReferences(file, content) {
     }
   }
 
+  const templatePattern = /\bhref\s*=\s*\{\s*`(\/[^`]*)`\s*\}/g;
+  for (const match of content.matchAll(templatePattern)) {
+    const normalizedTemplate = match[1].replace(/\$\{[^}]+\}/g, "slug");
+    const route = normalizeInternalPath(normalizedTemplate);
+
+    if (route) {
+      references.push({ file, route, value: match[1] });
+    }
+  }
+
   return references;
 }
 
@@ -91,8 +101,35 @@ const sourceFiles = walk(sourceDirectory).filter(
 const references = sourceFiles.flatMap((file) =>
   extractNavigationReferences(file, fs.readFileSync(file, "utf8")),
 );
+function routeMatchesPattern(routePattern, candidateRoute) {
+  if (routePattern === candidateRoute) {
+    return true;
+  }
+  const regexSource =
+    "^" +
+    routePattern
+      .split("/")
+      .map((segment) =>
+        /^\[.+\]$/.test(segment)
+          ? "[^/]+"
+          : segment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+      )
+      .join("/") +
+    "$";
+  return new RegExp(regexSource).test(candidateRoute);
+}
+
+function hasMatchingRoute(routeMap, candidateRoute) {
+  for (const routePattern of routeMap.keys()) {
+    if (routeMatchesPattern(routePattern, candidateRoute)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 const brokenReferences = references.filter(
-  ({ route }) => !routes.has(route),
+  ({ route }) => !hasMatchingRoute(routes, route),
 );
 
 const orphanRoutes = [...routes.entries()]
@@ -100,7 +137,8 @@ const orphanRoutes = [...routes.entries()]
   .filter(([route, pageFile]) =>
     !references.some(
       (reference) =>
-        reference.route === route && reference.file !== pageFile,
+        reference.file !== pageFile &&
+        routeMatchesPattern(route, reference.route),
     ),
   );
 

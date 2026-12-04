@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
+import { PrintWorksheetButton } from "@/components/templates/print-worksheet-button";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo/url";
 
 const pageTitle =
-  "Experiment Planning Template - Science Lab Worksheet";
+  "Experiment Planning Template";
 
 const pageDescription =
-  "Use this experiment planning template for science projects and lab investigations. Plan research questions, hypotheses, variables, controls, materials, procedures, measurements, and results.";
+  "Use an experiment planning template for science labs. Plan questions, hypotheses, variables, controls, materials, procedures, measurements, and results.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -267,6 +268,7 @@ export default function ExperimentPlanningTemplatePage() {
               Plan a fair, repeatable, and safe scientific experiment
               before collecting measurements or observations.
             </p>
+            <PrintWorksheetButton />
           </div>
         </Container>
       </section>

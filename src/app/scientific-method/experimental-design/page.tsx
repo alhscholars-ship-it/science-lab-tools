@@ -6,10 +6,10 @@ import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo/url";
 
 const pageTitle =
-  "How to Design a Scientific Experiment - Steps & Guide";
+  "Design a Scientific Experiment Guide";
 
 const pageDescription =
-  "Learn how to design a scientific experiment step by step. Create research questions, variables, controls, procedures, measurements, and reliable tests with this complete guide.";
+  "Learn how to design a scientific experiment step by step. Define research questions, variables, controls, procedures, measurements, and reliable lab tests.";
 
 export const metadata: Metadata = {
   title: pageTitle,

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
+import { PrintWorksheetButton } from "@/components/templates/print-worksheet-button";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo/url";
 
@@ -264,6 +265,7 @@ export default function ScientificMethodWorksheetPage() {
               from the first observation through experimental
               analysis, conclusion, and reflection.
             </p>
+            <PrintWorksheetButton />
           </div>
         </Container>
       </section>

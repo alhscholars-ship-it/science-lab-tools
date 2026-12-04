@@ -6,13 +6,13 @@ import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo/url";
 
 const pageTitle =
-  "Independent, Dependent & Controlled Variables";
+  "Independent & Dependent Variables Guide";
 
 const seoTitle =
-  "Independent, Dependent & Controlled Variables - Science Experiment Guide";
+  "Experimental Variables Guide";
 
 const pageDescription =
-  "Learn independent, dependent, and controlled variables in science experiments. Understand definitions, examples, and how to design fair tests with clear explanations.";
+  "Learn independent, dependent, and controlled variables in science experiments. Understand definitions, examples, and how to design fair tests clearly.";
 
 export const metadata: Metadata = {
   title: seoTitle,

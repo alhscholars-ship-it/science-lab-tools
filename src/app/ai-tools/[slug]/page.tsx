@@ -3,9 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/container";
+import { siteConfig } from "@/config/site";
 import { ScienceTutorBox } from "@/components/ai/science-tutor-box";
 import { scienceAITools } from "@/content/ai-tools/registry";
 import { absoluteUrl } from "@/lib/seo/url";
+import {
+  createBreadcrumbSchema,
+  serializeJsonLd,
+} from "@/lib/seo/schema";
 
 type AIToolPageProps = {
   params: Promise<{
@@ -60,8 +65,41 @@ export default async function AIToolPage({
     notFound();
   }
 
+  const breadcrumbSchema = createBreadcrumbSchema({
+    parentName: "AI Tools",
+    parentPath: "/ai-tools",
+    pageName: tool.name,
+    pagePath: tool.href,
+  });
+
+  const toolSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: tool.name,
+    description: tool.description,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web",
+    url: absoluteUrl(tool.href),
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+    },
+  };
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(toolSchema),
+        }}
+      />
 
       <section className="tool-page-hero">
         <Container>
@@ -143,6 +181,11 @@ export default async function AIToolPage({
                 The interactive AI experience will be available here.
                 Future versions will include problem solving,
                 explanations, and personalized learning support.
+              </p>
+
+              <p>
+                Explore <Link href="/calculators">Science Calculators</Link> or{" "}
+                <Link href="/lab-reports">Lab Report Guides</Link> alongside this tool.
               </p>
             </section>
 

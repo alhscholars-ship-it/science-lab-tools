@@ -161,7 +161,9 @@ export function ScienceTutorBox() {
             : "Ask Tutor"}
         </button>
 
-
+        {loading && loadingMessage && (
+          <p role="status">{loadingMessage}</p>
+        )}
 
         {response && (
 

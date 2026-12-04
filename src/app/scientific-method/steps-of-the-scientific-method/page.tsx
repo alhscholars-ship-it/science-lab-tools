@@ -6,10 +6,10 @@ import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo/url";
 
 const pageTitle =
-  "Steps of the Scientific Method - Complete Guide";
+  "Steps of the Scientific Method Guide";
 
 const pageDescription =
-  "Learn the steps of the scientific method with a complete guide. Understand observation, questions, hypotheses, experiments, data analysis, conclusions, and scientific communication.";
+  "Learn the steps of the scientific method with a clear guide. Cover observation, questions, hypotheses, experiments, data analysis, and conclusions.";
 
 export const metadata: Metadata = {
   title: pageTitle,

@@ -3,6 +3,63 @@ import { NextResponse } from "next/server";
 import { buildScienceAnswer } from "@/lib/ai/answer-builder";
 import { detectScienceTopic } from "@/lib/ai/science-router";
 
+type ConversationMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
+
+function validateConversation(value: unknown): ConversationMessage[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .filter(
+      (item): item is { role: string; content: string } =>
+        typeof item === "object" &&
+        item !== null &&
+        "role" in item &&
+        "content" in item &&
+        typeof item.role === "string" &&
+        typeof item.content === "string" &&
+        (item.role === "user" || item.role === "assistant"),
+    )
+    .slice(-8)
+    .map((item) => ({
+      role: item.role as "user" | "assistant",
+      content: item.content.trim().slice(0, 1200),
+    }))
+    .filter((item) => item.content.length > 0);
+}
+
+
+function isContextualFollowUp(question: string): boolean {
+  const text = question.trim().toLowerCase();
+
+  return /^(why|how|what about|and|explain more|tell me more|give an example|can you explain|what does it mean|is it important|why is it important|how does it work|what happens next)\b/i.test(text)
+    || /^(یہ کیوں|کیسے|اس کی اہمیت|مزید سمجھائیں|اس کے بارے میں)\b/.test(text);
+}
+
+function resolveScienceRoute(
+  question: string,
+  conversation: ConversationMessage[],
+) {
+  const currentRoute = detectScienceTopic(question);
+
+  if (currentRoute.topic !== "general" || !isContextualFollowUp(question)) {
+    return currentRoute;
+  }
+
+  for (const message of [...conversation].reverse()) {
+    if (message.role !== "user") continue;
+
+    const previousRoute = detectScienceTopic(message.content);
+
+    if (previousRoute.topic !== "general") {
+      return previousRoute;
+    }
+  }
+
+  return currentRoute;
+}
 
 export async function POST(request: Request) {
 
@@ -16,6 +73,8 @@ export async function POST(request: Request) {
       typeof body.question === "string"
         ? body.question.trim()
         : "";
+
+    const conversation = validateConversation(body.conversation);
 
 
     if (!question) {
@@ -52,14 +111,14 @@ export async function POST(request: Request) {
     }
 
 
-    const route =
-      detectScienceTopic(question);
+    const route = resolveScienceRoute(question, conversation);
 
 
     const response =
-      buildScienceAnswer(
+      await buildScienceAnswer(
         question,
         route,
+        conversation,
       );
 
 

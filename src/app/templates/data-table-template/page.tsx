@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
+import { PrintWorksheetButton } from "@/components/templates/print-worksheet-button";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo/url";
 
 const pageTitle =
-  "Scientific Data Table Template - Printable Lab Data Table";
+  "Scientific Data Table Template";
 
 const pageDescription =
-  "Download and use a scientific data table template for lab experiments. Record variables, units, trials, measurements, observations, and results with a clear format.";
+  "Use a scientific data table template for lab experiments. Record variables, units, trials, measurements, observations, and results in a clean format.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -143,6 +144,7 @@ export default function ScientificDataTableTemplatePage() {
               using clear variables, units, repeated trials,
               calculated values, and anomaly notes.
             </p>
+            <PrintWorksheetButton />
           </div>
         </Container>
       </section>
