@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { InteractiveLabSuite } from "@/components/templates/interactive-lab-suite";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
 import {
@@ -283,6 +284,9 @@ export default function ScientificMethodPage() {
           </div>
         </Container>
       </section>
+          <Container className="no-print">
+        <InteractiveLabSuite defaultMode="experiment" />
+      </Container>
     </main>
   );
 }
