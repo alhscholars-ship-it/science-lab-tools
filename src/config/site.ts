@@ -47,6 +47,10 @@ export const siteConfig = {
       href: "/scientific-method",
     },
     {
+      name: "Lab Report & PDF",
+      href: "/experiment-lab",
+    },
+    {
       name: "Download Resources",
       description:
         "Use classroom-ready worksheets, data tables, and practical templates.",

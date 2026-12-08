@@ -183,338 +183,339 @@ export default function ExperimentLabSuite() {
     .filter(Boolean);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-5 print:hidden">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-            Interactive Experiment Lab &amp; PDF Sheet
-          </p>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-            Advanced Experiment Lab Builder
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Configure variables, apparatus, safety rules, trials, and export a clean PDF lab sheet.
-          </p>
-        </div>
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="border-b border-slate-800 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 print:hidden">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400">
+              Lab Report &amp; PDF Workspace
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Experiment Lab &amp; PDF Builder
+            </h1>
+            <p className="mt-2 text-sm text-slate-300">
+              Design experiments, record trial readings, compute live summary metrics, and export a clean lab report PDF.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <select
-            aria-label="Experiment Preset"
-            value={presetKey}
-            onChange={(e) => applyPreset(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800"
-          >
-            <option value="pendulum">Preset: Simple Pendulum (Physics)</option>
-            <option value="titration">Preset: Acid-Base Titration (Chemistry)</option>
-          </select>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <select
+              aria-label="Experiment Preset"
+              value={presetKey}
+              onChange={(e) => applyPreset(e.target.value)}
+              className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-100 focus:border-indigo-400 focus:outline-none"
+            >
+              <option value="pendulum">Preset: Simple Pendulum (Physics)</option>
+              <option value="titration">Preset: Acid-Base Titration (Chemistry)</option>
+            </select>
 
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
-          >
-            Save / Download PDF
-          </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400"
+            >
+              Save / Download PDF
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Editor Controls (Hidden when printing PDF) */}
-      <div className="grid gap-6 lg:grid-cols-2 print:hidden">
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900">1. Experiment Design &amp; Variables</h2>
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8">
+        <div className="grid gap-6 lg:grid-cols-2 print:hidden">
+          <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/90 p-5">
+            <h2 className="text-base font-semibold text-white">1. Experiment Design &amp; Variables</h2>
 
-          <label className="block text-sm font-medium text-slate-700">
-            Experiment Title
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </label>
-
-          <div className="grid grid-cols-2 gap-3">
-            <label className="block text-sm font-medium text-slate-700">
-              Subject
+            <label className="block text-sm font-medium text-slate-300">
+              Experiment Title
               <input
                 type="text"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
               />
             </label>
-            <label className="block text-sm font-medium text-slate-700">
-              Level
+
+            <div className="grid grid-cols-2 gap-3">
+              <label className="block text-sm font-medium text-slate-300">
+                Subject
+                <input
+                  type="text"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+                />
+              </label>
+              <label className="block text-sm font-medium text-slate-300">
+                Level
+                <input
+                  type="text"
+                  value={level}
+                  onChange={(e) => setLevel(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+                />
+              </label>
+            </div>
+
+            <label className="block text-sm font-medium text-slate-300">
+              Hypothesis
+              <textarea
+                rows={3}
+                value={hypothesis}
+                onChange={(e) => setHypothesis(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+              />
+            </label>
+
+            <div className="grid grid-cols-2 gap-3">
+              <label className="block text-sm font-medium text-slate-300">
+                Independent Variable
+                <input
+                  type="text"
+                  value={independentVar}
+                  onChange={(e) => setIndependentVar(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+                />
+              </label>
+              <label className="block text-sm font-medium text-slate-300">
+                Dependent Variable
+                <input
+                  type="text"
+                  value={dependentVar}
+                  onChange={(e) => setDependentVar(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+                />
+              </label>
+            </div>
+
+            <label className="block text-sm font-medium text-slate-300">
+              Controlled Variables
               <input
                 type="text"
-                value={level}
-                onChange={(e) => setLevel(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                value={controlledVars}
+                onChange={(e) => setControlledVars(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
               />
             </label>
           </div>
 
-          <label className="block text-sm font-medium text-slate-700">
-            Hypothesis
-            <textarea
-              rows={3}
-              value={hypothesis}
-              onChange={(e) => setHypothesis(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </label>
+          <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/90 p-5">
+            <h2 className="text-base font-semibold text-white">2. Apparatus, Safety &amp; Steps</h2>
 
-          <div className="grid grid-cols-2 gap-3">
-            <label className="block text-sm font-medium text-slate-700">
-              Independent Variable
-              <input
-                type="text"
-                value={independentVar}
-                onChange={(e) => setIndependentVar(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            <label className="block text-sm font-medium text-slate-300">
+              Apparatus (one item per line)
+              <textarea
+                rows={3}
+                value={apparatusText}
+                onChange={(e) => setApparatusText(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
               />
             </label>
-            <label className="block text-sm font-medium text-slate-700">
-              Dependent Variable
-              <input
-                type="text"
-                value={dependentVar}
-                onChange={(e) => setDependentVar(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+
+            <label className="block text-sm font-medium text-slate-300">
+              Safety Precautions (one item per line)
+              <textarea
+                rows={2}
+                value={safetyText}
+                onChange={(e) => setSafetyText(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+              />
+            </label>
+
+            <label className="block text-sm font-medium text-slate-300">
+              Procedure Steps (one step per line)
+              <textarea
+                rows={4}
+                value={procedureText}
+                onChange={(e) => setProcedureText(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
+              />
+            </label>
+
+            <label className="block text-sm font-medium text-slate-300">
+              Conclusion &amp; Error Evaluation
+              <textarea
+                rows={2}
+                value={conclusion}
+                onChange={(e) => setConclusion(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
               />
             </label>
           </div>
-
-          <label className="block text-sm font-medium text-slate-700">
-            Controlled Variables
-            <input
-              type="text"
-              value={controlledVars}
-              onChange={(e) => setControlledVars(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </label>
         </div>
 
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900">2. Apparatus, Safety &amp; Steps</h2>
+        <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/90 p-5 print:hidden">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-semibold text-white">3. Observation &amp; Trial Readings</h2>
+            <button
+              type="button"
+              onClick={addTrial}
+              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-slate-100 hover:bg-slate-800"
+            >
+              + Add Trial Row
+            </button>
+          </div>
 
-          <label className="block text-sm font-medium text-slate-700">
-            Apparatus (one item per line)
-            <textarea
-              rows={3}
-              value={apparatusText}
-              onChange={(e) => setApparatusText(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </label>
-
-          <label className="block text-sm font-medium text-slate-700">
-            Safety Precautions (one item per line)
-            <textarea
-              rows={2}
-              value={safetyText}
-              onChange={(e) => setSafetyText(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </label>
-
-          <label className="block text-sm font-medium text-slate-700">
-            Procedure Steps (one step per line)
-            <textarea
-              rows={4}
-              value={procedureText}
-              onChange={(e) => setProcedureText(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </label>
-
-          <label className="block text-sm font-medium text-slate-700">
-            Conclusion &amp; Error Evaluation
-            <textarea
-              rows={2}
-              value={conclusion}
-              onChange={(e) => setConclusion(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </label>
-        </div>
-      </div>
-
-      {/* Observation Table Editor */}
-      <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm print:hidden">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-slate-900">3. Observation &amp; Trial Readings</h2>
-          <button
-            type="button"
-            onClick={addTrial}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
-          >
-            + Add Trial Row
-          </button>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b bg-slate-50 text-slate-700">
-                <th className="p-2">Trial</th>
-                <th className="p-2">{independentVar}</th>
-                <th className="p-2">{dependentVar}</th>
-                <th className="p-2 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {trials.map((row) => (
-                <tr key={row.id} className="border-b">
-                  <td className="p-2">
-                    <input
-                      type="text"
-                      value={row.label}
-                      onChange={(e) => updateTrial(row.id, "label", e.target.value)}
-                      className="w-28 rounded border border-slate-300 px-2 py-1"
-                    />
-                  </td>
-                  <td className="p-2">
-                    <input
-                      type="number"
-                      step="any"
-                      value={row.independentValue}
-                      onChange={(e) => updateTrial(row.id, "independentValue", e.target.value)}
-                      className="w-36 rounded border border-slate-300 px-2 py-1"
-                    />
-                  </td>
-                  <td className="p-2">
-                    <input
-                      type="number"
-                      step="any"
-                      value={row.dependentValue}
-                      onChange={(e) => updateTrial(row.id, "dependentValue", e.target.value)}
-                      className="w-36 rounded border border-slate-300 px-2 py-1"
-                    />
-                  </td>
-                  <td className="p-2 text-right">
-                    <button
-                      type="button"
-                      onClick={() => removeTrial(row.id)}
-                      className="text-xs font-medium text-rose-600 hover:underline"
-                    >
-                      Remove
-                    </button>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-800 bg-slate-950 text-slate-300">
+                  <th className="p-2">Trial</th>
+                  <th className="p-2">{independentVar}</th>
+                  <th className="p-2">{dependentVar}</th>
+                  <th className="p-2 text-right">Action</th>
                 </tr>
+              </thead>
+              <tbody>
+                {trials.map((row) => (
+                  <tr key={row.id} className="border-b border-slate-800/70">
+                    <td className="p-2">
+                      <input
+                        type="text"
+                        value={row.label}
+                        onChange={(e) => updateTrial(row.id, "label", e.target.value)}
+                        className="w-28 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-white"
+                      />
+                    </td>
+                    <td className="p-2">
+                      <input
+                        type="number"
+                        step="any"
+                        value={row.independentValue}
+                        onChange={(e) => updateTrial(row.id, "independentValue", e.target.value)}
+                        className="w-36 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-white"
+                      />
+                    </td>
+                    <td className="p-2">
+                      <input
+                        type="number"
+                        step="any"
+                        value={row.dependentValue}
+                        onChange={(e) => updateTrial(row.id, "dependentValue", e.target.value)}
+                        className="w-36 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-white"
+                      />
+                    </td>
+                    <td className="p-2 text-right">
+                      <button
+                        type="button"
+                        onClick={() => removeTrial(row.id)}
+                        className="text-xs font-medium text-rose-400 hover:underline"
+                      >
+                        Remove
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <section className="space-y-5 rounded-2xl border border-slate-700 bg-white p-8 text-slate-900 shadow-lg">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-4">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {subject} • {level}
+              </span>
+              <h2 className="text-2xl font-bold">{title}</h2>
+            </div>
+            <span className="text-xs text-slate-500">ScienceCalcHub — Lab Report &amp; PDF</span>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Hypothesis</h3>
+              <p className="mt-1 text-sm leading-relaxed">{hypothesis}</p>
+            </div>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Variables</h3>
+              <ul className="mt-1 space-y-1 text-sm">
+                <li>
+                  <strong>Independent:</strong> {independentVar}
+                </li>
+                <li>
+                  <strong>Dependent:</strong> {dependentVar}
+                </li>
+                <li>
+                  <strong>Controlled:</strong> {controlledVars}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Apparatus</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
+                {apparatusList.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Safety Notes</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
+                {safetyList.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Procedure</h3>
+            <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm">
+              {procedureList.map((step, idx) => (
+                <li key={idx}>{step}</li>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Live Printable PDF Lab Sheet Preview */}
-      <section className="space-y-5 rounded-2xl border border-slate-300 bg-white p-8 text-slate-900 shadow-sm">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-4">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              {subject} • {level}
-            </span>
-            <h2 className="text-2xl font-bold">{title}</h2>
+            </ol>
           </div>
-          <span className="text-xs text-slate-500">ALH Science Hub — Printable Lab Sheet</span>
-        </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Hypothesis</h3>
-            <p className="mt-1 text-sm leading-relaxed">{hypothesis}</p>
-          </div>
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Variables</h3>
-            <ul className="mt-1 space-y-1 text-sm">
-              <li>
-                <strong>Independent:</strong> {independentVar}
-              </li>
-              <li>
-                <strong>Dependent:</strong> {dependentVar}
-              </li>
-              <li>
-                <strong>Controlled:</strong> {controlledVars}
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Apparatus</h3>
-            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
-              {apparatusList.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Safety Notes</h3>
-            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
-              {safetyList.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Procedure</h3>
-          <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm">
-            {procedureList.map((step, idx) => (
-              <li key={idx}>{step}</li>
-            ))}
-          </ol>
-        </div>
-
-        <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Recorded Trials &amp; Summary
-          </h3>
-          <div className="mt-2 grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-3 text-xs sm:grid-cols-4">
-            <div>
-              <span className="text-slate-500">Mean ({dependentVar}):</span>{" "}
-              <strong>{stats.meanY}</strong>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Recorded Trials &amp; Summary
+            </h3>
+            <div className="mt-2 grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-3 text-xs sm:grid-cols-4">
+              <div>
+                <span className="text-slate-500">Mean ({dependentVar}):</span>{" "}
+                <strong>{stats.meanY}</strong>
+              </div>
+              <div>
+                <span className="text-slate-500">Min:</span> <strong>{stats.minY}</strong>
+              </div>
+              <div>
+                <span className="text-slate-500">Max:</span> <strong>{stats.maxY}</strong>
+              </div>
+              <div>
+                <span className="text-slate-500">Range:</span> <strong>{stats.spanY}</strong>
+              </div>
             </div>
-            <div>
-              <span className="text-slate-500">Min:</span> <strong>{stats.minY}</strong>
-            </div>
-            <div>
-              <span className="text-slate-500">Max:</span> <strong>{stats.maxY}</strong>
-            </div>
-            <div>
-              <span className="text-slate-500">Range:</span> <strong>{stats.spanY}</strong>
-            </div>
-          </div>
 
-          <table className="mt-3 w-full border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-300 text-slate-700">
-                <th className="py-1.5 pr-3">Trial</th>
-                <th className="py-1.5 pr-3">{independentVar}</th>
-                <th className="py-1.5 pr-3">{dependentVar}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {trials.map((row) => (
-                <tr key={row.id} className="border-b border-slate-200">
-                  <td className="py-1.5 pr-3">{row.label}</td>
-                  <td className="py-1.5 pr-3">{row.independentValue}</td>
-                  <td className="py-1.5 pr-3">{row.dependentValue}</td>
+            <table className="mt-3 w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-300 text-slate-700">
+                  <th className="py-1.5 pr-3">Trial</th>
+                  <th className="py-1.5 pr-3">{independentVar}</th>
+                  <th className="py-1.5 pr-3">{dependentVar}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {trials.map((row) => (
+                  <tr key={row.id} className="border-b border-slate-200">
+                    <td className="py-1.5 pr-3">{row.label}</td>
+                    <td className="py-1.5 pr-3">{row.independentValue}</td>
+                    <td className="py-1.5 pr-3">{row.dependentValue}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-        <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Conclusion</h3>
-          <p className="mt-1 text-sm leading-relaxed">{conclusion}</p>
-        </div>
-      </section>
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Conclusion</h3>
+            <p className="mt-1 text-sm leading-relaxed">{conclusion}</p>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
