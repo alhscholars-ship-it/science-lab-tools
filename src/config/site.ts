@@ -48,6 +48,8 @@ export const siteConfig = {
     },
     {
       name: "Lab Report & PDF",
+      description:
+        "Build structured experiments, log trial readings, and export a printable PDF lab sheet.",
       href: "/experiment-lab",
     },
     {
