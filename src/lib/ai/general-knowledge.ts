@@ -9,6 +9,84 @@ export type GeneralKnowledgeEntry = {
 export const generalKnowledgeEntries: GeneralKnowledgeEntry[] = [
   {
     keywords: [
+      "changez khan",
+      "chengiz khan",
+      "genghis khan",
+      "changez",
+      "temujin",
+      "mongol empire",
+    ],
+    title: "Changez Khan (Genghis Khan)",
+    category: "World History",
+    explanation:
+      "Changez Khan (Genghis Khan, c. 1162–1227), born Temujin, united nomadic Mongol tribes in Northeast Asia and founded the Mongol Empire, which grew into one of the largest contiguous land empires in history.",
+    romanUrduExplanation:
+      "Changez Khan (Genghis Khan, taqreeban 1162–1227), jin ka asal naam Temujin tha, ne khana-badosh Mongol qabail ko muttahid kar ke Mongol Empire ki bunyad rakhi, jo tareekh ki sab se bari barri-azami saltanaton mein se aik bani.",
+  },
+  {
+    keywords: [
+      "bruce lee",
+      "brucelee",
+      "bruce",
+      "jeet kune do",
+      "martial artist",
+    ],
+    title: "Bruce Lee",
+    category: "Martial Arts & Cinema",
+    explanation:
+      "Bruce Lee (1940–1973) was a martial artist, actor, and philosopher who popularized martial arts in global cinema and founded Jeet Kune Do, emphasizing adaptability, speed, and practical movement.",
+    romanUrduExplanation:
+      "Bruce Lee (1940–1973) aik mashhoor martial artist, adaakar, aur falsafi thay, jinhon ne martial arts ko duniya bhar ki cinema mein maqbool banaya aur Jeet Kune Do ka tareeqa mutaarif karwaya.",
+  },
+  {
+    keywords: [
+      "newton laws",
+      "newton ka law",
+      "newton ka qanoon",
+      "newtons law",
+      "law of motion",
+      "harkat ka qanoon",
+      "f = ma",
+    ],
+    title: "Newton's Laws of Motion",
+    category: "Physics",
+    explanation:
+      "Newton's three laws of motion describe how forces affect object movement: (1) inertia—an object stays at rest or constant velocity unless acted on by a net force; (2) F = ma—acceleration is directly proportional to net force and inversely proportional to mass; (3) action and reaction are equal and opposite.",
+    romanUrduExplanation:
+      "Newton ke harkat ke teen qanoon batatay hain ke force se jism ki harkat kaise badalti hai: (1) Inertia—jism tab tak apni halat mein rehta hai jab tak koi net force na lage; (2) F = ma—acceleration force ke mutanasib aur mass ke ulat hota hai; (3) Har amal (action) ka barabar aur mukhalif rad-e-amal (reaction) hota hai.",
+  },
+  {
+    keywords: [
+      "python",
+      "python language",
+      "python kya hai",
+      "python kia hai",
+      "python programming",
+    ],
+    title: "Python Programming Language",
+    category: "Computer Science & Coding",
+    explanation:
+      "Python is a high-level, readable programming language widely used for automation, scripting, backend APIs, data analysis, scientific computing, and artificial intelligence.",
+    romanUrduExplanation:
+      "Python aik aasan aur taqatwar programming language hai jo automation, scripts, web/backend tools, data analysis, aur AI/ML mein bohat istemal hoti hai.",
+  },
+  {
+    keywords: [
+      "html",
+      "css",
+      "web development",
+      "website kaise banti hai",
+      "frontend",
+    ],
+    title: "HTML, CSS & Web Fundamentals",
+    category: "Computer Science & Coding",
+    explanation:
+      "HTML structures web page content, CSS controls visual styling and responsive layout, and JavaScript adds interactive behavior in the browser.",
+    romanUrduExplanation:
+      "HTML web page ka dhancha (structure) banata hai, CSS design aur responsive layout set karta hai, aur JavaScript page mein interactivity laata hai.",
+  },
+  {
+    keywords: [
       "history of islam",
       "islamic history",
       "islam ki tareekh",
@@ -132,6 +210,11 @@ export const generalKnowledgeEntries: GeneralKnowledgeEntry[] = [
   {
     keywords: [
       "richest person",
+      "amer",
+      "ameer",
+      "sab se ameer",
+      "dunye",
+      "duniya ka sab se ameer",
       "richest man",
       "wealthiest person",
       "billionaire",

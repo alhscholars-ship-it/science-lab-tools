@@ -1,4 +1,5 @@
 import type { ScienceRoute } from "./science-router";
+import { researchAndLearnFromWeb } from "./sections/live-web-researcher";
 import { detectCalculator } from "./calculator-detector";
 import { extractValues } from "./value-extractor";
 import { calculateScience } from "./calculation-engine";
@@ -136,13 +137,13 @@ function formatGeneralMatchesRomanUrdu(
   return base;
 }
 
-function buildEnglishExplanation(
+async function buildEnglishExplanation(
   question: string,
   knowledge: ReturnType<typeof retrieveScienceKnowledge>["knowledge"],
   generalMatches: GeneralKnowledgeEntry[],
   calculation: ReturnType<typeof calculateScience>,
   previousAssistantAnswer?: string,
-): string {
+): Promise<string> {
   const isFollowUp =
     /^(why|how|what about|and|explain more|tell me more|give an example|can you explain|what does it mean|how does it work)\b/i.test(
       question.trim(),
@@ -170,20 +171,20 @@ function buildEnglishExplanation(
   }
 
   if (parts.length === 0) {
-    return synthesizeAllInOneFallback(question, false);
+    return await resolveWithWebOrFallback(question, false);
   }
 
   return parts.join("\n\n");
 }
 
-function buildRomanUrduExplanation(
+async function buildRomanUrduExplanation(
   question: string,
   knowledge: ReturnType<typeof retrieveScienceKnowledge>["knowledge"],
   previousKnowledge: ReturnType<typeof retrieveScienceKnowledge>["knowledge"],
   generalMatches: GeneralKnowledgeEntry[],
   calculation: ReturnType<typeof calculateScience>,
   previousAssistantAnswer?: string,
-): string {
+): Promise<string> {
   const targetKnowledge = knowledge ?? previousKnowledge ?? null;
 
   if (targetKnowledge?.romanUrduExplanation) {
@@ -220,7 +221,15 @@ function buildRomanUrduExplanation(
     }
   }
 
-  return synthesizeAllInOneFallback(question, true);
+  return await resolveWithWebOrFallback(question, true);
+}
+
+async function resolveWithWebOrFallback(question: string, useRomanUrdu: boolean): Promise<string> {
+  const researched = await researchAndLearnFromWeb(question, useRomanUrdu);
+  if (researched?.explanation) {
+    return researched.explanation;
+  }
+  return synthesizeAllInOneFallback(question, useRomanUrdu);
 }
 
 export async function buildScienceAnswer(
@@ -280,7 +289,7 @@ export async function buildScienceAnswer(
     .find((item) => item?.romanUrduExplanation);
 
   if (languageSwitchRequest) {
-    const ruSwitchText = buildRomanUrduExplanation(
+    const ruSwitchText = await buildRomanUrduExplanation(
       question,
       knowledge,
       previousKnowledge ?? null,
@@ -309,7 +318,7 @@ export async function buildScienceAnswer(
   }
 
   const explanation = useRomanUrdu
-    ? buildRomanUrduExplanation(
+    ? await buildRomanUrduExplanation(
         question,
         knowledge,
         null,
@@ -317,7 +326,7 @@ export async function buildScienceAnswer(
         calculation,
         previousAssistantAnswer,
       )
-    : buildEnglishExplanation(
+    : await buildEnglishExplanation(
         question,
         knowledge,
         generalMatches,
