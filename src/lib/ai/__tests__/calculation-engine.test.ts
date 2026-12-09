@@ -47,7 +47,7 @@ describe("Science AI calculation intent", () => {
 
 import { describe, expect, it } from "vitest";
 
-import { calculateScience } from "../calculation-engine";
+import { calculateScience, calculateScienceWithSteps } from "../calculation-engine";
 import { extractValues } from "../value-extractor";
 
 
@@ -231,5 +231,32 @@ describe("Science AI force calculations", () => {
     );
 
     expect(calculateScience("chemistry", values)).toBeNull();
+  });
+});
+
+describe("Science AI molarity and step-by-step calculations", () => {
+  it("calculates molarity when volume is given in milliliters", () => {
+    const question = "Calculate molarity for 0.5 mol solute in 250 mL solution";
+    const values = extractValues(question);
+
+    expect(calculateScience("chemistry", values, question)).toEqual({
+      name: "Molarity Calculation",
+      result: "M = n / V = 0.5 / 0.25 = 2 mol/L",
+    });
+  });
+
+  it("returns step-by-step working via calculateScienceWithSteps", () => {
+    const question = "Calculate speed for distance 100 m and time 20 s";
+    const values = extractValues(question);
+
+    expect(calculateScienceWithSteps("physics", values, question)).toEqual({
+      name: "Speed Calculation",
+      result: "v = d / t = 100 / 20 = 5 m/s",
+      steps: [
+        "Formula: v = d / t",
+        "Given: d = 100 m, t = 20 s",
+        "Compute: 100 / 20 = 5 m/s",
+      ],
+    });
   });
 });

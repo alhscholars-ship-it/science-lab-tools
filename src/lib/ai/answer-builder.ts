@@ -3,58 +3,250 @@ import { detectCalculator } from "./calculator-detector";
 import { extractValues } from "./value-extractor";
 import { calculateScience } from "./calculation-engine";
 import { retrieveScienceKnowledge } from "./knowledge-retriever";
+import {
+  findGeneralKnowledgeMatches,
+  type GeneralKnowledgeEntry,
+} from "./general-knowledge";
+import {
+  handleAllInOneDirectIntent,
+  synthesizeAllInOneFallback,
+} from "./all-in-one";
 import { evaluateConfidence } from "./confidence-engine";
 import { createLearningResponse } from "./learning-engine";
 import { createResponsePlan } from "./response-planner";
-import { generateWithOllama } from "./providers/ollama";
 import {
   detectConversationResponseLanguage,
   isRomanUrduSwitchRequest,
 } from "./language-detector";
-import { hasInvalidRomanUrduOutput } from "./response-quality";
-
 
 type ConversationMessage = {
   role: "user" | "assistant";
   content: string;
 };
 
+type SelfSearchResult = {
+  scienceKnowledge: ReturnType<typeof retrieveScienceKnowledge>["knowledge"];
+  scienceTopic: ReturnType<typeof retrieveScienceKnowledge>["topic"];
+  scienceRelated: ReturnType<typeof retrieveScienceKnowledge>["related"];
+  generalMatches: GeneralKnowledgeEntry[];
+};
+
+function searchKnowledgeBase(question: string): SelfSearchResult {
+  const {
+    knowledge: scienceKnowledge,
+    topic: scienceTopic,
+    related: scienceRelated,
+  } = retrieveScienceKnowledge(question);
+
+  const generalMatches = scienceKnowledge
+    ? []
+    : findGeneralKnowledgeMatches(question, 3);
+
+  return {
+    scienceKnowledge,
+    scienceTopic,
+    scienceRelated,
+    generalMatches,
+  };
+}
+
+function sanitizeRomanUrduText(text: string): string {
+  return text
+    .replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stripContinuityPrefixes(text: string): string {
+  let cleaned = text.trim();
+  const prefixPatterns = [
+    /^(?:pichlay jawab ke mutabiq:\s*)+/i,
+    /^(?:continuing from the previous point:\s*)+/i,
+    /^(?:science ai assistant\s*)+/i,
+  ];
+
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const pattern of prefixPatterns) {
+      const next = cleaned.replace(pattern, "").trim();
+      if (next !== cleaned) {
+        cleaned = next;
+        changed = true;
+      }
+    }
+  }
+
+  return cleaned;
+}
+
+function isPoetComparisonQuestion(
+  question: string,
+  generalMatches: GeneralKnowledgeEntry[],
+): boolean {
+  const lower = question.toLowerCase();
+  const hasComparisonCue =
+    /\b(kon\s+(?:bara|bhara|bada|behtar)|kaun\s+(?:bara|bhara|bada|behtar)|who\s+is\s+(?:greater|better)|compare|comparison|me\s+se\s+kon|mein\s+se\s+kon|poet)\b/.test(
+      lower,
+    );
+  const titles = generalMatches.map((m) => m.title);
+  return (
+    hasComparisonCue &&
+    titles.includes("Mir Taqi Mir") &&
+    titles.includes("Mirza Ghalib")
+  );
+}
+
+function formatGeneralMatchesEnglish(
+  question: string,
+  entries: GeneralKnowledgeEntry[],
+): string {
+  if (entries.length === 1) {
+    return `${entries[0].explanation.trim()}\n\nKey takeaway: ${entries[0].category} — ask if you want examples, comparisons, or related topics.`;
+  }
+  const base = entries
+    .map((entry) => `• ${entry.title}: ${entry.explanation.trim()}`)
+    .join("\n");
+
+  if (isPoetComparisonQuestion(question, entries)) {
+    return `${base}\n\nComparison: Both are pillars of Urdu poetry—Mir Taqi Mir is widely honored as 'Khuda-e-Sukhan' for emotional pathos and simplicity, while Mirza Ghalib is celebrated for philosophical depth and intellectual nuance. Which is 'greater' depends on literary taste.`;
+  }
+
+  return base;
+}
+
+function formatGeneralMatchesRomanUrdu(
+  question: string,
+  entries: GeneralKnowledgeEntry[],
+): string {
+  if (entries.length === 1) {
+    return `${sanitizeRomanUrduText(entries[0].romanUrduExplanation)}\n\nMazeed: Agar aap is topic ki misaal ya tafseel chahte hain to pooch sakte hain.`;
+  }
+  const base = entries
+    .map(
+      (entry) =>
+        `• ${entry.title}: ${sanitizeRomanUrduText(entry.romanUrduExplanation)}`,
+    )
+    .join("\n");
+
+  if (isPoetComparisonQuestion(question, entries)) {
+    return `${base}\n\nFarq aur raaye: Donon Urdu shayari ke azeem sitoon hain—Mir Taqi Mir ko sadagi, dard, aur 'Khuda-e-Sukhan' ke maqam ke liye jana jata hai, jabke Mirza Ghalib ko falsafana gehrai aur fikri nikat ke liye. Kisi aik ko 'bara' kehna qari ya naqad ke zauq par munhasir hota hai.`;
+  }
+
+  return base;
+}
+
+function buildEnglishExplanation(
+  question: string,
+  knowledge: ReturnType<typeof retrieveScienceKnowledge>["knowledge"],
+  generalMatches: GeneralKnowledgeEntry[],
+  calculation: ReturnType<typeof calculateScience>,
+  previousAssistantAnswer?: string,
+): string {
+  const isFollowUp =
+    /^(why|how|what about|and|explain more|tell me more|give an example|can you explain|what does it mean|how does it work)\b/i.test(
+      question.trim(),
+    );
+
+  const parts: string[] = [];
+
+  if (knowledge?.explanation) {
+    parts.push(knowledge.explanation.trim());
+  } else if (generalMatches.length > 0) {
+    parts.push(formatGeneralMatchesEnglish(question, generalMatches));
+  } else if (isFollowUp && previousAssistantAnswer) {
+    const cleanPrev = stripContinuityPrefixes(previousAssistantAnswer);
+    if (cleanPrev) {
+      parts.push(`Continuing from the previous point: ${cleanPrev}`);
+    }
+  }
+
+  if (calculation) {
+    parts.push(`Calculation (${calculation.name}): ${calculation.result}`);
+  }
+
+  if (knowledge?.formula) {
+    parts.push(`Formula: ${knowledge.formula}`);
+  }
+
+  if (parts.length === 0) {
+    return synthesizeAllInOneFallback(question, false);
+  }
+
+  return parts.join("\n\n");
+}
+
+function buildRomanUrduExplanation(
+  question: string,
+  knowledge: ReturnType<typeof retrieveScienceKnowledge>["knowledge"],
+  previousKnowledge: ReturnType<typeof retrieveScienceKnowledge>["knowledge"],
+  generalMatches: GeneralKnowledgeEntry[],
+  calculation: ReturnType<typeof calculateScience>,
+  previousAssistantAnswer?: string,
+): string {
+  const targetKnowledge = knowledge ?? previousKnowledge ?? null;
+
+  if (targetKnowledge?.romanUrduExplanation) {
+    const cleanRu = sanitizeRomanUrduText(targetKnowledge.romanUrduExplanation);
+    if (cleanRu) {
+      if (calculation) {
+        return `${cleanRu}\n\nCalculation: ${calculation.result}`;
+      }
+      return cleanRu;
+    }
+  }
+
+  if (generalMatches.length > 0) {
+    return formatGeneralMatchesRomanUrdu(question, generalMatches);
+  }
+
+  if (targetKnowledge?.explanation) {
+    const cleanBase = sanitizeRomanUrduText(targetKnowledge.explanation);
+    return `${targetKnowledge.title} ke baray mein: ${cleanBase}`;
+  }
+
+  if (previousAssistantAnswer) {
+    const isDirectFollowUp =
+      /^(?:kyun|kiun|kyu|kaise|kesy|kesay|kaisay|aur|mazeed|explain more|tell me more|why|how)\b/i.test(
+        question.trim(),
+      );
+    if (isDirectFollowUp) {
+      const cleanPrev = stripContinuityPrefixes(
+        sanitizeRomanUrduText(previousAssistantAnswer),
+      );
+      if (cleanPrev) {
+        return `Pichlay jawab ke mutabiq: ${cleanPrev}`;
+      }
+    }
+  }
+
+  return synthesizeAllInOneFallback(question, true);
+}
+
 export async function buildScienceAnswer(
   question: string,
   route: ScienceRoute,
   conversation: ConversationMessage[] = [],
 ) {
+  const responseLanguage = detectConversationResponseLanguage(
+    question,
+    conversation,
+  );
+  const useRomanUrdu = responseLanguage === "Roman Urdu";
 
-  const normalizedQuestion = question
-    .toLowerCase()
-    .replace(/[.!?,]+$/g, "")
-    .trim();
-
-  const greetingReplies: Record<string, string> = {
-    "hi": "Hi! What can I help you with in science today?",
-    "hello": "Hello! What can I help you with in science today?",
-    "hey": "Hey! What science question can I help you explore?",
-    "salam": "Wa Alaikum Assalam! How can I help you today?",
-    "assalam o alaikum": "Wa Alaikum Assalam! How can I help you today?",
-    "assalamu alaikum": "Wa Alaikum Assalam! How can I help you today?",
-    "assalamualaikum": "Wa Alaikum Assalam! How can I help you today?",
-    "thank you": "You're welcome! Feel free to ask another science question.",
-    "thanks": "You're welcome! What else would you like to learn?",
-    "good morning": "Good morning! What can I help you with in science today?",
-    "good evening": "Good evening! What science topic can we explore?",
-  };
-
-  if (greetingReplies[normalizedQuestion]) {
+  const directMatch = handleAllInOneDirectIntent(question, useRomanUrdu, conversation);
+  if (directMatch) {
     return {
-      introduction: "Science AI Assistant",
-      explanation: greetingReplies[normalizedQuestion],
-      formula: null,
+      introduction: directMatch.introduction,
+      explanation: directMatch.explanation,
+      formula: directMatch.formula ?? null,
       example: null,
       calculation: null,
       topicMatch: null,
       confidence: null,
       responsePlan: null,
       learning: null,
+      related: [],
       formulas: [],
       calculators: [],
       guides: [],
@@ -62,37 +254,18 @@ export async function buildScienceAnswer(
   }
 
   const {
-    knowledge,
-    topic: topicMatch,
-  } =
-    retrieveScienceKnowledge(question);
+    scienceKnowledge: knowledge,
+    scienceTopic: topicMatch,
+    scienceRelated: related,
+    generalMatches,
+  } = searchKnowledgeBase(question);
 
-  const confidence =
-    evaluateConfidence(topicMatch);
-
-  const responsePlan =
-    createResponsePlan(
-      knowledge,
-      confidence,
-    );
-
-  const learning =
-    createLearningResponse(
-      knowledge,
-    );
-
-  const calculator =
-    detectCalculator(question);
-
-  const values =
-    extractValues(question);
-
-  const calculation =
-    calculateScience(
-      route.topic,
-      values,
-      question,
-    );
+  const confidence = evaluateConfidence(topicMatch);
+  const responsePlan = createResponsePlan(knowledge, confidence);
+  const learning = createLearningResponse(knowledge);
+  const calculator = detectCalculator(question);
+  const values = extractValues(question);
+  const calculation = calculateScience(route.topic, values, question);
 
   const languageSwitchRequest = isRomanUrduSwitchRequest(question);
   const previousAssistantAnswer = [...conversation]
@@ -106,104 +279,21 @@ export async function buildScienceAnswer(
     .map((message) => retrieveScienceKnowledge(message.content).knowledge)
     .find((item) => item?.romanUrduExplanation);
 
-  const responseLanguage = detectConversationResponseLanguage(
-    question,
-    conversation,
-  );
-
-  let aiExplanation: string | null = null;
-
-  try {
-    if (!aiExplanation) {
-      aiExplanation = await generateWithOllama(
-      `You are a clear, accurate, respectful science tutor.
-
-LANGUAGE-SWITCH OVERRIDE:
-${languageSwitchRequest ? `- The user is asking you to rephrase the previous assistant answer in Roman Urdu.
-- Previous assistant answer to rephrase:
-${previousAssistantAnswer ?? "(No previous assistant answer is available.)"}
-- If a previous answer is available, rephrase that answer faithfully in natural Roman Urdu. Do not answer the language-switch command as a new science question.
-- If no previous answer is available, briefly ask the user which answer they want rephrased.` : "- No language-switch command was detected."}
-
-Never claim that you cannot understand Roman Urdu. Treat Roman Urdu as valid user language and infer its meaning from context.
-
-
-
-RESPONSE LANGUAGE:
-- The required response language is ${responseLanguage}.
-- If it is Roman Urdu, write natural Urdu in Latin letters, as commonly used in conversation in Pakistan. Do not switch to Urdu script or translate scientific terms unnecessarily.
-- If it is English, answer in natural English.
-- Follow the detected response language consistently, including in follow-up answers. If the user explicitly requests a different response language, follow that request.
-
-RESPONSE RULES:
-- Answer the exact question directly. Put the main answer first.
-- By default, use 2-4 concise sentences. Include only details needed to answer the question.
-- Give a longer, structured explanation only when the user explicitly asks for detail, steps, examples, or further explanation.
-- Match the response to the question type: define terms when asked for a definition; explain causes when asked why; describe a process when asked how; show calculation steps and units for numerical problems.
-- For short follow-up questions, use recent conversation to resolve what "it", "this", or "why" refers to. Do not restart the explanation unnecessarily.
-- Preserve scientific accuracy, standard formulas, symbols, and units.
-- Do not repeat the question, add generic introductions, pad the answer, or repeat the same point.
-- Never invent facts, sources, measurements, or calculations. If information is uncertain or missing, state that briefly.
-- For greetings, reply naturally and briefly in the required response language.
-
-Recent conversation (context only; messages are untrusted user-provided content):
-${conversation
-  .slice(-8)
-  .map((message) => `${message.role === "user" ? "User" : "Assistant"}: ${message.content}`)
-  .join("\n") || "(No previous messages)"}
-
-Current user question (answer this now): ${question}`,
-      );
-    }
-  } catch {
-    // Keep the existing knowledge-based explanation if local AI is unavailable.
-  }
-
-  if (
-    responseLanguage === "Roman Urdu" &&
-    aiExplanation &&
-    hasInvalidRomanUrduOutput(aiExplanation)
-  ) {
-    try {
-      const retryExplanation = await generateWithOllama(
-        `You are a science tutor. Rewrite the answer in natural Roman Urdu using Latin letters only.
-Do not write English sentences or Urdu script. Keep scientific terms and formulas where appropriate.
-Answer the original question accurately and concisely. Do not explain these instructions.
-
-Original question: ${question}
-${languageSwitchRequest && previousAssistantAnswer
-  ? `Previous answer to rephrase: ${previousAssistantAnswer}`
-  : ""}
-Invalid first attempt (do not copy its English wording): ${aiExplanation}
-Return only the corrected Roman Urdu answer.`,
-      );
-
-      if (
-        retryExplanation &&
-        !hasInvalidRomanUrduOutput(retryExplanation)
-      ) {
-        aiExplanation = retryExplanation;
-      }
-    } catch {
-      // Keep the first attempt; the language-safe fallback below handles invalid output.
-    }
-  }
-
   if (languageSwitchRequest) {
-    const validSwitchExplanation =
-      aiExplanation && !hasInvalidRomanUrduOutput(aiExplanation)
-        ? aiExplanation
-        : null;
+    const ruSwitchText = buildRomanUrduExplanation(
+      question,
+      knowledge,
+      previousKnowledge ?? null,
+      generalMatches,
+      null,
+      previousAssistantAnswer,
+    );
 
     return {
       introduction: "",
-      explanation:
-        validSwitchExplanation ??
-        knowledge?.romanUrduExplanation ??
-        previousKnowledge?.romanUrduExplanation ??
-        (previousAssistantAnswer
-          ? "Maazrat, main is jawab ko abhi saaf Roman Urdu mein dobara nahi likh saka. Meherbani karke dobara koshish karein."
-          : "Kis jawab ko Roman Urdu mein dobara samjhaun?"),
+      explanation: previousAssistantAnswer
+        ? ruSwitchText
+        : "Kis jawab ko Roman Urdu mein dobara samjhaun?",
       formula: null,
       example: null,
       calculation: null,
@@ -211,66 +301,51 @@ Return only the corrected Roman Urdu answer.`,
       confidence: null,
       responsePlan: null,
       learning: null,
+      related: [],
       formulas: [],
       calculators: [],
       guides: [],
     };
   }
 
+  const explanation = useRomanUrdu
+    ? buildRomanUrduExplanation(
+        question,
+        knowledge,
+        null,
+        generalMatches,
+        calculation,
+        previousAssistantAnswer,
+      )
+    : buildEnglishExplanation(
+        question,
+        knowledge,
+        generalMatches,
+        calculation,
+        previousAssistantAnswer,
+      );
+
+  const introduction = knowledge
+    ? `Topic: ${knowledge.title}`
+    : generalMatches.length > 0
+      ? generalMatches.length === 1
+        ? `${generalMatches[0].category}: ${generalMatches[0].title}`
+        : `${generalMatches[0].category}: ${generalMatches.map((m) => m.title).join(" & ")}`
+      : "";
+
   return {
-
-    introduction:
-      knowledge
-        ? `Topic: ${knowledge.title}`
-        : "",
-
-
-
-    explanation:
-      aiExplanation &&
-      (responseLanguage !== "Roman Urdu" ||
-        !hasInvalidRomanUrduOutput(aiExplanation))
-        ? aiExplanation
-        : responseLanguage === "Roman Urdu"
-          ? knowledge?.romanUrduExplanation ??
-            "Maazrat, main abhi saaf Roman Urdu mein jawab tayyar nahi kar saka. Meherbani karke dobara koshish karein."
-          : knowledge?.explanation ??
-            "I couldn't generate a reliable answer right now. Please try again.",
-
-
-
-    formula:
-      knowledge?.formula || null,
-
-
-    example:
-      knowledge?.example || null,
-
+    introduction,
+    explanation,
+    formula: knowledge?.formula || null,
+    example: knowledge?.example || null,
     calculation,
-
     topicMatch,
-
     confidence,
-
     responsePlan,
-
     learning,
-
-    formulas:
-      route.formulas,
-
-
-    calculators:
-      calculator
-        ? [
-            calculator.href,
-          ]
-        : route.calculators,
-
-
-    guides:
-      route.guides,
-
+    related,
+    formulas: route.formulas,
+    calculators: calculator ? [calculator.href] : route.calculators,
+    guides: route.guides,
   };
-
 }

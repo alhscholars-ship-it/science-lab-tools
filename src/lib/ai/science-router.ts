@@ -3,6 +3,8 @@ export type ScienceTopic =
   | "chemistry"
   | "biology"
   | "mathematics"
+  | "astronomy"
+  | "earth-science"
   | "general";
 
 export type ScienceRoute = {
@@ -12,7 +14,6 @@ export type ScienceRoute = {
   calculators: string[];
   guides: string[];
 };
-
 
 const scienceRoutes: ScienceRoute[] = [
   {
@@ -27,6 +28,9 @@ const scienceRoutes: ScienceRoute[] = [
       "momentum",
       "gravity",
       "motion",
+      "newton",
+      "work",
+      "power",
     ],
     formulas: [
       "newtons-second-law",
@@ -54,6 +58,10 @@ const scienceRoutes: ScienceRoute[] = [
       "reaction",
       "atom",
       "molecule",
+      "ph",
+      "acid",
+      "base",
+      "element",
     ],
     formulas: [
       "molarity-formula",
@@ -113,6 +121,11 @@ const scienceRoutes: ScienceRoute[] = [
       "percentage",
       "average",
       "formula",
+      "mean",
+      "median",
+      "mode",
+      "regression",
+      "probability",
     ],
     formulas: [],
     calculators: [
@@ -121,23 +134,83 @@ const scienceRoutes: ScienceRoute[] = [
     ],
     guides: [],
   },
+
+  {
+    topic: "astronomy",
+    keywords: [
+      "astronomy",
+      "planet",
+      "planets",
+      "star",
+      "stars",
+      "galaxy",
+      "orbit",
+      "solar system",
+      "moon",
+      "eclipse",
+      "light year",
+    ],
+    formulas: [],
+    calculators: [],
+    guides: [],
+  },
+
+  {
+    topic: "earth-science",
+    keywords: [
+      "earth science",
+      "geology",
+      "earthquake",
+      "volcano",
+      "rock",
+      "rocks",
+      "tectonic",
+      "atmosphere",
+      "climate",
+      "weather",
+      "ocean",
+    ],
+    formulas: [],
+    calculators: [],
+    guides: [],
+  },
 ];
 
+function hasKeywordMatch(text: string, keyword: string): boolean {
+  const normalized = keyword.trim().toLowerCase();
+  if (!normalized) return false;
+  const escaped = normalized.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(
+    `(^|[^\\p{L}\\p{N}])${escaped}(?=$|[^\\p{L}\\p{N}])`,
+    "u",
+  );
+  return pattern.test(text);
+}
 
 export function detectScienceTopic(
   question: string,
 ): ScienceRoute {
-
   const text = question.toLowerCase();
 
-  const match = scienceRoutes.find((route) =>
-    route.keywords.some((keyword) =>
-      text.includes(keyword),
-    ),
-  );
+  let bestRoute: ScienceRoute | null = null;
+  let highestScore = 0;
+
+  for (const route of scienceRoutes) {
+    let score = 0;
+    for (const keyword of route.keywords) {
+      if (hasKeywordMatch(text, keyword)) {
+        score += keyword.includes(" ") ? 2 : 1;
+      }
+    }
+
+    if (score > highestScore) {
+      highestScore = score;
+      bestRoute = route;
+    }
+  }
 
   return (
-    match ?? {
+    bestRoute ?? {
       topic: "general",
       keywords: [],
       formulas: [],

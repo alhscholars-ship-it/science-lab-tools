@@ -1,109 +1,21 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-const { generateWithOllama } = vi.hoisted(() => ({
-  generateWithOllama: vi.fn(),
-}));
-
-vi.mock("../providers/ollama", () => ({
-  generateWithOllama,
-}));
-
+import { describe, expect, it } from "vitest";
 import { buildScienceAnswer } from "../answer-builder";
 import { detectScienceTopic } from "../science-router";
 
-describe("buildScienceAnswer Roman Urdu switching", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    generateWithOllama.mockResolvedValue(
-      "Force kisi object ki motion ya direction ko change kar sakti hai.",
-    );
-  });
-
-  it("asks Ollama to rephrase the previous answer for a Roman Urdu switch", async () => {
-    const previousAnswer =
-      "Force is a push or pull that can change an object's motion.";
-
-    await buildScienceAnswer(
-      "roman urdu ma bolo",
-      detectScienceTopic("Force kya hoti hai?"),
-      [
-        { role: "user", content: "Force kya hoti hai?" },
-        { role: "assistant", content: previousAnswer },
-      ],
-    );
-
-    expect(generateWithOllama).toHaveBeenCalledOnce();
-    const prompt = generateWithOllama.mock.calls[0][0] as string;
-
-    expect(prompt).toContain("required response language is Roman Urdu");
-    expect(prompt).toContain(previousAnswer);
-    expect(prompt).toContain("Do not answer the language-switch command as a new science question.");
-  });
-
-  it("returns only the rephrased answer during a language switch", async () => {
+describe("buildScienceAnswer code-controlled behavior without external LLM API", () => {
+  it("answers English science questions using code-controlled knowledge", async () => {
     const result = await buildScienceAnswer(
-      "jawab roman urdu mein do",
-      detectScienceTopic("Force kya hoti hai?"),
-      [
-        { role: "user", content: "Force kya hoti hai?" },
-        {
-          role: "assistant",
-          content: "Force is a push or pull that can change an object\u0027s motion.",
-        },
-      ],
-    );
-
-    expect(result.explanation).toBe(
-      "Force kisi object ki motion ya direction ko change kar sakti hai.",
-    );
-    expect(result.introduction).toBe("");
-    expect(result.formula).toBeNull();
-    expect(result.example).toBeNull();
-    expect(result.calculation).toBeNull();
-    expect(result.topicMatch).toBeNull();
-    expect(result.responsePlan).toBeNull();
-    expect(result.learning).toBeNull();
-    expect(result.formulas).toEqual([]);
-    expect(result.calculators).toEqual([]);
-    expect(result.guides).toEqual([]);
-  });
-
-  it("rejects Urdu-script output when Roman Urdu was requested", async () => {
-    generateWithOllama.mockResolvedValue("Force کیا ہے؟ یہ ایک push ya pull hai.");
-
-    const result = await buildScienceAnswer(
-      "Force kya hoti hai?",
-      detectScienceTopic("Force kya hoti hai?"),
+      "What is Newton's Second Law?",
+      detectScienceTopic("What is Newton's Second Law?"),
       [],
     );
 
-    expect(result.explanation).not.toContain("کیا");
-    expect(result.explanation).not.toContain("یہ ایک");
+    expect(result.introduction).toBe("Topic: Newton's Second Law");
+    expect(result.explanation.length).toBeGreaterThan(0);
+    expect(result.formula).toBeTruthy();
   });
 
-  it("retries once when the first Roman Urdu response is invalid", async () => {
-    generateWithOllama
-      .mockResolvedValueOnce("Force is a push or pull.")
-      .mockResolvedValueOnce("Force ek push ya pull hoti hai.");
-
-    const result = await buildScienceAnswer(
-      "Force kya hoti hai?",
-      detectScienceTopic("Force kya hoti hai?"),
-      [],
-    );
-
-    expect(generateWithOllama).toHaveBeenCalledTimes(2);
-    expect(generateWithOllama.mock.calls[1][0]).toContain(
-      "Return only the corrected Roman Urdu answer.",
-    );
-    expect(result.explanation).toBe("Force ek push ya pull hoti hai.");
-  });
-
-  it("does not fall back to English knowledge when Roman Urdu is required", async () => {
-    generateWithOllama.mockResolvedValue(
-      "Force is a vector quantity that measures a push or pull.",
-    );
-
+  it("answers Roman Urdu science questions using Roman Urdu knowledge without Urdu script", async () => {
     const result = await buildScienceAnswer(
       "Force kya hoti hai?",
       detectScienceTopic("Force kya hoti hai?"),
@@ -113,15 +25,10 @@ describe("buildScienceAnswer Roman Urdu switching", () => {
     expect(result.explanation).toBe(
       "Force aik dhakka ya khainchao hoti hai jo kisi cheez ki harkat, raftaar, ya simt badal sakti hai. Newton ke Second Law ke mutabiq, net force mass aur acceleration ko multiply karne se milti hai.",
     );
-    expect(result.explanation).not.toContain("Force is a vector quantity");
     expect(result.explanation).not.toMatch(/[\u0600-\u06FF]/u);
   });
 
-  it("uses the previous science topic's curated Roman Urdu fallback on a failed switch", async () => {
-    generateWithOllama.mockResolvedValue(
-      "Force is a vector quantity that measures a push or pull.",
-    );
-
+  it("uses previous science topic's Roman Urdu explanation on a switch request", async () => {
     const result = await buildScienceAnswer(
       "roman ma bolo",
       detectScienceTopic("roman ma bolo"),
@@ -140,45 +47,39 @@ describe("buildScienceAnswer Roman Urdu switching", () => {
     expect(result.explanation).not.toMatch(/[\u0600-\u06FF]/u);
   });
 
-  it("uses an English fallback when Ollama is unavailable", async () => {
-    generateWithOllama.mockRejectedValueOnce(
-      new Error("Ollama unavailable"),
+  it("asks which answer to rephrase when switching with no previous assistant message", async () => {
+    const result = await buildScienceAnswer(
+      "jawab roman urdu mein do",
+      detectScienceTopic("jawab roman urdu mein do"),
+      [],
     );
 
+    expect(result.explanation).toBe(
+      "Kis jawab ko Roman Urdu mein dobara samjhaun?",
+    );
+  });
+
+  it("returns an honest limitation message for unknown topics instead of inventing facts", async () => {
     const result = await buildScienceAnswer(
       "Explain an unknown scientific phenomenon",
       detectScienceTopic("Explain an unknown scientific phenomenon"),
       [],
     );
 
-    expect(result.explanation).toBe(
-      "I couldn't generate a reliable answer right now. Please try again.",
-    );
+    expect(result.explanation).toContain("outside the currently indexed science knowledge");
   });
 
-  it("preserves a normal English response", async () => {
-    const englishAnswer = "Force is a push or pull that can change motion.";
-    generateWithOllama.mockResolvedValue(englishAnswer);
-
+  it("includes deterministic calculation results when values and formula match", async () => {
     const result = await buildScienceAnswer(
-      "What is force?",
-      detectScienceTopic("What is force?"),
+      "Calculate force for mass 5 kg and acceleration 3 m/s²",
+      detectScienceTopic("Calculate force for mass 5 kg and acceleration 3 m/s²"),
       [],
     );
 
-    expect(result.explanation).toBe(englishAnswer);
-  });
-
-  it("does not activate the switch override for a normal science question", async () => {
-    await buildScienceAnswer(
-      "What is force?",
-      detectScienceTopic("What is force?"),
-      [],
-    );
-
-    const prompt = generateWithOllama.mock.calls[0][0] as string;
-
-    expect(prompt).toContain("No language-switch command was detected.");
-    expect(prompt).toContain("Current user question (answer this now): What is force?");
+    expect(result.calculation).toEqual({
+      name: "Force Calculation",
+      result: "F = m × a = 5 × 3 = 15 N",
+    });
+    expect(result.explanation).toContain("F = m × a = 5 × 3 = 15 N");
   });
 });

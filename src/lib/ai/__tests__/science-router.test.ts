@@ -18,6 +18,11 @@ describe("detectScienceTopic", () => {
     expect(detectScienceTopic("DNA ki naqal kaise banti hai?").topic).toBe("biology");
   });
 
+  it("detects astronomy and earth-science questions", () => {
+    expect(detectScienceTopic("How does a planet stay in orbit around a star?").topic).toBe("astronomy");
+    expect(detectScienceTopic("What causes an earthquake along tectonic plates?").topic).toBe("earth-science");
+  });
+
   it("keeps unrelated questions in the general route", () => {
     expect(detectScienceTopic("Hello, how are you?").topic).toBe("general");
   });

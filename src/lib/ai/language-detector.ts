@@ -20,16 +20,29 @@ const explicitLanguageRules: Array<{
   { language: "Roman Urdu", pattern: /\b(roman urdu|urdu in english letters|latin urdu)\b/i },
   { language: "Urdu", pattern: /\b(urdu|اردو)\b/i },
   { language: "Arabic", pattern: /\b(arabic|العربية)\b/i },
-  { language: "Hindi", pattern: /\b(hindi|हिन्दी|हिंदी)\b/i },
+  { language: "Hindi", pattern: /\b(hindi|हन्द|हंद)\b/i },
   { language: "Spanish", pattern: /\b(spanish|español|espanol)\b/i },
   { language: "French", pattern: /\b(french|français|francais)\b/i },
   { language: "Chinese", pattern: /\b(chinese|中文|普通话)\b/i },
-  { language: "Bengali", pattern: /\b(bengali|bangla|বাংলা)\b/i },
+  { language: "Bengali", pattern: /\b(bengali|bangla|বল)\b/i },
   { language: "Japanese", pattern: /\b(japanese|日本語)\b/i },
   { language: "Russian", pattern: /\b(russian|русский)\b/i },
   { language: "Portuguese", pattern: /\b(portuguese|português|portugues)\b/i },
   { language: "English", pattern: /\b(english|in english)\b/i },
 ];
+
+export function isRomanUrduSwitchRequest(question: string): boolean {
+  const text = question.trim().toLowerCase();
+
+  return (
+    /\broman(?:\s+urdu)?\b.*\b(?:bolo|batao|btao|jawab|samjhao|likho|karo|kro|baat)\b/.test(
+      text,
+    ) ||
+    /\b(?:roman\s+urdu|urdu)\s+(?:ma|mein|me)\b/.test(text) ||
+    /\b(?:reply|answer|respond|speak)\s+(?:in\s+)?roman\s+urdu\b/.test(text) ||
+    /\bjawab\s+(?:roman\s+urdu|urdu)\s+(?:mein|ma|me)\b/.test(text)
+  );
+}
 
 export function detectResponseLanguage(
   question: string,
@@ -38,15 +51,16 @@ export function detectResponseLanguage(
 
   if (!text) return "Unknown";
 
+  if (isRomanUrduSwitchRequest(text)) {
+    return "Roman Urdu";
+  }
+
   const explicitRequest =
     text.match(
-      /\b(?:reply|respond|answer|write|explain|speak|jawab|likho|batao|btao|bolo|samjhao)\b.{0,50}\b(?:in|mein|me|ma|language|zaban|zabaan)\b/i,
+      /\b(?:reply|respond|answer|write|explain|speak|jawab|likho|batao|btao|bolo|samjhao|karo|kro)\b.{0,50}\b(?:in|mein|me|ma|language|zaban|zabaan)\b/i,
     ) ||
     text.match(
       /\b(?:in|mein|me|ma)\s+(?:roman\s+)?(?:urdu|english|spanish|french|arabic|hindi|chinese|bengali|japanese|russian|portuguese)\b/i,
-    ) ||
-    text.match(
-      /\broman\s+urdu\s+(?:ma|mein|me|mein hi)\s+(?:bolo|batao|btao|jawab do|samjhao|likho)\b/i,
     );
 
   if (explicitRequest) {
@@ -67,7 +81,11 @@ export function detectResponseLanguage(
 
   const lower = text.toLowerCase();
 
-  if (/\b(kya|kia|kiya|kaise|kesy|kesay|kaisay|hai|ha|hain|hein|hn|mein|main|ma|me|mujhe|mughe|muje|mjy|mujhy|samjhao|samjha|samagh|samajh|samjh|batao|btao|bta|btao|btaein|btaen|kyun|kiun|kyu|hota|hoti|hote|krti|karti|karta|kar|kr|kro|karo|kehna|bolo|bolna|chahiye|chahta|chahti|nahi|nai|nhi|acha|achi|theek|thik)\b/.test(lower)) {
+  if (
+    /\b(kya|kia|kiya|kaise|kesy|kesay|kaisay|hai|ha|hain|hein|hn|mein|main|ma|me|mujhe|mughe|muje|mjy|mujhy|samjhao|samjha|samagh|samajh|samjh|batao|btao|bta|btaein|btaen|kyun|kiun|kyu|hota|hoti|hote|krti|karti|karta|kar|kr|kro|karo|ker|kehna|bolo|bolna|chahiye|chahta|chahti|nahi|nai|nhi|acha|achi|theek|thik|madad|sakta|sakti|sakte|rsakte|kis|cheeze|cheez|him|hoon|hain|kon|kaun|aur|or|bnana|bna|likh)\b/.test(
+      lower,
+    )
+  ) {
     return "Roman Urdu";
   }
 
@@ -94,40 +112,29 @@ export function detectConversationResponseLanguage(
 ): ResponseLanguage {
   const currentLanguage = detectResponseLanguage(question);
 
-  // An explicit language request in the current message always wins.
   if (
-    /\b(?:in|mein|me|ma)\s+(?:roman\s+)?(?:urdu|english|spanish|french|arabic|hindi|chinese|bengali|japanese|russian|portuguese)\b/i.test(question)
-    || isRomanUrduSwitchRequest(question)
+    /\b(?:in|mein|me|ma)\s+(?:roman\s+)?(?:urdu|english|spanish|french|arabic|hindi|chinese|bengali|japanese|russian|portuguese)\b/i.test(
+      question,
+    ) ||
+    isRomanUrduSwitchRequest(question)
   ) {
     return currentLanguage;
   }
 
-  // Reuse the most recent explicit language preference from the user.
   for (const message of [...conversation].reverse()) {
     if (message.role !== "user") continue;
 
     const text = message.content.trim();
-    if (
-      /\b(?:roman\s+urdu|urdu)\s+(?:ma|mein|me)\s+(?:bolo|batao|btao|jawab\s+do|samjhao|likho)\b/i.test(text)
-      || /\b(?:reply|answer|respond)\s+in\s+roman\s+urdu\b/i.test(text)
-    ) {
+    if (isRomanUrduSwitchRequest(text)) {
       return "Roman Urdu";
     }
 
-    if (/\b(?:reply|answer|respond|speak|write)\s+in\s+english\b/i.test(text)) {
+    if (
+      /\b(?:reply|answer|respond|speak|write)\s+(?:in\s+)?english\b/i.test(text)
+    ) {
       return "English";
     }
   }
 
   return currentLanguage;
-}
-
-export function isRomanUrduSwitchRequest(question: string): boolean {
-  const text = question.trim().toLowerCase();
-
-  return /\b(?:roman(?:\s+urdu)?|urdu)\s+(?:ma|mein|me)\s+(?:bolo|batao|btao|jawab\s+do|samjhao|likho)\b/.test(text)
-    || /\b(?:roman\s+urdu\s+mein|roman\s+urdu\s+ma|roman\s+urdu)\s+(?:please\s+)?(?:bolo|batao|btao|jawab\s+do|samjhao|likho)\b/.test(text)
-    || /\b(?:reply|answer|respond)\s+in\s+roman\s+urdu\b/.test(text)
-    || /\b(?:jawab\s+)?(?:roman\s+urdu|urdu)\s+(?:mein|ma|me)\s+(?:jawab\s+)?(?:do|den|dein|bolo|batao|btao|samjhao|likho)\b/.test(text)
-    || /\bjawab\s+(?:roman\s+urdu|urdu)\s+(?:mein|ma|me)\s+(?:do|den|dein)\b/.test(text);
 }
