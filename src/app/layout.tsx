@@ -15,6 +15,7 @@ import "./brand.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: siteConfig.name,
+  manifest: "/manifest.json",
   title: {
     default: "Interactive Science Learning and Lab Support",
     template: `%s | ${siteConfig.name}`,
