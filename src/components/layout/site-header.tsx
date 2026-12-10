@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ApkDownloadIcon } from "@/components/pwa/apk-download-icon";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
 
@@ -18,6 +19,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link href="/search">Search</Link>
+          <ApkDownloadIcon />
         </nav>
 
         <details className="mobile-navigation">
@@ -46,6 +48,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link href="/search">Search</Link>
+            <ApkDownloadIcon />
           </nav>
         </details>
       </Container>
