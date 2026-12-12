@@ -2945,3 +2945,34 @@ summary {
 
 /* Flagship Full-Site Dark Theme */
 html, body { background-color: #060913; color: #f8fafc; }
+
+
+/* === FULL-SITE DARK FLAGSHIP OVERRIDE === */
+html, body, main, #__next {
+  background-color: #060913 !important;
+  color: #f8fafc !important;
+}
+
+section, article, aside, nav,
+[class*="card"], [class*="panel"], [class*="box"], [class*="hero"],
+[class*="surface"], [class*="container"], [class*="grid"] > div, [class*="grid"] > a {
+  color: inherit;
+}
+
+input, textarea, select {
+  background-color: #0c1222 !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+a {
+  color: #67e8f9;
+}
+
+a:hover {
+  color: #c4b5fd;
+}
