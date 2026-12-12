@@ -77,6 +77,7 @@ function loadThreads(): ChatThread[] {
 }
 
 export function ScienceAIFloatingWidget() {
+  return null;
   const [isOpen, setIsOpen] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [threads, setThreads] = useState<ChatThread[]>(() => {
