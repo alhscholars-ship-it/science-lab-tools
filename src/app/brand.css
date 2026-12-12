@@ -88,80 +88,103 @@
   }
 }
 
-/* === PRO FULL-SITE DARK OVERRIDE === */
-:root, html, body, main, #__next {
-  background-color: #050811 !important;
+/* === FLAGSHIP UNIFIED DARK DESIGN SYSTEM === */
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  background-color: #060913 !important;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.14), transparent 36%),
+    radial-gradient(circle at 85% 14%, rgba(34, 211, 238, 0.12), transparent 38%),
+    linear-gradient(180deg, #060913 0%, #090e1c 55%, #060913 100%) !important;
   color: #f8fafc !important;
-  color-scheme: dark !important;
+  overflow-x: hidden;
 }
 
-body > div,
-main > div,
-section,
-article,
-aside,
-header,
-footer,
-[class*="card"],
-[class*="Card"],
-[class*="panel"],
-[class*="Panel"],
-[class*="box"],
-[class*="Box"],
-[class*="hero"],
-[class*="Hero"],
-[class*="surface"],
-[class*="Surface"],
-[class*="container"] > div,
-[class*="grid"] > div,
-[class*="grid"] > a,
-[class*="list"] > div,
-[class*="list"] > a {
-  background-color: transparent;
-  color: #e2e8f0;
+main {
+  width: 100% !important;
+  background: transparent !important;
+  color: #f8fafc !important;
 }
 
-[class*="card"],
-[class*="Card"],
-[class*="panel"],
-[class*="Panel"],
-[class*="grid"] > div,
-[class*="grid"] > a {
-  background-color: #0b1020 !important;
-  border-color: rgba(148, 163, 184, 0.16) !important;
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75) !important;
+/* Headings & muted descriptions across all sub-pages */
+h1, h2, h3, h4 {
+  color: #f8fafc !important;
+  letter-spacing: -0.02em;
 }
 
-[class*="grid"] > a:hover,
-[class*="card"]:hover,
-[class*="Card"]:hover {
+p {
+  color: #cbd5e1;
+}
+
+/* Flagship cards across calculators, formulas, guides, templates & AI tools */
+section a[href^="/calculators/"],
+section a[href^="/formulas/"],
+section a[href^="/lab-reports/"],
+section a[href^="/scientific-method/"],
+section a[href^="/templates/"],
+section a[href^="/ai-tools/"],
+section a[href^="/guides/"],
+[class*="calculatorCard"],
+[class*="formulaCard"],
+[class*="guideCard"],
+[class*="templateCard"],
+[class*="resourceCard"] {
+  background: linear-gradient(145deg, rgba(13, 20, 40, 0.92), rgba(9, 14, 28, 0.96)) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-radius: 16px !important;
+  color: #e2e8f0 !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+section a[href^="/calculators/"]:hover,
+section a[href^="/formulas/"]:hover,
+section a[href^="/lab-reports/"]:hover,
+section a[href^="/scientific-method/"]:hover,
+section a[href^="/templates/"]:hover,
+section a[href^="/ai-tools/"]:hover,
+section a[href^="/guides/"]:hover {
+  transform: translateY(-2px);
   border-color: rgba(34, 211, 238, 0.45) !important;
-  background-color: #0f172e !important;
+  box-shadow: 0 16px 34px -14px rgba(34, 211, 238, 0.22) !important;
 }
 
-h1, h2, h3, h4, h5, h6, strong, b {
+/* Inputs, search bars & selects */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  background-color: rgba(10, 16, 32, 0.92) !important;
   color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  border-radius: 12px !important;
 }
 
-p, span, li, label, dt, dd, small {
-  color: inherit;
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: rgba(34, 211, 238, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14) !important;
 }
 
-input, textarea, select {
-  background-color: #090e1c !important;
-  color: #f8fafc !important;
-  border-color: rgba(148, 163, 184, 0.25) !important;
-}
-
-input::placeholder, textarea::placeholder {
+input::placeholder,
+textarea::placeholder {
   color: #94a3b8 !important;
 }
 
-a {
-  color: #67e8f9;
-}
-
-a:hover {
-  color: #c4b5fd;
+/* Formula / equation code strips */
+pre,
+code,
+kbd {
+  background-color: rgba(15, 23, 42, 0.9) !important;
+  color: #67e8f9 !important;
+  border: 1px solid rgba(34, 211, 238, 0.2) !important;
 }
 
