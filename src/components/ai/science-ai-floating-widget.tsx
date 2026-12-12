@@ -531,8 +531,8 @@ export function ScienceAIFloatingWidget() {
               }}
             >
               <img
-                src={selectedImage.dataUrl}
-                alt={selectedImage.name}
+                src={selectedImage?.dataUrl ?? ""}
+                alt={selectedImage?.name ?? ""}
                 style={{
                   width: "34px",
                   height: "34px",
@@ -541,7 +541,7 @@ export function ScienceAIFloatingWidget() {
                 }}
               />
               <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis" }}>
-                {selectedImage.name}
+                {selectedImage?.name ?? ""}
               </span>
               <button
                 type="button"
