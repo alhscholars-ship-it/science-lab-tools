@@ -6,6 +6,7 @@ import { WebVitalsReporter } from "@/components/analytics/web-vitals-reporter";
 import { ScienceAIFloatingWidget } from "@/components/ai/science-ai-floating-widget";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { PwaInstallBanner } from "@/components/pwa/pwa-install-banner";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo/url";
 
@@ -15,7 +16,7 @@ import "./brand.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: siteConfig.name,
-  manifest: "/manifest.json",
+  manifest: "/manifest.webmanifest",
   title: {
     default: "Interactive Science Learning and Lab Support",
     template: `%s | ${siteConfig.name}`,
@@ -115,6 +116,7 @@ export default function RootLayout({
           {children}
         </div>
         <SiteFooter />
+        <PwaInstallBanner />
         <ScienceAIFloatingWidget />
       </body>
     </html>
