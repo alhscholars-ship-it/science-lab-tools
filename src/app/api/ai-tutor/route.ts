@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { buildScienceAnswer } from "@/lib/ai/answer-builder";
 import { detectScienceTopic } from "@/lib/ai/science-router";
 import { researchAndLearnFromWeb } from "@/lib/ai/sections/live-web-researcher";
+import { generateGroundedScienceAnswer } from "@/lib/ai/gemini-science-brain";
 
 type ConversationMessage = {
   role: "user" | "assistant";
@@ -22,7 +23,14 @@ function validateConversation(value: unknown): ConversationMessage[] {
 
   return value
     .filter(
-      (item): item is { role: string; content: string; imageName?: string; imageDataUrl?: string } =>
+      (
+        item,
+      ): item is {
+        role: string;
+        content: string;
+        imageName?: string;
+        imageDataUrl?: string;
+      } =>
         typeof item === "object" &&
         item !== null &&
         "role" in item &&
@@ -119,56 +127,6 @@ function extractSubjectFromFilename(filename: string): string {
     .trim();
 }
 
-async function analyzeImageWithGemini(params: {
-  question: string;
-  image: { name: string; mimeType: string; base64Data: string };
-}): Promise<string | null> {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || !params.image.base64Data) return null;
-
-  try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(12_000),
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                text: `You are an expert AI assistant and image analyst. Analyze the attached image (${params.image.name}) in detail and answer clearly in the user's language (English or Roman Urdu matching the prompt). User prompt: ${params.question}`,
-              },
-              {
-                inlineData: {
-                  mimeType: params.image.mimeType,
-                  data: params.image.base64Data,
-                },
-              },
-            ],
-          },
-        ],
-      }),
-    });
-
-    if (!response.ok) return null;
-    const json = (await response.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> };
-      }>;
-    };
-    const text = json.candidates?.[0]?.content?.parts
-      ?.map((p) => p.text ?? "")
-      .join("")
-      .trim();
-
-    return text && text.length > 0 ? text : null;
-  } catch {
-    return null;
-  }
-}
-
 function isContextualFollowUp(question: string): boolean {
   const text = question.trim().toLowerCase();
 
@@ -219,7 +177,8 @@ export async function POST(request: Request) {
       );
 
     const activeImage =
-      directImage || (mentionsPhoto ? findLastPhotoFromConversation(conversation) : null);
+      directImage ||
+      (mentionsPhoto ? findLastPhotoFromConversation(conversation) : null);
 
     if (!rawQuestion && !activeImage) {
       return NextResponse.json(
@@ -269,30 +228,39 @@ export async function POST(request: Request) {
         ? `Analyze this image of ${subjectFromFile}`
         : "Analyze this uploaded image");
 
-    const visionText = await analyzeImageWithGemini({
-      question: effectivePrompt,
-      image: activeImage,
-    });
-
     const useRomanUrdu =
       /\b(kia|kya|hai|hain|baare|btao|batao|iss|isko|mujhe|samjhao|acha|ker|kar)\b/i.test(
         rawQuestion,
       );
 
-    if (visionText) {
-      const route = resolveScienceRoute(effectivePrompt, conversation);
-      const baseResponse = await buildScienceAnswer(
-        effectivePrompt,
-        route,
-        conversation,
-      );
+    const route = resolveScienceRoute(effectivePrompt, conversation);
+    const baseResponse = await buildScienceAnswer(
+      effectivePrompt,
+      route,
+      conversation,
+    );
 
+    const visionGemini = activeImage.base64Data
+      ? await generateGroundedScienceAnswer({
+          question: `${effectivePrompt} (Attached image: ${activeImage.name})`,
+          conversation,
+          image: activeImage,
+          preferRomanUrdu: useRomanUrdu,
+        })
+      : null;
+
+    if (visionGemini) {
       return NextResponse.json({
         success: true,
         data: {
           ...baseResponse,
-          introduction: `Image Analysis: ${subjectFromFile || activeImage.name}`,
-          explanation: visionText,
+          introduction:
+            visionGemini.introduction ||
+            `Image Analysis: ${subjectFromFile || activeImage.name}`,
+          explanation: visionGemini.explanation,
+          formula: visionGemini.formula ?? baseResponse.formula,
+          example: visionGemini.example ?? baseResponse.example,
+          learning: visionGemini.learning ?? baseResponse.learning,
         },
         error: null,
       });
@@ -317,13 +285,6 @@ export async function POST(request: Request) {
     const analysisBody = webContext
       ? `${webContext.explanation}${upgradeSection}`
       : `${useRomanUrdu ? `Photo "${activeImage.name}" (${formatLabel}, ~${activeImage.approxKb} KB) attach hai.` : `Photo "${activeImage.name}" (${formatLabel}, ~${activeImage.approxKb} KB) is attached.`}${upgradeSection}`;
-
-    const route = resolveScienceRoute(lookupQuery || "general", conversation);
-    const baseResponse = await buildScienceAnswer(
-      lookupQuery || "science",
-      route,
-      conversation,
-    );
 
     return NextResponse.json({
       success: true,

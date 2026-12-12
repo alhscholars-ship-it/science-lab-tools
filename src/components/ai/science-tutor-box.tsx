@@ -517,7 +517,7 @@ export function ScienceTutorBox() {
             )}
 
             <AIResponseCard title="Explanation">
-              <p>{response.explanation}</p>
+              <p style={{ whiteSpace: "pre-line" }}>{response.explanation}</p>
             </AIResponseCard>
 
             {response.learning && (

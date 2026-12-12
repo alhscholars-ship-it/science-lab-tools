@@ -38,7 +38,8 @@ export function handleAllInOneDirectIntent(
   const world = handleWorldAndHistorySection(question, useRomanUrdu, conversation);
   if (world) return world;
 
-  const learned = queryLearnedKnowledge(question, useRomanUrdu);
+  const isPureLangSwitch = /^(?:in\s+)?(?:english|angrezi|roman\s+urdu|raoman\s+urdu|urdu)\s*(?:ma|mein|me)?\s*(?:batao|btao|bolo|samjhao|likho|karo|kro|please|plz)?$/i.test(question.trim());
+  const learned = !isPureLangSwitch ? queryLearnedKnowledge(question, useRomanUrdu) : null;
   if (learned) return learned;
 
   if (isFollowUpDetailRequest(question)) {
@@ -63,6 +64,6 @@ export function synthesizeAllInOneFallback(
 ): string {
   const cleaned = question.trim().replace(/\s+/g, " ");
   return useRomanUrdu
-    ? `Main "${cleaned}" ke baray mein abhi pakki/verified maloomat nahi de pa raha, lekin aap Math (Cramer's Rule, Quadratic, Matrices, Trigonometry, Calculus), Science, Coding, History, ya Stories ke sawalat pooch sakte hain.`
+    ? `Bilkul, main aapki madad ke liye hazir hoon. "${cleaned}" ke hawale se aap thora mazeed clear kar dein ke aap kya samajhna ya seekhna chahte hain—jaise Physics, Chemistry, Biology, Space, Math, ya koi formula/calculation?`
     : `I don't have verified indexed details on "${cleaned}" right now, so I won't guess—this topic is outside the currently indexed science knowledge entries, so I cannot provide unverified facts on it.`;
 }

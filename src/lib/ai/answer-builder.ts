@@ -17,8 +17,10 @@ import { createLearningResponse } from "./learning-engine";
 import { createResponsePlan } from "./response-planner";
 import {
   detectConversationResponseLanguage,
+  isEnglishSwitchRequest,
   isRomanUrduSwitchRequest,
 } from "./language-detector";
+import { generateGroundedScienceAnswer } from "./gemini-science-brain";
 
 type ConversationMessage = {
   role: "user" | "assistant";
@@ -31,6 +33,62 @@ type SelfSearchResult = {
   scienceRelated: ReturnType<typeof retrieveScienceKnowledge>["related"];
   generalMatches: GeneralKnowledgeEntry[];
 };
+
+function normalizeUserTypos(input: string): string {
+  return input
+    .replace(/\bphuysics\b/gi, "physics")
+    .replace(/\bphyics\b/gi, "physics")
+    .replace(/\bchemistery\b/gi, "chemistry")
+    .replace(/\bbiologyy\b/gi, "biology")
+    .replace(/\bhaoi\b/gi, "hai")
+    .replace(/\bcheeze\b/gi, "cheez")
+    .replace(/\braoman\b/gi, "roman")
+    .replace(/\bbtao\b/gi, "batao")
+    .trim();
+}
+
+function buildConversationalHelpReply(question: string, useRomanUrdu: boolean): string | null {
+  const q = question.toLowerCase();
+  const asksCapability =
+    /\b(kis\s+cheez(?:e)?|kya\s+kar\s+sakt|madad|help|what\s+can\s+you\s+do|how\s+can\s+you\s+help|capabilities)\b/.test(q);
+  if (!asksCapability) return null;
+
+  if (useRomanUrdu) {
+    return "Main aapki bohot si cheezon mein madad kar sakta hoon—jaise Physics, Chemistry, Biology, Space/Astronomy, Math, formulas, lab numericals, aur kisi bhi concept ko aasaan Roman Urdu ya English mein samjhana. Aap jo topic ya sawal chahein seedha pooch sakte hain.";
+  }
+  return "I can help you with Physics, Chemistry, Biology, Space & Astronomy, Mathematics, formulas, lab calculations, and clear step-by-step explanations in English or Roman Urdu. Ask me any topic or question to get started.";
+}
+
+function looksLikeRomanUrdu(text: string): boolean {
+  return /\b(kya|kia|hai|hain|aur|ke|ki|ka|ko|se|mein|me|ma|batao|btao|samjhao|maaday|tarkeeb|baray|hawale|chahte|pooch|sakte)\b/i.test(
+    text,
+  );
+}
+
+function buildEnglishSwitchReply(
+  question: string,
+  knowledge: ReturnType<typeof retrieveScienceKnowledge>["knowledge"],
+  previousKnowledge: ReturnType<typeof retrieveScienceKnowledge>["knowledge"],
+  previousAssistantAnswer?: string,
+): string {
+  const target = knowledge ?? previousKnowledge ?? null;
+  if (target?.explanation) {
+    const formulaPart = target.formula ? `\n\nFormula: ${target.formula}` : "";
+    const examplePart = target.example ? `\n\nExample: ${target.example}` : "";
+    return `${target.explanation.trim()}${formulaPart}${examplePart}`;
+  }
+  if (previousAssistantAnswer) {
+    const cleanedPrev = stripContinuityPrefixes(previousAssistantAnswer);
+    if (
+      cleanedPrev &&
+      !/^english language\b/i.test(cleanedPrev) &&
+      !looksLikeRomanUrdu(cleanedPrev)
+    ) {
+      return cleanedPrev;
+    }
+  }
+  return `${question.trim()} — Please ask your topic or question in English (for example: "Explain chemistry" or "What is E = mc²?").`;
+}
 
 function searchKnowledgeBase(question: string): SelfSearchResult {
   const {
@@ -224,40 +282,88 @@ async function buildRomanUrduExplanation(
   return await resolveWithWebOrFallback(question, true);
 }
 
-async function resolveWithWebOrFallback(question: string, useRomanUrdu: boolean): Promise<string> {
+async function resolveWithWebOrFallback(
+  question: string,
+  useRomanUrdu: boolean,
+): Promise<string> {
   const researched = await researchAndLearnFromWeb(question, useRomanUrdu);
   if (researched?.explanation) {
     return researched.explanation;
   }
+  const helpReply = buildConversationalHelpReply(question, useRomanUrdu);
+  if (helpReply) return helpReply;
   return synthesizeAllInOneFallback(question, useRomanUrdu);
 }
 
 export async function buildScienceAnswer(
-  question: string,
+  rawQuestion: string,
   route: ScienceRoute,
   conversation: ConversationMessage[] = [],
 ) {
+  const question = normalizeUserTypos(rawQuestion);
   const responseLanguage = detectConversationResponseLanguage(
     question,
     conversation,
   );
   const useRomanUrdu = responseLanguage === "Roman Urdu";
 
-  const directMatch = handleAllInOneDirectIntent(question, useRomanUrdu, conversation);
+  const calculator = detectCalculator(question);
+  const values = extractValues(question);
+  const calculation = calculateScience(route.topic, values, question);
+  const calculators = calculator ? [calculator.href] : route.calculators;
+
+  // Attempt Gemini + Google Search Grounding first when GEMINI_API_KEY is configured
+  const geminiResult = await generateGroundedScienceAnswer({
+    question,
+    conversation,
+    preferRomanUrdu: useRomanUrdu,
+  });
+
+  if (geminiResult) {
+    const calcNote = calculation
+      ? `\n\nCalculation (${calculation.name}): ${calculation.result}`
+      : "";
+
+    return {
+      introduction: geminiResult.introduction,
+      explanation: `${geminiResult.explanation}${calcNote}`,
+      formula: geminiResult.formula,
+      example: geminiResult.example,
+      calculation,
+      topicMatch: null,
+      confidence: {
+        score: 0.96,
+        level: "high" as const,
+        canAnswer: true,
+      },
+      responsePlan: null,
+      learning: geminiResult.learning ?? null,
+      related: [],
+      formulas: route.formulas,
+      calculators,
+      guides: route.guides,
+    };
+  }
+
+  const directMatch = handleAllInOneDirectIntent(
+    question,
+    useRomanUrdu,
+    conversation,
+  );
   if (directMatch) {
     return {
       introduction: directMatch.introduction,
       explanation: directMatch.explanation,
       formula: directMatch.formula ?? null,
       example: null,
-      calculation: null,
+      calculation,
       topicMatch: null,
       confidence: null,
       responsePlan: null,
       learning: null,
       related: [],
       formulas: [],
-      calculators: [],
+      calculators,
       guides: [],
     };
   }
@@ -272,15 +378,47 @@ export async function buildScienceAnswer(
   const confidence = evaluateConfidence(topicMatch);
   const responsePlan = createResponsePlan(knowledge, confidence);
   const learning = createLearningResponse(knowledge);
-  const calculator = detectCalculator(question);
-  const values = extractValues(question);
-  const calculation = calculateScience(route.topic, values, question);
 
-  const languageSwitchRequest = isRomanUrduSwitchRequest(question);
   const previousAssistantAnswer = [...conversation]
     .reverse()
     .find((message) => message.role === "assistant" && message.content.trim())
     ?.content.trim();
+
+  const englishSwitchRequest = isEnglishSwitchRequest(question);
+  const languageSwitchRequest = isRomanUrduSwitchRequest(question);
+
+  if (englishSwitchRequest) {
+    const prevTopicKnowledge = [...conversation]
+      .reverse()
+      .filter((m) => m.role === "user" && m.content.trim())
+      .map((m) => retrieveScienceKnowledge(m.content).knowledge)
+      .find((item) => item?.explanation);
+
+    const enSwitchText = buildEnglishSwitchReply(
+      question,
+      knowledge,
+      prevTopicKnowledge ?? null,
+      previousAssistantAnswer,
+    );
+
+    return {
+      introduction: (knowledge ?? prevTopicKnowledge)?.title
+        ? `Topic: ${(knowledge ?? prevTopicKnowledge)!.title}`
+        : "English Explanation",
+      explanation: enSwitchText,
+      formula: (knowledge ?? prevTopicKnowledge)?.formula ?? null,
+      example: (knowledge ?? prevTopicKnowledge)?.example ?? null,
+      calculation: null,
+      topicMatch: null,
+      confidence: null,
+      responsePlan: null,
+      learning: null,
+      related: [],
+      formulas: [],
+      calculators: [],
+      guides: [],
+    };
+  }
 
   const previousKnowledge = [...conversation]
     .reverse()
@@ -354,7 +492,7 @@ export async function buildScienceAnswer(
     learning,
     related,
     formulas: route.formulas,
-    calculators: calculator ? [calculator.href] : route.calculators,
+    calculators,
     guides: route.guides,
   };
 }
