@@ -2942,3 +2942,6 @@ summary {
     transition: none;
   }
 }
+
+/* Flagship Full-Site Dark Theme */
+html, body { background-color: #060913; color: #f8fafc; }

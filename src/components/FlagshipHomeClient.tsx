@@ -147,68 +147,6 @@ export default function FlagshipHomeClient() {
 
   return (
     <div className="min-h-screen bg-[#060913] text-[#f8fafc] selection:bg-violet-500/30">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060913]/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 text-sm font-black text-white shadow-lg shadow-violet-600/30">
-              ALH
-            </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-extrabold tracking-tight text-white">ALH Science Hub</span>
-              <span className="block font-mono text-[10px] tracking-widest text-cyan-300/80 uppercase">Think • Test • Explain</span>
-            </span>
-          </Link>
-
-          <nav className="hidden items-center gap-5 text-xs font-medium text-slate-300 lg:flex">
-            <Link href="/calculators" className="transition hover:text-cyan-300">Calculate</Link>
-            <Link href="/formulas" className="transition hover:text-cyan-300">Study Formulas</Link>
-            <Link href="/lab-reports" className="transition hover:text-cyan-300">Write Reports</Link>
-            <Link href="/experiment-lab" className="transition hover:text-cyan-300">Plan Experiments</Link>
-            <Link href="/templates/printable-lab-report-template" className="transition hover:text-cyan-300">Lab Report &amp; PDF</Link>
-            <Link href="/templates" className="transition hover:text-cyan-300">Download Resources</Link>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Open command search"
-              className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition hover:border-cyan-400/40"
-            >
-              <span>Search</span>
-              <kbd className="rounded bg-black/50 px-1.5 py-0.5 font-mono text-[10px] text-cyan-300">⌘K</kbd>
-            </button>
-            <Link
-              href="/ai-tools"
-              className="hidden rounded-lg bg-gradient-to-r from-violet-600 to-cyan-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-cyan-500/20 sm:inline-flex"
-            >
-              AI Lab
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label="Toggle navigation menu"
-              className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-white lg:hidden"
-            >
-              {mobileMenuOpen ? "✕" : "☰"}
-            </button>
-          </div>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="border-t border-white/10 bg-[#090e1c] px-4 py-4 lg:hidden">
-            <div className="grid grid-cols-2 gap-2 text-xs font-medium text-slate-200">
-              <Link href="/calculators" onClick={() => setMobileMenuOpen(false)} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Calculate</Link>
-              <Link href="/formulas" onClick={() => setMobileMenuOpen(false)} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Study Formulas</Link>
-              <Link href="/lab-reports" onClick={() => setMobileMenuOpen(false)} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Write Reports</Link>
-              <Link href="/experiment-lab" onClick={() => setMobileMenuOpen(false)} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Plan Experiments</Link>
-              <Link href="/templates/printable-lab-report-template" onClick={() => setMobileMenuOpen(false)} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Lab Report &amp; PDF</Link>
-              <Link href="/templates" onClick={() => setMobileMenuOpen(false)} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Download Resources</Link>
-            </div>
-          </div>
-        )}
-      </header>
-
       <section className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_top_right,rgba(124,58,237,0.22),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(34,211,238,0.14),transparent_55%)]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-20">
           <div className="lg:col-span-7">

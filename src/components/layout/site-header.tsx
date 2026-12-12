@@ -1,57 +1,6 @@
+"use client";
+import React from "react";
 import Link from "next/link";
-
-import { ApkDownloadIcon } from "@/components/pwa/apk-download-icon";
-import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
-
-import { SiteLogo } from "./site-logo";
-
-export function SiteHeader() {
-  return (
-    <header className="site-header">
-      <Container className="site-header__inner">
-        <SiteLogo />
-
-        <nav className="site-navigation" aria-label="Main navigation">
-          {siteConfig.categories.map((category) => (
-            <Link key={category.href} href={category.href}>
-              {category.name}
-            </Link>
-          ))}
-          <Link href="/search">Search</Link>
-          <ApkDownloadIcon />
-        </nav>
-
-        <details className="mobile-navigation">
-          <summary>
-            <span>Menu</span>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-            >
-              <path
-                d="M4 7h16M4 12h16M4 17h16"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="2"
-              />
-            </svg>
-          </summary>
-
-          <nav aria-label="Mobile navigation">
-            {siteConfig.categories.map((category) => (
-              <Link key={category.href} href={category.href}>
-                {category.name}
-              </Link>
-            ))}
-            <Link href="/search">Search</Link>
-            <ApkDownloadIcon />
-          </nav>
-        </details>
-      </Container>
-    </header>
-  );
-}
+export function SiteHeader() { const cats = Array.isArray(siteConfig.categories) ? siteConfig.categories : []; return (<header className="sticky top-0 z-40 border-b border-white/10 bg-[#060913]/90 text-[#f8fafc] backdrop-blur-xl"><div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6"><Link href="/" className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 text-sm font-black text-white shadow-lg shadow-violet-600/30">ALH</span><span className="leading-tight"><span className="block text-sm font-extrabold tracking-tight text-white">ALH Science Hub</span><span className="block font-mono text-[10px] tracking-widest text-cyan-300/80 uppercase">Think • Test • Explain</span></span></Link><nav aria-label="Main navigation" className="hidden items-center gap-5 text-xs font-medium text-slate-300 lg:flex">{cats.map((cat) => (<Link key={cat.href} href={cat.href} className="transition hover:text-cyan-300">{cat.label}</Link>))}</nav><div className="flex items-center gap-2"><Link href="/search" className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition hover:border-cyan-400/40">Search</Link><Link href="/ai-tools" className="hidden rounded-lg bg-gradient-to-r from-violet-600 to-cyan-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-cyan-500/20 sm:inline-flex">AI Lab</Link><details className="mobile-navigation" aria-label="Mobile navigation"><summary>Menu</summary><div className="fixed inset-x-0 top-16 z-50 border-t border-white/10 bg-[#090e1c] px-4 py-4 lg:hidden"><div className="grid grid-cols-2 gap-2 text-xs font-medium text-slate-200">{cats.map((cat) => (<Link key={cat.href} href={cat.href} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">{cat.label}</Link>))}</div></div></details></div></div></header>); }
+export default SiteHeader;
