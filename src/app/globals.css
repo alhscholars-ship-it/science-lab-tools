@@ -2946,21 +2946,67 @@ summary {
 /* Flagship Full-Site Dark Theme */
 html, body { background-color: #060913; color: #f8fafc; }
 
+/* === PRO FULL-SITE DARK OVERRIDE === */
+:root, html, body, main, #__next {
+  background-color: #050811 !important;
+  color: #f8fafc !important;
+  color-scheme: dark !important;
+}
 
-/* === FULL-SITE DARK FLAGSHIP OVERRIDE === */
-html, body, main, #__next {
-  background-color: #060913 !important;
+body > div,
+main > div,
+section,
+article,
+aside,
+header,
+footer,
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"],
+[class*="box"],
+[class*="Box"],
+[class*="hero"],
+[class*="Hero"],
+[class*="surface"],
+[class*="Surface"],
+[class*="container"] > div,
+[class*="grid"] > div,
+[class*="grid"] > a,
+[class*="list"] > div,
+[class*="list"] > a {
+  background-color: transparent;
+  color: #e2e8f0;
+}
+
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"],
+[class*="grid"] > div,
+[class*="grid"] > a {
+  background-color: #0b1020 !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75) !important;
+}
+
+[class*="grid"] > a:hover,
+[class*="card"]:hover,
+[class*="Card"]:hover {
+  border-color: rgba(34, 211, 238, 0.45) !important;
+  background-color: #0f172e !important;
+}
+
+h1, h2, h3, h4, h5, h6, strong, b {
   color: #f8fafc !important;
 }
 
-section, article, aside, nav,
-[class*="card"], [class*="panel"], [class*="box"], [class*="hero"],
-[class*="surface"], [class*="container"], [class*="grid"] > div, [class*="grid"] > a {
+p, span, li, label, dt, dd, small {
   color: inherit;
 }
 
 input, textarea, select {
-  background-color: #0c1222 !important;
+  background-color: #090e1c !important;
   color: #f8fafc !important;
   border-color: rgba(148, 163, 184, 0.25) !important;
 }
@@ -2976,3 +3022,4 @@ a {
 a:hover {
   color: #c4b5fd;
 }
+
