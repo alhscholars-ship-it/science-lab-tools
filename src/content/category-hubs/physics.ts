@@ -88,4 +88,12 @@ export const physicsHub = {
         "Yes. Each calculator explains the formula used and provides guidance on how the calculation works.",
     },
   ],
+  keywords: [
+    "physics calculators with steps",
+    "physics formula calculator",
+    "mechanics kinematics electricity calculators",
+    "force motion energy wave calculators",
+    "physics problem solver for students"
+  ],
+
 } as const;

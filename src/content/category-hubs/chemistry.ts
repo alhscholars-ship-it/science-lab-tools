@@ -78,4 +78,12 @@ export const chemistryHub = {
         "Yes. Each calculator explains the formula used and provides guidance about the calculation process.",
     },
   ],
+  keywords: [
+    "chemistry calculators with steps",
+    "stoichiometry molarity dilution ph calculator",
+    "chemical equation and mole calculator",
+    "chemistry lab calculation tools",
+    "chemistry formula solver for students"
+  ],
+
 } as const;

@@ -43,4 +43,11 @@ export const laboratoryHub = {
         "Yes. Each calculator includes formulas, explanations, and guidance to help users understand the calculation process.",
     },
   ],
+  keywords: [
+    "laboratory calculators and data analysis",
+    "percent error uncertainty sig figs calculator",
+    "standard deviation linear regression lab tools",
+    "science lab report and measurement tools"
+  ],
+
 } as const;
