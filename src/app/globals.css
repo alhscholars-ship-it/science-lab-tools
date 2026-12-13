@@ -3046,3 +3046,235 @@ kbd {
   border: 1px solid rgba(34, 211, 238, 0.2) !important;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+/* === DARK COMMAND CENTER CALCULATOR OVERRIDE === */
+html, body, main, #__next, [data-nextjs-scroll-focus-boundary] {
+  background-color: #040711 !important;
+  color: #f8fafc !important;
+}
+main > section,
+main > div,
+.calculator-section,
+.tool-section,
+.page-section,
+.container,
+[class*="section"]:not(.tool-page-hero):not(.directory-hero):not(.page-hero) {
+  background: #040711 !important;
+  background-color: #040711 !important;
+}
+.tool-page-hero,
+.directory-hero,
+.page-hero {
+  background: radial-gradient(circle at 85% 10%, rgba(217, 70, 239, 0.22), transparent 48%), radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.26), transparent 52%), linear-gradient(180deg, #091022 0%, #050812 100%) !important;
+  color: #f8fafc !important;
+  border-bottom-color: rgba(34, 211, 238, 0.18) !important;
+}
+.tool-page-hero h1, .directory-hero h1, .page-hero h1,
+.tool-page-hero__content h1, .directory-hero__content h1,
+.calculator-form h2, .calculator-result__empty h2, .calculator-result__value, .calculator-result__working h3,
+.article-section h2, .article-section h3, .faq-list summary,
+.related-calculators h2, .related-calculators__card h3, .related-calculators__card h3 a,
+.calculator-directory-card h3, .calculator-directory-card h3 a,
+[class*="formula"] h1, [class*="formula"] h2, [class*="formula"] h3, [class*="formula"] h3 a,
+[class*="guide"] h2, [class*="guide"] h3, [class*="checklist"] h2, [class*="checklist"] h3,
+[class*="card"] h2, [class*="card"] h3 {
+  color: #ffffff !important;
+}
+.tool-page-hero p, .directory-hero p, .page-hero p, .breadcrumbs, .breadcrumbs a,
+.calculator-form label, .calculator-form p, .calculator-result__empty p, .calculator-result__details dt, .calculator-result__working p,
+.article-section p, .article-section li, .trust-panel p, .trust-panel li, .faq-list details p,
+.related-calculators__card p, .calculator-directory-card p,
+[class*="formula"] p, [class*="formula"] li, [class*="guide"] p, [class*="guide"] li,
+[class*="checklist"] p, [class*="checklist"] li, [class*="card"] p, [class*="card"] li {
+  color: #e2e8f0 !important;
+}
+.breadcrumbs [aria-current="page"] {
+  color: #22d3ee !important;
+}
+.eyebrow, .calculator-form__label, .calculator-result__label, .related-calculators__card > span,
+[class*="checklist"] > p:first-child, [class*="side"] > p:first-child, [class*="quick-reference"] > p:first-child {
+  color: #e879f9 !important;
+}
+.calculator-panel, .calculator-result, .article-section, .guide-card, .trust-panel, .faq-list details,
+.related-calculators__card, .calculator-directory-card,
+[class*="formula-card"], [class*="formula-box"], [class*="equation-box"], [class*="checklist"], [class*="side-card"], [class*="summary-box"], [class*="quick-reference"], aside[class*="guide"] > div, aside[class*="article"] > div {
+  background: linear-gradient(180deg, #0c1326 0%, #070c1a 100%) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(34, 211, 238, 0.24) !important;
+}
+[class*="checklist"] *, [class*="side-card"] *, [class*="quick-reference"] *, aside[class*="guide"] div *, aside[class*="article"] div * {
+  background-color: transparent !important;
+}
+[class*="checklist"] li, [class*="side-card"] li, [class*="quick-reference"] li, aside[class*="guide"] li, aside[class*="article"] li {
+  color: #e2e8f0 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+.related-calculators__link, .calculator-directory-card a, [class*="formula"] a, [class*="guide"] a, .article-inline-link {
+  color: #67e8f9 !important;
+}
+.calculator-form__status {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+.calculator-form input, .calculator-form select, .calculator-form textarea, .input-with-suffix {
+  min-height: 2.9rem;
+  font-size: 0.98rem;
+  background-color: #050914 !important;
+  color: #ffffff !important;
+  border-color: rgba(34, 211, 238, 0.32) !important;
+}
+.input-with-suffix input {
+  background-color: transparent !important;
+  color: #ffffff !important;
+}
+.input-with-suffix span {
+  background-color: rgba(34, 211, 238, 0.12) !important;
+  color: #67e8f9 !important;
+  border-color: rgba(34, 211, 238, 0.24) !important;
+  font-weight: 700 !important;
+}
+.calculator-unit-note {
+  background-color: rgba(124, 58, 237, 0.15) !important;
+  color: #e9d5ff !important;
+  border-color: rgba(192, 132, 252, 0.32) !important;
+}
+.calculator-actions .button--primary,
+.calculator-form button[type="submit"] {
+  min-height: 3.15rem;
+  padding: 0.8rem 1.35rem;
+  font-size: 0.96rem;
+  background: linear-gradient(135deg, #7c3aed 0%, #d946ef 55%, #06b6d4 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.calculator-actions .button--secondary, .calculator-examples button {
+  min-height: 2.65rem;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.9rem;
+  background-color: #0d152b !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(34, 211, 238, 0.28) !important;
+}
+.calculator-actions .button--secondary:hover, .calculator-examples button:hover {
+  border-color: #22d3ee !important;
+  color: #22d3ee !important;
+}
+.calculator-result__empty > span, .calculator-result__details div {
+  background-color: #060b18 !important;
+  color: #67e8f9 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.calculator-result__details dd {
+  color: #ffffff !important;
+}
+
+/* === DARK FORMULA LIBRARY OVERRIDE === */
+.formula-library-card {
+  background: linear-gradient(180deg, #0c1326 0%, #070c1a 100%) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(34, 211, 238, 0.24) !important;
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85) !important;
+}
+.formula-library-card .eyebrow {
+  color: #e879f9 !important;
+}
+.formula-library-card h2 {
+  color: #ffffff !important;
+}
+.formula-library-card p {
+  color: #cbd5e1 !important;
+}
+.formula-library-card__equation {
+  background: rgba(124, 58, 237, 0.16) !important;
+  color: #67e8f9 !important;
+  border: 1px solid rgba(34, 211, 238, 0.28) !important;
+  border-radius: 10px !important;
+}
+.formula-card-links a {
+  color: #67e8f9 !important;
+  border-color: rgba(34, 211, 238, 0.28) !important;
+  background-color: #0b1326 !important;
+}
+.formula-card-links a:hover {
+  border-color: #22d3ee !important;
+  color: #ffffff !important;
+}
+
+
+/* === DARK SCIENTIFIC METHOD & STEP CARDS OVERRIDE === */
+.report-format-list {
+  background: transparent !important;
+}
+.report-format-card {
+  background: linear-gradient(180deg, #0c1326 0%, #070c1a 100%) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(34, 211, 238, 0.24) !important;
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85) !important;
+}
+.report-format-card h2,
+.report-format-card h3,
+.report-format-card h4 {
+  color: #ffffff !important;
+}
+.report-format-card p,
+.report-format-card li {
+  color: #cbd5e1 !important;
+}
+.report-format-card__number {
+  background: rgba(34, 211, 238, 0.14) !important;
+  color: #67e8f9 !important;
+  border: 1px solid rgba(34, 211, 238, 0.35) !important;
+}
+
+/* === DARK EXPERIMENT LAB & PDF REPORT OVERRIDE === */
+[class*="report-sheet"],
+[class*="lab-sheet"],
+[class*="pdf-sheet"],
+[class*="report-preview"],
+[class*="lab-preview"] {
+  background: linear-gradient(180deg, #0d152a 0%, #080e1c 100%) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(34, 211, 238, 0.25) !important;
+}
+[class*="report-sheet"] h1, [class*="report-sheet"] h2, [class*="report-sheet"] h3,
+[class*="lab-sheet"] h1, [class*="lab-sheet"] h2, [class*="lab-sheet"] h3,
+[class*="pdf-sheet"] h1, [class*="pdf-sheet"] h2, [class*="pdf-sheet"] h3 {
+  color: #ffffff !important;
+}
+[class*="report-sheet"] p, [class*="report-sheet"] li, [class*="report-sheet"] span,
+[class*="lab-sheet"] p, [class*="lab-sheet"] li, [class*="lab-sheet"] span,
+[class*="pdf-sheet"] p, [class*="pdf-sheet"] li, [class*="pdf-sheet"] span {
+  color: #cbd5e1 !important;
+}
+[class*="report-sheet"] [class*="summary"],
+[class*="lab-sheet"] [class*="summary"],
+[class*="pdf-sheet"] [class*="summary"] {
+  background: #070c18 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(34, 211, 238, 0.2) !important;
+}
+[class*="report-sheet"] table, [class*="lab-sheet"] table, [class*="pdf-sheet"] table {
+  background: #060b16 !important;
+  color: #f8fafc !important;
+}
+[class*="report-sheet"] th, [class*="lab-sheet"] th, [class*="pdf-sheet"] th {
+  background: #0f1930 !important;
+  color: #67e8f9 !important;
+  border-color: rgba(34, 211, 238, 0.22) !important;
+}
+[class*="report-sheet"] td, [class*="lab-sheet"] td, [class*="pdf-sheet"] td {
+  background: #080e1c !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}

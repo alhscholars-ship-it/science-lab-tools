@@ -221,6 +221,8 @@ export default function ExperimentLabSuite() {
       </div>
 
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-8">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/10 px-4 py-2.5 print:hidden"><span className="font-mono text-xs font-bold uppercase tracking-wider text-fuchsia-300">Part 1 • Lab Workspace (Edit &amp; Enter Readings)</span><span className="text-xs text-slate-300">Changes below update the final report sheet automatically</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/10 px-4 py-2.5 print:hidden"><span className="font-mono text-xs font-bold uppercase tracking-wider text-fuchsia-300">Part 1 • Lab Workspace (Edit &amp; Enter Readings)</span><span className="text-xs text-slate-300">Changes below update the final report sheet automatically</span></div>
         <div className="grid gap-6 lg:grid-cols-2 print:hidden">
           <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/90 p-5">
             <h2 className="text-base font-semibold text-white">1. Experiment Design &amp; Variables</h2>
@@ -410,24 +412,26 @@ export default function ExperimentLabSuite() {
           </div>
         </div>
 
-        <section className="space-y-5 rounded-2xl border border-slate-700 bg-white p-8 text-slate-900 shadow-lg">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2.5 print:hidden"><span className="font-mono text-xs font-bold uppercase tracking-wider text-cyan-300">Part 2 • Final Lab Report Sheet (Print / PDF Ready)</span><span className="text-xs text-slate-300">Formatted laboratory output ready for Save / Download PDF</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2.5 print:hidden"><span className="font-mono text-xs font-bold uppercase tracking-wider text-cyan-300">Part 2 • Final Lab Report Sheet (Print / PDF Ready)</span><span className="text-xs text-slate-300">Formatted laboratory output ready for Save / Download PDF</span></div>
+        <section className="space-y-5 rounded-2xl border border-cyan-400/25 bg-gradient-to-b from-[#0d152a] to-[#080e1c] p-8 text-slate-100 shadow-xl">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-cyan-400/15 pb-4">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-semibold uppercase tracking-wider text-fuchsia-300">
                 {subject} • {level}
               </span>
               <h2 className="text-2xl font-bold">{title}</h2>
             </div>
-            <span className="text-xs text-slate-500">ScienceCalcHub — Lab Report &amp; PDF</span>
+            <span className="text-xs text-cyan-300">ScienceCalcHub — Lab Report &amp; PDF</span>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Hypothesis</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">Hypothesis</h3>
               <p className="mt-1 text-sm leading-relaxed">{hypothesis}</p>
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Variables</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">Variables</h3>
               <ul className="mt-1 space-y-1 text-sm">
                 <li>
                   <strong>Independent:</strong> {independentVar}
@@ -444,7 +448,7 @@ export default function ExperimentLabSuite() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Apparatus</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">Apparatus</h3>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
                 {apparatusList.map((item, idx) => (
                   <li key={idx}>{item}</li>
@@ -452,7 +456,7 @@ export default function ExperimentLabSuite() {
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Safety Notes</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">Safety Notes</h3>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
                 {safetyList.map((item, idx) => (
                   <li key={idx}>{item}</li>
@@ -462,7 +466,7 @@ export default function ExperimentLabSuite() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Procedure</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">Procedure</h3>
             <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm">
               {procedureList.map((step, idx) => (
                 <li key={idx}>{step}</li>
@@ -471,28 +475,28 @@ export default function ExperimentLabSuite() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">
               Recorded Trials &amp; Summary
             </h3>
-            <div className="mt-2 grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-3 text-xs sm:grid-cols-4">
+            <div className="mt-2 grid grid-cols-2 gap-3 rounded-lg border border-cyan-400/20 bg-[#060b16] p-3 text-xs text-slate-200 sm:grid-cols-4">
               <div>
-                <span className="text-slate-500">Mean ({dependentVar}):</span>{" "}
+                <span className="text-slate-400">Mean ({dependentVar}):</span>{" "}
                 <strong>{stats.meanY}</strong>
               </div>
               <div>
-                <span className="text-slate-500">Min:</span> <strong>{stats.minY}</strong>
+                <span className="text-slate-400">Min:</span> <strong>{stats.minY}</strong>
               </div>
               <div>
-                <span className="text-slate-500">Max:</span> <strong>{stats.maxY}</strong>
+                <span className="text-slate-400">Max:</span> <strong>{stats.maxY}</strong>
               </div>
               <div>
-                <span className="text-slate-500">Range:</span> <strong>{stats.spanY}</strong>
+                <span className="text-slate-400">Range:</span> <strong>{stats.spanY}</strong>
               </div>
             </div>
 
             <table className="mt-3 w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-300 text-slate-700">
+                <tr className="border-b border-cyan-400/20 text-cyan-200">
                   <th className="py-1.5 pr-3">Trial</th>
                   <th className="py-1.5 pr-3">{independentVar}</th>
                   <th className="py-1.5 pr-3">{dependentVar}</th>
@@ -500,7 +504,7 @@ export default function ExperimentLabSuite() {
               </thead>
               <tbody>
                 {trials.map((row) => (
-                  <tr key={row.id} className="border-b border-slate-200">
+                  <tr key={row.id} className="border-b border-white/10 text-slate-200">
                     <td className="py-1.5 pr-3">{row.label}</td>
                     <td className="py-1.5 pr-3">{row.independentValue}</td>
                     <td className="py-1.5 pr-3">{row.dependentValue}</td>
@@ -511,7 +515,7 @@ export default function ExperimentLabSuite() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Conclusion</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">Conclusion</h3>
             <p className="mt-1 text-sm leading-relaxed">{conclusion}</p>
           </div>
         </section>
