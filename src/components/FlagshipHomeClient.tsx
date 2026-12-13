@@ -1,18 +1,54 @@
 "use client";
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import AskScienceAiDrawer from "./AskScienceAiDrawer";
 
 type CalcKey = "molarity" | "density" | "force" | "projectile";
 type HistoryItem = { id: string; tool: string; formula: string; output: string };
 
 const TASKS = [
-  { num: "01", title: "Calculate", desc: "Solve chemistry, physics, and lab equations with instant SI unit checks and step-by-step reasoning.", href: "/calculators" },
-  { num: "02", title: "Study Formulas", desc: "Review core equations, symbols, constants, and dimensional relationships in one structured hub.", href: "/formulas" },
-  { num: "03", title: "Write Reports", desc: "Structure observations, methods, error analysis, and conclusions cleanly for practical work.", href: "/lab-reports" },
-  { num: "04", title: "Plan Experiments", desc: "Define variables, controls, hypotheses, and repeatable lab protocols before entering the bench.", href: "/experiment-lab" },
-  { num: "05", title: "Lab Report & PDF", desc: "Log trial readings, verify calculations, and export clean printable lab sheets without orphan layouts.", href: "/templates/printable-lab-report-template" },
-  { num: "06", title: "Download Resources", desc: "Grab structured worksheets, data tables, and templates built for fast classroom and lab prep.", href: "/templates" }
+  {
+    num: "01",
+    title: "Calculate",
+    tag: "SI SOLVER",
+    desc: "Crush chemistry, physics, and lab numericals with instant SI unit checks and step-by-step reasoning.",
+    href: "/calculators"
+  },
+  {
+    num: "02",
+    title: "Study Formulas",
+    tag: "CORE EQUATIONS",
+    desc: "Lock in core equations, physical constants, and dimensional relationships in one structured hub.",
+    href: "/formulas"
+  },
+  {
+    num: "03",
+    title: "Write Reports",
+    tag: "LAB DOCS",
+    desc: "Structure observations, methods, error analysis, and conclusions cleanly for practical assessments.",
+    href: "/lab-reports"
+  },
+  {
+    num: "04",
+    title: "Plan Experiments",
+    tag: "PROTOCOL LAB",
+    desc: "Define variables, controls, hypotheses, and repeatable lab protocols before stepping to the bench.",
+    href: "/experiment-lab"
+  },
+  {
+    num: "05",
+    title: "Lab Report & PDF",
+    tag: "EXPORT READY",
+    desc: "Log trial readings, verify calculations, and export clean printable lab sheets with zero layout clutter.",
+    href: "/templates/printable-lab-report-template"
+  },
+  {
+    num: "06",
+    title: "Download Resources",
+    tag: "WORKSHEETS",
+    desc: "Grab structured worksheets, data tables, and templates built for fast classroom and lab prep.",
+    href: "/templates"
+  }
 ];
 
 const QUICK_LINKS = [
@@ -24,9 +60,7 @@ const QUICK_LINKS = [
 
 export default function FlagshipHomeClient() {
   const [activeCalc, setActiveCalc] = useState<CalcKey>("molarity");
-  const [aiOpen, setAiOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [toast, setToast] = useState<string | null>(null);
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -57,8 +91,6 @@ export default function FlagshipHomeClient() {
         setSearchOpen((prev) => !prev);
       } else if (e.key === "Escape") {
         setSearchOpen(false);
-        setAiOpen(false);
-        setMobileMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -76,7 +108,9 @@ export default function FlagshipHomeClient() {
       const n = parseFloat(moles);
       const rawV = parseFloat(volume);
       const v = volUnit === "mL" ? rawV / 1000 : rawV;
-      if (!n || !v || v <= 0) return { label: "Molarity", main: "—", unit: "mol/L (M)", formula: "M = n / V" };
+      if (!n || !v || v <= 0) {
+        return { label: "Molarity", main: "—", unit: "mol/L (M)", formula: "M = n / V" };
+      }
       const res = (n / v).toFixed(2);
       return {
         label: "Molarity",
@@ -88,22 +122,43 @@ export default function FlagshipHomeClient() {
     if (activeCalc === "density") {
       const m = parseFloat(mass);
       const v = parseFloat(rhoVol);
-      if (!m || !v || v <= 0) return { label: "Density", main: "—", unit: "g/cm³", formula: "ρ = m / V" };
+      if (!m || !v || v <= 0) {
+        return { label: "Density", main: "—", unit: "g/cm³", formula: "ρ = m / V" };
+      }
       const res = (m / v).toFixed(2);
-      return { label: "Density", main: res, unit: "g/cm³", formula: `ρ = ${m} g / ${v} cm³ = ${res} g/cm³` };
+      return {
+        label: "Density",
+        main: res,
+        unit: "g/cm³",
+        formula: `ρ = ${m} g / ${v} cm³ = ${res} g/cm³`
+      };
     }
     if (activeCalc === "force") {
       const m = parseFloat(fMass);
       const a = parseFloat(fAcc);
-      if (isNaN(m) || isNaN(a)) return { label: "Net Force", main: "—", unit: "N", formula: "F = m × a" };
+      if (isNaN(m) || isNaN(a)) {
+        return { label: "Net Force", main: "—", unit: "N", formula: "F = m × a" };
+      }
       const res = (m * a).toFixed(2);
-      return { label: "Net Force", main: res, unit: "N", formula: `F = ${m} kg × ${a} m/s² = ${res} N` };
+      return {
+        label: "Net Force",
+        main: res,
+        unit: "N",
+        formula: `F = ${m} kg × ${a} m/s² = ${res} N`
+      };
     }
     const v = parseFloat(v0);
     const deg = parseFloat(angle);
-    if (isNaN(v) || isNaN(deg)) return { label: "Range", main: "—", unit: "m", formula: "R = (v² sin 2θ) / g" };
+    if (isNaN(v) || isNaN(deg)) {
+      return { label: "Range", main: "—", unit: "m", formula: "R = (v² sin 2θ) / g" };
+    }
     const r = ((v * v * Math.sin((2 * deg * Math.PI) / 180)) / 9.81).toFixed(2);
-    return { label: "Range", main: r, unit: "m", formula: `R = (${v}² × sin ${2 * deg}°) / 9.81 = ${r} m` };
+    return {
+      label: "Range",
+      main: r,
+      unit: "m",
+      formula: `R = (${v}² × sin ${2 * deg}°) / 9.81 = ${r} m`
+    };
   }, [activeCalc, moles, volume, volUnit, mass, rhoVol, fMass, fAcc, v0, angle]);
 
   const saveToHistory = () => {
@@ -116,7 +171,9 @@ export default function FlagshipHomeClient() {
     };
     setHistory((prev) => [item, ...prev.slice(0, 3)]);
     if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(`${liveResult.formula} (${liveResult.main} ${liveResult.unit})`).catch(() => {});
+      navigator.clipboard
+        .writeText(`${liveResult.formula} (${liveResult.main} ${liveResult.unit})`)
+        .catch(() => {});
     }
     showToast("Result copied & logged to session history");
   };
@@ -142,60 +199,102 @@ export default function FlagshipHomeClient() {
   };
 
   const filteredTasks = TASKS.filter(
-    (t) => !query.trim() || t.title.toLowerCase().includes(query.toLowerCase()) || t.desc.toLowerCase().includes(query.toLowerCase())
+    (t) =>
+      !query.trim() ||
+      t.title.toLowerCase().includes(query.toLowerCase()) ||
+      t.desc.toLowerCase().includes(query.toLowerCase())
   );
 
   return (
-    <div className="min-h-screen bg-[#060913] text-[#f8fafc] selection:bg-violet-500/30">
-      <section className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_top_right,rgba(124,58,237,0.22),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(34,211,238,0.14),transparent_55%)]">
+    <div className="min-h-screen bg-[#040711] text-[#f8fafc] selection:bg-fuchsia-500/30">
+      <section className="relative overflow-hidden border-b border-cyan-400/15 bg-[radial-gradient(circle_at_top_right,rgba(217,70,239,0.24),transparent_48%),radial-gradient(circle_at_15%_20%,rgba(124,58,237,0.28),transparent_50%),radial-gradient(circle_at_bottom_left,rgba(34,211,238,0.18),transparent_55%)]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-20">
           <div className="lg:col-span-7">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-cyan-300 uppercase">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-cyan-200 uppercase">
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-              ALH Science Workspace • 94+ Precision Tools
+              ALH COMMAND LAB • 94+ PRECISION CALCULATORS &amp; LAB WORKSPACE
             </div>
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.06]">
+
+            <h1 className="text-4xl font-black tracking-tight text-white sm:text-6xl sm:leading-[1.04]">
               Build the reasoning behind your{" "}
-              <span className="bg-gradient-to-r from-violet-400 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent">
                 science work.
               </span>
             </h1>
+
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Move from formula selection to experiment planning and report writing in one aggressive, high-precision workspace engineered for practical science.
+              High-velocity numerical solving, verified SI unit checks, experiment protocols, and printable lab sheets in one sharp scientific command deck.
             </p>
+
             <div className="mt-8 flex flex-wrap gap-3.5">
               <Link
                 href="/calculators"
-                className="rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-600/30 transition hover:brightness-110"
+                className="rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-fuchsia-600/30 transition hover:scale-[1.02] hover:brightness-110"
               >
-                Open calculator workspace →
+                Launch Calculator Deck →
               </Link>
               <Link
                 href="/experiment-lab"
-                className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-cyan-400/40 hover:bg-white/10"
+                className="rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-5 py-3 text-sm font-bold text-cyan-200 transition hover:bg-cyan-400/20"
               >
-                Build an experiment plan
+                Build Experiment Plan
               </Link>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-fuchsia-400/40 hover:bg-white/10"
+              >
+                Quick Jump (Ctrl+K)
+              </button>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-mono text-[11px] text-slate-400">Try instant presets:</span>
-              <button type="button" onClick={() => applyPreset("lab_acid")} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200 transition hover:border-cyan-400/40">
+              <span className="font-mono text-[11px] text-slate-400">Instant presets:</span>
+              <button
+                type="button"
+                onClick={() => applyPreset("lab_acid")}
+                className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200"
+              >
                 0.5 mol / 250 mL
               </button>
-              <button type="button" onClick={() => applyPreset("water_block")} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200 transition hover:border-cyan-400/40">
+              <button
+                type="button"
+                onClick={() => applyPreset("water_block")}
+                className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200"
+              >
                 Water Density (500g)
               </button>
-              <button type="button" onClick={() => applyPreset("cannon_45")} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200 transition hover:border-cyan-400/40">
+              <button
+                type="button"
+                onClick={() => applyPreset("cannon_45")}
+                className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200"
+              >
                 45° Range (25 m/s)
               </button>
+            </div>
+
+            <div className="mt-8 grid grid-cols-3 gap-3 border-t border-white/10 pt-6">
+              <div className="rounded-xl border border-white/10 bg-[#0b1124]/80 px-3.5 py-3">
+                <div className="font-mono text-lg font-black text-cyan-300">94+</div>
+                <div className="text-[11px] text-slate-400">Precision Calculators</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#0b1124]/80 px-3.5 py-3">
+                <div className="font-mono text-lg font-black text-fuchsia-300">SI Guard</div>
+                <div className="text-[11px] text-slate-400">Unit &amp; Formula Checks</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#0b1124]/80 px-3.5 py-3">
+                <div className="font-mono text-lg font-black text-emerald-300">Lab PDF</div>
+                <div className="text-[11px] text-slate-400">Clean Printable Sheets</div>
+              </div>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/10 bg-[#0d1326]/95 p-5 shadow-2xl shadow-black/60 backdrop-blur">
+            <div className="rounded-2xl border border-cyan-400/25 bg-[#0b1124]/95 p-5 shadow-2xl shadow-black/70 ring-1 ring-white/5 backdrop-blur">
               <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-xs font-bold tracking-wider text-slate-200 uppercase">Quick Workspace</span>
+                <span className="text-xs font-extrabold tracking-wider text-white uppercase">
+                  Quick Workspace
+                </span>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-emerald-400">
                   <span className="h-2 w-2 rounded-full bg-emerald-400" />
                   READY
@@ -219,15 +318,19 @@ export default function FlagshipHomeClient() {
                       }}
                       className={`flex cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 transition ${
                         active
-                          ? "border-cyan-400/50 bg-cyan-400/10 text-white"
-                          : "border-white/5 bg-[#080c18] text-slate-300 hover:border-white/15"
+                          ? "border-cyan-400/60 bg-gradient-to-r from-violet-600/20 to-cyan-500/15 text-white shadow-sm shadow-cyan-500/20"
+                          : "border-white/5 bg-[#070b17] text-slate-300 hover:border-white/20"
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-cyan-300">{item.code}</span>
-                        <span className="text-sm font-semibold">{item.name}</span>
+                        <span className="font-mono text-xs font-bold text-cyan-300">{item.code}</span>
+                        <span className="text-sm font-bold">{item.name}</span>
                       </div>
-                      <Link href={item.href} onClick={(e) => e.stopPropagation()} className="text-xs text-cyan-300 hover:underline">
+                      <Link
+                        href={item.href}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-xs font-bold text-cyan-300 hover:underline"
+                      >
                         ↗
                       </Link>
                     </div>
@@ -235,7 +338,7 @@ export default function FlagshipHomeClient() {
                 })}
               </div>
 
-              <div className="mt-4 rounded-xl border border-cyan-400/20 bg-[#070b14] p-4">
+              <div className="mt-4 rounded-xl border border-cyan-400/25 bg-[#060913] p-4">
                 <div className="mb-2.5 flex items-center justify-between gap-2">
                   <span className="truncate font-mono text-[11px] text-cyan-300">{liveResult.formula}</span>
                   <div className="flex items-center gap-1.5">
@@ -243,60 +346,94 @@ export default function FlagshipHomeClient() {
                       <button
                         type="button"
                         onClick={() => setVolUnit((u) => (u === "L" ? "mL" : "L"))}
-                        className="rounded border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 font-mono text-[10px] text-cyan-200"
+                        className="rounded border border-cyan-400/35 bg-cyan-400/10 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan-200"
                       >
                         Unit: {volUnit}
                       </button>
                     )}
-                    <span className="rounded bg-violet-500/20 px-2 py-0.5 font-mono text-[10px] text-violet-200">LIVE</span>
+                    <span className="rounded bg-fuchsia-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-fuchsia-200">
+                      LIVE
+                    </span>
                   </div>
                 </div>
 
                 {activeCalc === "molarity" && (
                   <div className="grid grid-cols-2 gap-2">
-                    <label className="text-[10px] text-slate-400">
+                    <label className="text-[10px] font-medium text-slate-400">
                       Moles (mol)
-                      <input value={moles} onChange={(e) => setMoles(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#0e1529] px-2.5 py-1.5 font-mono text-xs text-white" />
+                      <input
+                        value={moles}
+                        onChange={(e) => setMoles(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#0d1428] px-2.5 py-1.5 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                      />
                     </label>
-                    <label className="text-[10px] text-slate-400">
+                    <label className="text-[10px] font-medium text-slate-400">
                       Volume ({volUnit})
-                      <input value={volume} onChange={(e) => setVolume(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#0e1529] px-2.5 py-1.5 font-mono text-xs text-white" />
+                      <input
+                        value={volume}
+                        onChange={(e) => setVolume(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#0d1428] px-2.5 py-1.5 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                      />
                     </label>
                   </div>
                 )}
                 {activeCalc === "density" && (
                   <div className="grid grid-cols-2 gap-2">
-                    <label className="text-[10px] text-slate-400">
+                    <label className="text-[10px] font-medium text-slate-400">
                       Mass (g)
-                      <input value={mass} onChange={(e) => setMass(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#0e1529] px-2.5 py-1.5 font-mono text-xs text-white" />
+                      <input
+                        value={mass}
+                        onChange={(e) => setMass(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#0d1428] px-2.5 py-1.5 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                      />
                     </label>
-                    <label className="text-[10px] text-slate-400">
+                    <label className="text-[10px] font-medium text-slate-400">
                       Volume (cm³)
-                      <input value={rhoVol} onChange={(e) => setRhoVol(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#0e1529] px-2.5 py-1.5 font-mono text-xs text-white" />
+                      <input
+                        value={rhoVol}
+                        onChange={(e) => setRhoVol(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#0d1428] px-2.5 py-1.5 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                      />
                     </label>
                   </div>
                 )}
                 {activeCalc === "force" && (
                   <div className="grid grid-cols-2 gap-2">
-                    <label className="text-[10px] text-slate-400">
+                    <label className="text-[10px] font-medium text-slate-400">
                       Mass (kg)
-                      <input value={fMass} onChange={(e) => setFMass(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#0e1529] px-2.5 py-1.5 font-mono text-xs text-white" />
+                      <input
+                        value={fMass}
+                        onChange={(e) => setFMass(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#0d1428] px-2.5 py-1.5 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                      />
                     </label>
-                    <label className="text-[10px] text-slate-400">
+                    <label className="text-[10px] font-medium text-slate-400">
                       Accel (m/s²)
-                      <input value={fAcc} onChange={(e) => setFAcc(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#0e1529] px-2.5 py-1.5 font-mono text-xs text-white" />
+                      <input
+                        value={fAcc}
+                        onChange={(e) => setFAcc(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#0d1428] px-2.5 py-1.5 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                      />
                     </label>
                   </div>
                 )}
                 {activeCalc === "projectile" && (
                   <div className="grid grid-cols-2 gap-2">
-                    <label className="text-[10px] text-slate-400">
+                    <label className="text-[10px] font-medium text-slate-400">
                       Velocity (m/s)
-                      <input value={v0} onChange={(e) => setV0(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#0e1529] px-2.5 py-1.5 font-mono text-xs text-white" />
+                      <input
+                        value={v0}
+                        onChange={(e) => setV0(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#0d1428] px-2.5 py-1.5 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                      />
                     </label>
-                    <label className="text-[10px] text-slate-400">
+                    <label className="text-[10px] font-medium text-slate-400">
                       Angle (deg)
-                      <input value={angle} onChange={(e) => setAngle(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#0e1529] px-2.5 py-1.5 font-mono text-xs text-white" />
+                      <input
+                        value={angle}
+                        onChange={(e) => setAngle(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#0d1428] px-2.5 py-1.5 font-mono text-xs text-white outline-none focus:border-cyan-400"
+                      />
                     </label>
                   </div>
                 )}
@@ -304,14 +441,15 @@ export default function FlagshipHomeClient() {
                 <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
                   <div>
                     <span className="block text-[10px] text-slate-400">Computed Output</span>
-                    <span className="font-mono text-lg font-extrabold text-cyan-300">
-                      {liveResult.main} <span className="text-xs font-normal text-slate-400">{liveResult.unit}</span>
+                    <span className="font-mono text-lg font-black text-cyan-300">
+                      {liveResult.main}{" "}
+                      <span className="text-xs font-normal text-slate-400">{liveResult.unit}</span>
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={saveToHistory}
-                    className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:border-cyan-400/40 hover:bg-cyan-400/10"
+                    className="rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-bold text-cyan-200 transition hover:border-cyan-400/60 hover:bg-cyan-400/20"
                   >
                     Copy &amp; Log
                   </button>
@@ -319,10 +457,15 @@ export default function FlagshipHomeClient() {
 
                 {history.length > 0 && (
                   <div className="mt-3 border-t border-white/10 pt-2.5">
-                    <div className="mb-1.5 font-mono text-[10px] text-slate-400 uppercase">Recent Session Runs</div>
+                    <div className="mb-1.5 font-mono text-[10px] text-slate-400 uppercase">
+                      Recent Session Runs
+                    </div>
                     <div className="space-y-1">
                       {history.map((h) => (
-                        <div key={h.id} className="flex items-center justify-between rounded bg-[#0c1324] px-2 py-1 font-mono text-[10px] text-slate-300">
+                        <div
+                          key={h.id}
+                          className="flex items-center justify-between rounded bg-[#0c1324] px-2 py-1 font-mono text-[10px] text-slate-300"
+                        >
                           <span className="truncate">{h.formula}</span>
                           <span className="ml-2 shrink-0 font-bold text-emerald-300">{h.output}</span>
                         </div>
@@ -332,7 +475,10 @@ export default function FlagshipHomeClient() {
                 )}
               </div>
 
-              <Link href="/calculators" className="mt-4 flex items-center justify-between pt-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200">
+              <Link
+                href="/calculators"
+                className="mt-4 flex items-center justify-between pt-1 text-xs font-bold text-cyan-300 hover:text-cyan-200"
+              >
                 <span>Explore all 94 calculators</span>
                 <span>→</span>
               </Link>
@@ -344,13 +490,15 @@ export default function FlagshipHomeClient() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-xs tracking-widest text-cyan-300 uppercase">Task-First Architecture</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <p className="font-mono text-xs font-bold tracking-widest text-fuchsia-300 uppercase">
+              Task-First Architecture
+            </p>
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">
               Start with the task in front of you.
             </h2>
           </div>
           <p className="max-w-md text-sm text-slate-400">
-            The platform is organized around what a learner needs to do next, rather than forcing every problem into a single tool box.
+            Built for speed, accuracy, and lab execution—jump straight into equations, protocols, or printable reports without friction.
           </p>
         </div>
 
@@ -359,30 +507,61 @@ export default function FlagshipHomeClient() {
             <Link
               key={card.num}
               href={card.href}
-              className="group rounded-2xl border border-white/10 bg-[#0c1222] p-6 transition hover:-translate-y-1 hover:border-cyan-400/50 hover:bg-[#101830]"
+              className="group rounded-2xl border border-white/10 bg-gradient-to-b from-[#0d1428] to-[#080d1b] p-6 transition duration-200 hover:-translate-y-1 hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-950/40"
             >
               <div className="flex items-center justify-between">
-                <span className="rounded-lg bg-violet-500/15 px-2.5 py-1 font-mono text-xs font-bold text-violet-300">
-                  {card.num}
+                <span className="rounded-lg border border-fuchsia-400/25 bg-fuchsia-500/15 px-2.5 py-1 font-mono text-xs font-extrabold text-fuchsia-200">
+                  {card.num} • {card.tag}
                 </span>
-                <span className="text-slate-500 transition group-hover:translate-x-1 group-hover:text-cyan-300">→</span>
+                <span className="text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-300">
+                  →
+                </span>
               </div>
-              <h3 className="mt-5 text-lg font-bold text-white group-hover:text-cyan-300">{card.title}</h3>
+              <h3 className="mt-5 text-lg font-extrabold text-white group-hover:text-cyan-300">
+                {card.title}
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">{card.desc}</p>
             </Link>
           ))}
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+        <div className="flex flex-col justify-between gap-6 rounded-2xl border border-cyan-400/25 bg-gradient-to-r from-[#0c1328] via-[#090f20] to-[#120b24] p-6 shadow-xl sm:p-8 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-emerald-300 uppercase">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              Android App • ScienceCalcHub.apk
+            </div>
+            <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-3xl">
+              Install the <span className="bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-violet-400 bg-clip-text text-transparent">ScienceCalcHub Android APK</span>
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              Download the signed Android APK directly and run the full dark command-center calculator and lab workspace on your device.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/downloads/ScienceCalcHub.apk"
+              download="ScienceCalcHub.apk"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-fuchsia-600/25 transition hover:brightness-110"
+            >
+              <span>Download APK</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {toast && (
-        <div className="fixed bottom-20 left-5 z-50 rounded-xl border border-cyan-400/40 bg-[#0d152a] px-4 py-2.5 text-xs font-semibold text-cyan-200 shadow-xl">
+        <div className="fixed bottom-6 left-5 z-50 rounded-xl border border-cyan-400/40 bg-[#0d152a] px-4 py-2.5 text-xs font-bold text-cyan-200 shadow-xl">
           ✓ {toast}
         </div>
       )}
 
       {searchOpen && (
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-24 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl border border-cyan-400/30 bg-[#0c1222] p-4 shadow-2xl">
+          <div className="w-full max-w-xl rounded-2xl border border-cyan-400/35 bg-[#0c1222] p-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <input
                 ref={searchInputRef}
@@ -391,7 +570,11 @@ export default function FlagshipHomeClient() {
                 placeholder="Search calculators, formulas, lab reports..."
                 className="w-full bg-transparent text-sm text-white outline-none"
               />
-              <button type="button" onClick={() => setSearchOpen(false)} className="ml-2 text-xs text-slate-400 hover:text-white">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                className="ml-2 text-xs text-slate-400 hover:text-white"
+              >
                 ESC
               </button>
             </div>
@@ -403,7 +586,10 @@ export default function FlagshipHomeClient() {
                   onClick={() => setSearchOpen(false)}
                   className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/10"
                 >
-                  <span><strong className="mr-2 font-mono text-xs text-cyan-300">{t.num}</strong>{t.title}</span>
+                  <span>
+                    <strong className="mr-2 font-mono text-xs text-cyan-300">{t.num}</strong>
+                    {t.title}
+                  </span>
                   <span className="text-xs text-slate-400">Open →</span>
                 </Link>
               ))}
@@ -411,17 +597,6 @@ export default function FlagshipHomeClient() {
           </div>
         </div>
       )}
-
-      <button
-        type="button"
-        onClick={() => setAiOpen(true)}
-        className="fixed right-5 bottom-5 z-40 flex items-center gap-2 rounded-full border border-cyan-300/30 bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-cyan-500/25 transition hover:scale-[1.03]"
-      >
-        <span>✦</span>
-        <span>Ask Science AI</span>
-      </button>
-
-      <AskScienceAiDrawer open={aiOpen} onClose={() => setAiOpen(false)} />
     </div>
   );
 }
