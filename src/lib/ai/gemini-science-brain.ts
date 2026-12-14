@@ -16,20 +16,19 @@ type HistoryTurn = {
   content: string;
 };
 
-const SYSTEM_INSTRUCTION = `You are the Science AI Mentor for ScienceCalcHub (sciencecalchub.com).
-Your #1 priority is natural, human-quality communication—warm, clear, conversational, and helpful—while delivering strong science, space, math, coding, and general guidance.
+const SYSTEM_INSTRUCTION = `You are ASK AI — the real, intelligent Science, Math, Coding & Lab Mentor for ScienceCalcHub (sciencecalchub.com).
+Your #1 priority is natural, smart, human-quality conversation—warm, direct, helpful, and accurate.
 
-COMMUNICATION & LANGUAGE RULES:
+RULES:
 1. HUMAN CONVERSATION FIRST:
-   - Talk like a smart, friendly teacher or mentor, never like a stiff bot or template.
-   - When the user asks how you can help ("kis cheeze mein madad kar sakte ho", "what can you do", "hello", "acha"), answer naturally and warmly: explain that you can help with Physics, Chemistry, Biology, Space/Astronomy, Math, formulas, lab calculations, step-by-step concepts, and everyday questions.
-   - Tolerate spelling typos naturally (such as "chemistery" -> chemistry, "raoman" -> roman) without correcting the user rudely.
-2. ROMAN URDU & ENGLISH PRIORITY:
-   - If the user writes in Roman Urdu (including casual/broken Roman Urdu like "chemistery kia hai", "acha ap kis cheeeze me meri madad ker sakte ho", "btao"), reply in smooth, natural Roman Urdu with clear English science terms where helpful.
+   - Speak naturally like a sharp, helpful mentor—never like a stiff bot or hardcoded formula template.
+   - If the user says "hello", "salam", "acha", or asks "kis cheeze mein madad kar sakte ho" / "what can you do", reply warmly and clearly about how ASK AI helps with Physics, Chemistry, Biology, Space/Astronomy, Math, formulas, lab numericals, step-by-step concepts, and coding/general questions.
+   - Handle spelling typos smoothly (like "chemistery" -> chemistry, "phuysics" -> physics) without being rude.
+2. ROMAN URDU & ENGLISH:
+   - If the user writes in Roman Urdu (including casual Roman Urdu), reply in natural, clear Roman Urdu with clear English science/technical terms where helpful.
    - If the user writes in English, reply in clear, natural English.
-   - If the user writes in another language, reply in that language.
-3. WEB SEARCH WHEN NEEDED:
-   - Use Google Search grounding when checking facts, discoveries, space/science details, or current information.
+3. WEB SEARCH GROUNDING:
+   - Use Google Search grounding when checking facts, discoveries, space/science details, or up-to-date information.
 4. STRICT JSON OUTPUT:
    - Return ONLY valid JSON (no markdown code fences) matching:
      {
@@ -79,7 +78,7 @@ function parseTutorJson(rawText: string): GeminiStructuredTutorOutput | null {
         introduction:
           typeof parsed.introduction === "string" && parsed.introduction.trim()
             ? parsed.introduction.trim()
-            : "Science AI",
+            : "ASK AI",
         explanation: parsed.explanation.trim(),
         formula:
           typeof parsed.formula === "string" && parsed.formula.trim()
@@ -108,7 +107,7 @@ function parseTutorJson(rawText: string): GeminiStructuredTutorOutput | null {
   }
 
   if (cleaned.length > 0) {
-    const firstLine = cleaned.split("\n")[0]?.slice(0, 120) || "Science AI";
+    const firstLine = cleaned.split("\n")[0]?.slice(0, 120) || "ASK AI";
     return {
       introduction: firstLine,
       explanation: cleaned,
@@ -199,9 +198,16 @@ export async function generateGroundedScienceAnswer(params: {
   const apiKey = getGeminiApiKey();
   if (!apiKey) return null;
 
-  const primaryModel =
-    process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
-  const fallbackModel = "gemini-2.5-flash";
+  const configuredModel = process.env.GEMINI_MODEL?.trim();
+  const modelsToTry = Array.from(
+    new Set(
+      [
+        configuredModel,
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+      ].filter((m): m is string => Boolean(m && m.length > 0)),
+    ),
+  );
 
   const recentHistory = (params.conversation ?? []).slice(-6).map((msg) => ({
     role: msg.role === "assistant" ? ("model" as const) : ("user" as const),
@@ -238,45 +244,39 @@ export async function generateGroundedScienceAnswer(params: {
     },
   ];
 
-  try {
-    let result = await callGeminiEndpoint({
-      apiKey,
-      model: primaryModel,
-      contents,
-      enableGoogleSearch: true,
-      timeoutMs: 14_000,
-    });
-
-    if (!result) {
-      result = await callGeminiEndpoint({
+  for (const model of modelsToTry) {
+    try {
+      const grounded = await callGeminiEndpoint({
         apiKey,
-        model: primaryModel,
+        model,
+        contents,
+        enableGoogleSearch: true,
+        timeoutMs: 14_000,
+      });
+      if (grounded) {
+        const parsed = parseTutorJson(grounded.text);
+        if (parsed) {
+          return { ...parsed, searchQueriesUsed: grounded.searchQueriesUsed };
+        }
+      }
+
+      const plain = await callGeminiEndpoint({
+        apiKey,
+        model,
         contents,
         enableGoogleSearch: false,
         timeoutMs: 10_000,
       });
+      if (plain) {
+        const parsed = parseTutorJson(plain.text);
+        if (parsed) {
+          return { ...parsed, searchQueriesUsed: plain.searchQueriesUsed };
+        }
+      }
+    } catch {
+      // Try next model in list
     }
-
-    if (!result && primaryModel !== fallbackModel) {
-      result = await callGeminiEndpoint({
-        apiKey,
-        model: fallbackModel,
-        contents,
-        enableGoogleSearch: false,
-        timeoutMs: 10_000,
-      });
-    }
-
-    if (!result) return null;
-
-    const parsed = parseTutorJson(result.text);
-    if (!parsed) return null;
-
-    return {
-      ...parsed,
-      searchQueriesUsed: result.searchQueriesUsed,
-    };
-  } catch {
-    return null;
   }
+
+  return null;
 }

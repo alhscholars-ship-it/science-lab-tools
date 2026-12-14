@@ -51,9 +51,9 @@ export function handleScienceSection(q: string, ur: boolean): SectionResponse | 
     return {
       introduction: "Science Engine: Physics & Natural Sciences",
       explanation: ur
-        ? "Physics aur natural sciences qudrati qanoon, energy, maaday, aur space ko samajhtay hain. Aap Ohm's Law, Newton's Laws, Chemistry (molarity, pH), ya Biology (cell, DNA, photosynthesis) ke baray mein pooch sakte hain."
+        ? "Ask me any science, physics, chemistry, biology, or math question."
         : "Physics and natural sciences explain matter, energy, forces, and living systems. Ask about Ohm's Law, Newton's laws, chemistry (molarity, pH), or biology (cells, DNA, photosynthesis).",
-      formula: "v = f * lambda",
+      formula: null,
     };
   }
 
