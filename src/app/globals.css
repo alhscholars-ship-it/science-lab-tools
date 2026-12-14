@@ -3278,3 +3278,10 @@ main > div,
   color: #e2e8f0 !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
+
+/* === DARK AI TUTOR & AI TOOLS OVERRIDE === */
+.directory-card, .article-section .article-content { background: linear-gradient(180deg, #0c1326 0%, #070c1a 100%) !important; color: #f8fafc !important; border: 1px solid rgba(34, 211, 238, 0.24) !important; }
+.directory-card h2, .article-section h2, .article-section h3 { color: #ffffff !important; }
+.directory-card p, .directory-card li, .article-section p, .article-section li, .article-section a { color: #cbd5e1 !important; }
+.directory-card__topline span:first-child { color: #e879f9 !important; }
+.directory-card__topline span:last-child { color: #67e8f9 !important; }

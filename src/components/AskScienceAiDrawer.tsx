@@ -14,7 +14,9 @@ type AiMessage = {
   imageDataUrl?: string;
 };
 
-const SAMPLES = [
+const HISTORY_STORAGE_KEY = "ask_science_ai_drawer_history_v1";
+
+const SAMPLES_DISABLED = [
   {
     id: "molarity",
     label: "Molarity (0.5 mol / 0.25 L)",
@@ -73,13 +75,101 @@ export default function AskScienceAiDrawer({
     mimeType: string;
     dataUrl: string;
   } | null>(null);
-  const [messages, setMessages] = useState<AiMessage[]>([
-    {
-      id: "welcome-ask-ai",
-      role: "ai",
-      text: "Salam boss! ASK AI live hai (Gemini Science Brain + Formula & Lab Engine). Koi bhi science numerical, concept, equation ya lab photo bhejein — step-by-step real jawab milega."
+  const welcomeMsg: AiMessage = {
+    id: "welcome-ask-ai",
+    role: "ai",
+    text: "What could I help in science today?"
+  };
+
+  const [messages, setMessages] = useState<AiMessage[]>(() => {
+    if (typeof window === "undefined") return [welcomeMsg];
+    try {
+      const raw = window.localStorage.getItem(HISTORY_STORAGE_KEY);
+      if (!raw) return [welcomeMsg];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : [welcomeMsg];
+    } catch {
+      return [welcomeMsg];
     }
-  ]);
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(messages.slice(-30)));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [messages]);
+
+  type HistorySession = { id: string; title: string; updatedAt: number; messages: AiMessage[] };
+  const SESSIONS_KEY = "ask_science_ai_sessions_v1";
+  const [historyItems, setHistoryItems] = useState<HistorySession[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const raw = window.localStorage.getItem(SESSIONS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.slice(0, 12) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const persistSessions = (items: HistorySession[]) => {
+    setHistoryItems(items);
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(SESSIONS_KEY, JSON.stringify(items.slice(0, 12)));
+    } catch {}
+  };
+
+  const archiveCurrentSession = () => {
+    const userPrompts = messages.filter((m) => m.role === "user");
+    if (userPrompts.length === 0) return;
+    const firstTitle = userPrompts[0].text.trim().slice(0, 42) || "Science Chat";
+    const session: HistorySession = {
+      id: `sess-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      title: firstTitle,
+      updatedAt: Date.now(),
+      messages,
+    };
+    persistSessions([session, ...historyItems.filter((h) => h.title !== firstTitle)].slice(0, 12));
+  };
+
+  const handleNewChat = () => {
+    archiveCurrentSession();
+    setErrorMsg(null);
+    setSelectedImage(null);
+    setInput("");
+    setMessages([
+      {
+        id: "welcome-ask-ai",
+        role: "ai",
+        text: "What could I help in science today?"
+      }
+    ]);
+  };
+
+  const handleDeleteHistory = () => {
+    setErrorMsg(null);
+    setSelectedImage(null);
+    setInput("");
+    persistSessions([]);
+    setMessages([
+      {
+        id: "welcome-ask-ai",
+        role: "ai",
+        text: "What could I help in science today?"
+      }
+    ]);
+  };
+
+  const handleSelectHistory = (item: HistorySession) => {
+    setErrorMsg(null);
+    setMessages(item.messages);
+  };
+
+  const liveUserPrompts = messages.filter((m) => m.role === "user");
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
@@ -230,37 +320,77 @@ export default function AskScienceAiDrawer({
             </button>
             <button
               type="button"
-              onClick={onClose}
-              className="rounded-lg border border-white/15 px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10"
+              onClick={handleNewChat}
+              className="rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition hover:border-cyan-300 hover:bg-cyan-500/20"
             >
-              ESC
+              New Chat
+            </button>
+            <button
+              type="button"
+              onClick={handleDeleteHistory}
+              className="rounded-lg border border-rose-400/35 bg-rose-500/10 px-2.5 py-1.5 text-xs font-semibold text-rose-200 transition hover:border-rose-400 hover:bg-rose-500/20"
+            >
+              Delete History
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close ASK AI"
+              title="Close"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition hover:border-rose-400/50 hover:bg-rose-500/15 hover:text-rose-200"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 6L6 18" />
+                <path d="M6 6l12 12" />
+              </svg>
             </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 border-b border-white/10 bg-[#060913] px-5 py-3">
-          {SAMPLES.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              disabled={loading}
-              onClick={() => sendPrompt(s.q)}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-200 disabled:opacity-50"
-            >
-              {s.label}
-            </button>
-          ))}
+
+
+        <div className="border-b border-white/10 bg-[#070b16] px-5 py-2.5">
+          <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-cyan-300/90">
+            <span>History</span>
+            <span className="text-[10px] text-slate-400">
+              {historyItems.length + (liveUserPrompts.length > 0 ? 1 : 0)} saved
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {liveUserPrompts.length > 0 && (
+              <span className="rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-2.5 py-1 text-xs text-cyan-200">
+                Current: {liveUserPrompts[0].text.slice(0, 32)}
+              </span>
+            )}
+            {historyItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelectHistory(item)}
+                className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-300 transition hover:border-cyan-400/45 hover:text-cyan-200"
+              >
+                {item.title}
+              </button>
+            ))}
+            {historyItems.length === 0 && liveUserPrompts.length === 0 && (
+              <span className="text-xs text-slate-500">No saved chats yet — start asking below.</span>
+            )}
+          </div>
         </div>
 
         <div className="flex-1 space-y-3.5 overflow-y-auto px-5 py-4">
           {messages.map((m) => (
             <div
               key={m.id}
-              className={`max-w-[92%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
-                m.role === "user"
-                  ? "ml-auto border border-violet-400/35 bg-gradient-to-br from-violet-600/35 to-cyan-600/20 text-white"
-                  : "border border-white/10 bg-[#0e1529] text-slate-200"
-              }`}
+              className={
+                m.id === "welcome-ask-ai"
+                  ? "mx-auto my-6 max-w-xl px-2 text-center"
+                  : `max-w-[92%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
+                      m.role === "user"
+                        ? "ml-auto border border-violet-400/35 bg-gradient-to-br from-violet-600/35 to-cyan-600/20 text-white"
+                        : "border border-white/10 bg-[#0e1529] text-slate-200"
+                    }`
+              }
             >
               {m.imageDataUrl && (
                 <div className="mb-2">
@@ -271,7 +401,7 @@ export default function AskScienceAiDrawer({
                   />
                 </div>
               )}
-              <div>{m.text}</div>
+              {m.id === "welcome-ask-ai" ? (<h2 className="bg-gradient-to-r from-white via-cyan-100 to-violet-200 bg-clip-text text-2xl font-bold leading-snug tracking-tight text-transparent sm:text-3xl">{m.text}</h2>) : (<div>{m.text}</div>)}
               {m.formula && (
                 <div className="mt-2.5 rounded-xl border border-cyan-400/25 bg-[#070b14] px-3 py-2 font-mono text-xs text-cyan-300">
                   Formula: {m.formula}
@@ -288,7 +418,7 @@ export default function AskScienceAiDrawer({
           {loading && (
             <div className="inline-flex items-center gap-2 rounded-2xl border border-cyan-400/20 bg-[#0e1529] px-4 py-2.5 text-xs font-medium text-cyan-300">
               <span className="h-2 w-2 animate-ping rounded-full bg-cyan-400" />
-              ASK AI reasoning engine solve kar raha hai...
+              Thinking...
             </div>
           )}
 
