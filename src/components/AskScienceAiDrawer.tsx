@@ -139,7 +139,6 @@ export default function AskScienceAiDrawer({
   const handleNewChat = () => {
     archiveCurrentSession();
     setErrorMsg(null);
-    setSelectedImage(null);
     setInput("");
     setMessages([
       {
@@ -152,7 +151,6 @@ export default function AskScienceAiDrawer({
 
   const handleDeleteHistory = () => {
     setErrorMsg(null);
-    setSelectedImage(null);
     setInput("");
     persistSessions([]);
     setMessages([
@@ -171,7 +169,6 @@ export default function AskScienceAiDrawer({
 
   const handleClearCurrentChat = () => {
     setErrorMsg(null);
-    setSelectedImage(null);
     setInput("");
     setMessages([welcomeMsg]);
   };
@@ -241,7 +238,6 @@ export default function AskScienceAiDrawer({
     const nextMessages = [...messages, userMsg];
     setMessages(nextMessages);
     setInput("");
-    setSelectedImage(null);
     setErrorMsg(null);
     setLoading(true);
 
@@ -484,14 +480,7 @@ export default function AskScienceAiDrawer({
           }}
           className="flex items-center gap-2 border-t border-white/10 bg-[#060913] p-4"
         >
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            onChange={handleFileChange}
-            className="hidden"
-          />
-          <button
+<button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             title="Attach science diagram or lab photo"
