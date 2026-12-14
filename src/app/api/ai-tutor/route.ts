@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { generateGroundedScienceAnswer } from "@/lib/ai/gemini-science-brain";
 import { generateWithCloudAI } from "@/lib/ai/providers/cloud";
 
 type ConversationMessage = {
@@ -33,12 +34,20 @@ function validateConversation(value: unknown): ConversationMessage[] {
     .filter((item) => item.content.length > 0);
 }
 
-function validateImage(value: unknown): { name: string; mimeType: string } | null {
+function validateImage(
+  value: unknown,
+): { name: string; mimeType: string; base64Data: string } | null {
   if (typeof value !== "object" || value === null) return null;
   const record = value as UploadedImagePayload;
-  if (typeof record.dataUrl !== "string" || !record.dataUrl.startsWith("data:image/")) {
-    return null;
-  }
+  if (typeof record.dataUrl !== "string") return null;
+
+  const match = record.dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+  if (!match) return null;
+
+  const detectedMime = match[1];
+  const base64Data = match[2].trim();
+  if (!base64Data) return null;
+
   const name =
     typeof record.name === "string" && record.name.trim()
       ? record.name.trim().slice(0, 120)
@@ -46,8 +55,9 @@ function validateImage(value: unknown): { name: string; mimeType: string } | nul
   const mimeType =
     typeof record.mimeType === "string" && record.mimeType.startsWith("image/")
       ? record.mimeType
-      : "image/jpeg";
-  return { name, mimeType };
+      : detectedMime;
+
+  return { name, mimeType, base64Data };
 }
 
 export async function POST(request: Request) {
@@ -71,45 +81,62 @@ export async function POST(request: Request) {
       );
     }
 
-    const historyBlock =
-      conversation.length > 0
-        ? conversation
-            .map((m) => `${m.role === "assistant" ? "Assistant" : "User"}: ${m.content}`)
-            .join("\n")
-        : "";
+    const userPrompt =
+      rawQuestion ||
+      `Analyze the attached image (${image?.name}) carefully and explain what is visible in clear detail.`;
 
-    const imageNote = image
-      ? `\nAttached Image Info: ${image.name} (${image.mimeType})`
-      : "";
+    let answerText = "";
+    let formula: string | null = null;
+    let example: string | null = null;
 
-    const userPrompt = rawQuestion || `Analyze attached image: ${image?.name}`;
+    if (image) {
+      const grounded = await generateGroundedScienceAnswer({
+        question: userPrompt,
+        conversation,
+        image,
+      });
+      if (grounded) {
+        const parts = [grounded.introduction, grounded.explanation, grounded.learning]
+          .map((p) => (typeof p === "string" ? p.trim() : ""))
+          .filter(Boolean);
+        answerText = parts.join("\n\n");
+        formula = grounded.formula ?? null;
+        example = grounded.example ?? null;
+      }
+    }
 
-    const fullPrompt = [
-      "You are ASK AI on sciencecalchub.com. Answer every user question accurately, naturally, and helpfully.",
-      "Match the user's language (English or Roman Urdu). Do not use stiff bot templates.",
-      historyBlock ? `Recent Conversation:\n${historyBlock}` : "",
-      `Current Question:\n${userPrompt}${imageNote}`,
-    ]
-      .filter(Boolean)
-      .join("\n\n");
+    if (!answerText) {
+      const historyBlock =
+        conversation.length > 0
+          ? conversation
+              .map((m) => `${m.role === "assistant" ? "Assistant" : "User"}: ${m.content}`)
+              .join("\n")
+          : "";
 
-    const answerText = await generateWithCloudAI(fullPrompt);
+      const fullPrompt = [
+        "You are ASK AI on sciencecalchub.com. Answer every user question accurately, naturally, and helpfully.",
+        "Match the user's language (English or Roman Urdu). Do not use stiff bot templates.",
+        historyBlock ? `Recent Conversation:\n${historyBlock}` : "",
+        `Current Question:\n${userPrompt}`,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+
+      answerText = await generateWithCloudAI(fullPrompt);
+    }
 
     return NextResponse.json({
       success: true,
       data: {
         introduction: "ASK AI",
         explanation: answerText,
-        formula: null,
-        example: null,
+        formula,
+        example,
       },
       error: null,
     });
   } catch (err) {
-    const message =
-      err instanceof Error && err.message
-        ? err.message
-        : "Unable to process request with AI provider.";
+    const message = err instanceof Error ? err.message : "Failed to process AI request.";
     return NextResponse.json(
       { success: false, data: null, error: message },
       { status: 500 },

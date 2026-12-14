@@ -164,6 +164,18 @@ export default function AskScienceAiDrawer({
     ]);
   };
 
+  const handleDeleteSingleHistory = (id: string) => {
+    const next = historyItems.filter((item) => item.id !== id);
+    persistSessions(next);
+  };
+
+  const handleClearCurrentChat = () => {
+    setErrorMsg(null);
+    setSelectedImage(null);
+    setInput("");
+    setMessages([welcomeMsg]);
+  };
+
   const handleSelectHistory = (item: HistorySession) => {
     setErrorMsg(null);
     setMessages(item.messages);
@@ -358,19 +370,41 @@ export default function AskScienceAiDrawer({
           </div>
           <div className="flex flex-wrap gap-1.5">
             {liveUserPrompts.length > 0 && (
-              <span className="rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-2.5 py-1 text-xs text-cyan-200">
-                Current: {liveUserPrompts[0].text.slice(0, 32)}
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-2.5 py-1 text-xs text-cyan-200">
+                <span>Current: {liveUserPrompts[0].text.slice(0, 28)}</span>
+                <button
+                  type="button"
+                  onClick={handleClearCurrentChat}
+                  aria-label="Close current chat"
+                  title="Close current chat"
+                  className="inline-flex h-4 w-4 items-center justify-center rounded text-[11px] text-cyan-200/80 transition hover:bg-rose-500/20 hover:text-rose-200"
+                >
+                  ✕
+                </button>
               </span>
             )}
             {historyItems.map((item) => (
-              <button
+              <span
                 key={item.id}
-                type="button"
-                onClick={() => handleSelectHistory(item)}
-                className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-300 transition hover:border-cyan-400/45 hover:text-cyan-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-300 transition hover:border-cyan-400/45"
               >
-                {item.title}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectHistory(item)}
+                  className="text-left transition hover:text-cyan-200"
+                >
+                  {item.title}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteSingleHistory(item.id)}
+                  aria-label={`Delete ${item.title}`}
+                  title="Delete this chat"
+                  className="inline-flex h-4 w-4 items-center justify-center rounded text-[11px] text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-200"
+                >
+                  ✕
+                </button>
+              </span>
             ))}
             {historyItems.length === 0 && liveUserPrompts.length === 0 && (
               <span className="text-xs text-slate-500">No saved chats yet — start asking below.</span>
