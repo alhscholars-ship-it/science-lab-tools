@@ -177,7 +177,7 @@ timeoutMs: number;
 text: string;
 searchQueriesUsed: string[];
 }> {
-const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(
+const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
 params.model,
 )}:generateContent?key=${encodeURIComponent(params.apiKey)}`;
 
