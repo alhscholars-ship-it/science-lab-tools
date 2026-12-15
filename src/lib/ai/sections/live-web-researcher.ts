@@ -1,4 +1,5 @@
 import { type SectionResponse, normalizeInput } from "./conversation-memory";
+import { isEnglishSwitchRequest, isRomanUrduSwitchRequest } from "../language-detector";
 import { saveLearnedKnowledge } from "./self-learning-memory";
 
 const NOISE_WORDS = new Set([
