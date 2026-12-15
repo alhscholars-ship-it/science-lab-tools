@@ -39,6 +39,7 @@ function normalizeUserTypos(input: string): string {
     .replace(/\bphuysics\b/gi, "physics")
     .replace(/\bphyics\b/gi, "physics")
     .replace(/\bchemistery\b/gi, "chemistry")
+    .replace(/\bchmistery\b/gi, "chemistry")
     .replace(/\bbiologyy\b/gi, "biology")
     .replace(/\bhaoi\b/gi, "hai")
     .replace(/\bcheeze\b/gi, "cheez")
