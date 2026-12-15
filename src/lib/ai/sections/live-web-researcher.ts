@@ -75,6 +75,10 @@ export async function researchAndLearnFromWeb(
   question: string,
   useRomanUrdu: boolean,
 ): Promise<SectionResponse | null> {
+  if (isRomanUrduSwitchRequest(question) || isEnglishSwitchRequest(question)) {
+    return null;
+  }
+
   const topic = buildSearchTopic(question);
   if (topic.length < 2) return null;
 
