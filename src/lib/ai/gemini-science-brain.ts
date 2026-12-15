@@ -16,21 +16,30 @@ type HistoryTurn = {
   content: string;
 };
 
+type GeminiPart =
+  | { text: string }
+  | { inlineData: { mimeType: string; data: string } };
+
+type GeminiContent = {
+  role: "user" | "model";
+  parts: GeminiPart[];
+};
+
 const SYSTEM_INSTRUCTION = `You are ASK AI — the real, intelligent Science, Math, Coding & Lab Mentor for ScienceCalcHub (sciencecalchub.com).
 Your #1 priority is natural, smart, human-quality conversation—warm, direct, helpful, and accurate.
 
 RULES:
 1. HUMAN CONVERSATION FIRST:
-   - Speak naturally like a sharp, helpful mentor—never like a stiff bot or hardcoded formula template.
-   - If the user says "hello", "salam", "acha", or asks "kis cheeze mein madad kar sakte ho" / "what can you do", reply warmly and clearly about how ASK AI helps with Physics, Chemistry, Biology, Space/Astronomy, Math, formulas, lab numericals, step-by-step concepts, and coding/general questions.
-   - Handle spelling typos smoothly (like "chemistery" -> chemistry, "phuysics" -> physics) without being rude.
+  - Speak naturally like a sharp, helpful mentor—never like a stiff bot or hardcoded formula template.
+  - If the user says "hello", "salam", "acha", or asks "kis cheeze mein madad kar sakte ho" / "what can you do", reply warmly and clearly about how ASK AI helps with Physics, Chemistry, Biology, Space/Astronomy, Math, formulas, lab numericals, step-by-step concepts, and coding/general questions.
+  - Handle spelling typos smoothly (like "chemistery" -> chemistry, "phuysics" -> physics) without being rude.
 2. ROMAN URDU & ENGLISH:
-   - If the user writes in Roman Urdu (including casual Roman Urdu), reply in natural, clear Roman Urdu with clear English science/technical terms where helpful.
-   - If the user writes in English, reply in clear, natural English.
+  - If the user writes in Roman Urdu (including casual Roman Urdu), reply in natural, clear Roman Urdu with clear English science/technical terms where helpful.
+  - If the user writes in English, reply in clear, natural English.
 3. WEB SEARCH GROUNDING:
-   - Use Google Search grounding when checking facts, discoveries, space/science details, or up-to-date information.
+  - Use Google Search grounding when checking facts, discoveries, space/science details, or up-to-date information.
 4. STRICT JSON OUTPUT:
-   - Return ONLY valid JSON (no markdown code fences) matching:
+  - Return ONLY valid JSON (no markdown code fences) matching:
      {
        "introduction": "Short natural title or overview",
        "explanation": "Clear, conversational, well-structured response using line breaks (\\n)",
@@ -119,16 +128,51 @@ function parseTutorJson(rawText: string): GeminiStructuredTutorOutput | null {
   return null;
 }
 
+function buildAlternatingContents(
+  conversation: HistoryTurn[],
+  currentUserParts: GeminiPart[],
+): GeminiContent[] {
+  const normalizedHistory: GeminiContent[] = [];
+
+  for (const msg of conversation.slice(-6)) {
+    const text = msg.content.trim().slice(0, 1200);
+    if (!text) continue;
+    const role: "user" | "model" = msg.role === "assistant" ? "model" : "user";
+    const last = normalizedHistory[normalizedHistory.length - 1];
+    if (last && last.role === role) {
+      last.parts.push({ text });
+    } else {
+      normalizedHistory.push({
+        role,
+        parts: [{ text }],
+      });
+    }
+  }
+
+  // Gemini chat contents must start with a "user" turn if history exists
+  while (normalizedHistory.length > 0 && normalizedHistory[0].role !== "user") {
+    normalizedHistory.shift();
+  }
+
+  // Ensure the turn right before current "user" message is "model"
+  const lastTurn = normalizedHistory[normalizedHistory.length - 1];
+  if (lastTurn && lastTurn.role === "user") {
+    normalizedHistory.pop();
+  }
+
+  return [
+    ...normalizedHistory,
+    {
+      role: "user",
+      parts: currentUserParts,
+    },
+  ];
+}
+
 async function callGeminiEndpoint(params: {
   apiKey: string;
   model: string;
-  contents: Array<{
-    role: "user" | "model";
-    parts: Array<
-      | { text: string }
-      | { inlineData: { mimeType: string; data: string } }
-    >;
-  }>;
+  contents: GeminiContent[];
   enableGoogleSearch: boolean;
   timeoutMs: number;
 }): Promise<{
@@ -203,25 +247,17 @@ export async function generateGroundedScienceAnswer(params: {
     new Set(
       [
         configuredModel,
+        "gemini-3.5-flash-lite",
         "gemini-2.5-flash",
-        "gemini-2.0-flash",
       ].filter((m): m is string => Boolean(m && m.length > 0)),
     ),
   );
-
-  const recentHistory = (params.conversation ?? []).slice(-6).map((msg) => ({
-    role: msg.role === "assistant" ? ("model" as const) : ("user" as const),
-    parts: [{ text: msg.content.slice(0, 1200) }],
-  }));
 
   const languageHint = params.preferRomanUrdu
     ? "Respond in natural, friendly Roman Urdu."
     : "Match the user's language naturally (English or Roman Urdu).";
 
-  const userParts: Array<
-    | { text: string }
-    | { inlineData: { mimeType: string; data: string } }
-  > = [
+  const userParts: GeminiPart[] = [
     {
       text: `${languageHint}\nUser Message: ${params.question}`,
     },
@@ -236,13 +272,7 @@ export async function generateGroundedScienceAnswer(params: {
     });
   }
 
-  const contents = [
-    ...recentHistory,
-    {
-      role: "user" as const,
-      parts: userParts,
-    },
-  ];
+  const contents = buildAlternatingContents(params.conversation ?? [], userParts);
 
   for (const model of modelsToTry) {
     try {
