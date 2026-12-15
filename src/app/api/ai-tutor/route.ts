@@ -114,10 +114,13 @@ export async function POST(request: Request) {
       data,
       error: null,
     });
-  } catch {
-    return NextResponse.json(
-      { success: false, data: null, error: "Unable to process request." },
-      { status: 500 },
-    );
-  }
+  } catch (err) {
+const rawMsg = err instanceof Error ? err.message : "Unable to process request.";
+const safeMsg = rawMsg.replace(/AIza[0-9A-Za-z_-]+/g, "[REDACTED]");
+console.error("[/api/ai-tutor] error:", err);
+return NextResponse.json(
+  { success: false, data: null, error: safeMsg || "Unable to process request." },
+  { status: 500 },
+);
+}
 }
