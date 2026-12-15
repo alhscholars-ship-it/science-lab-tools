@@ -245,7 +245,7 @@ question: string;
 conversation?: HistoryTurn[];
 image?: { name: string; mimeType: string; base64Data: string } | null;
 preferRomanUrdu?: boolean;
-}): Promise<GeminiStructuredTutorOutput null |> {
+}): Promise<GeminiStructuredTutorOutput | null> {
 const apiKey = getGeminiApiKey();
 if (!apiKey) return null;
 
