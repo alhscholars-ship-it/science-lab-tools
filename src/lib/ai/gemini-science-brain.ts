@@ -317,7 +317,7 @@ try {
 }
 
 if (lastError instanceof Error) {
-throw lastError;
+console.warn("[gemini-science-brain] falling back to local engines:", lastError.message);
 }
 
 return null;
