@@ -43,7 +43,7 @@ function validateImage(value: unknown): {
   const img = value as ImagePayload;
   if (
     typeof img.dataUrl !== "string" ||
-    !img.dataUrl.startsWith("data:image/") ||
+    !/^data:image\/(?:png|jpeg|jpg|webp);base64,/i.test(img.dataUrl) ||
     img.dataUrl.length > 6 * 1024 * 1024
   ) {
     return null;

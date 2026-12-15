@@ -1,7 +1,17 @@
 import { type SectionResponse } from "./conversation-memory";
 
 export function handleScienceSection(q: string, ur: boolean): SectionResponse | null {
-  const low = q.toLowerCase();
+  const low = q.toLowerCase().trim();
+
+  if (/^(hello|hi|hey|salam|assalam\s*o\s*alaikum|assalamualaikum|aoa|acha|ok|okay)\b/i.test(low)) {
+    return {
+      introduction: "ASK AI — Science Mentor",
+      explanation: ur
+        ? "Wa Alaikum Assalam / Hello! Main ASK AI hoon. Aap mujh se Physics, Chemistry, Biology, Space, ya kisi bhi science concept aur formula ke baray mein aasaan Roman Urdu ya English mein pooch sakte hain."
+        : "Hello! I am ASK AI. Ask me about Physics, Chemistry, Biology, space, formulas, or step-by-step science concepts in English or Roman Urdu.",
+      formula: null,
+    };
+  }
 
   if (/\b(ohm|ohms\s+law|voltage|current|resistance|ampere)\b/.test(low)) {
     return {
@@ -16,7 +26,9 @@ export function handleScienceSection(q: string, ur: boolean): SectionResponse | 
   if (/\b(newton|force|mass|acceleration|velocity|density|molarity|kinetic|potential)\b/.test(low)) {
     return null;
   }
-  if (/\b(newton.*second|second.*law|force aur acceleration)\b/.test(low)) { return null; }
+  if (/\b(newton.*second|second.*law|force aur acceleration)\b/.test(low)) {
+    return null;
+  }
   if (/\b(newton|force|acceleration|momentum|gravity|kinematics|work|energy|power)\b/.test(low)) {
     return {
       introduction: "Science Engine: Physics — Mechanics",
@@ -51,8 +63,8 @@ export function handleScienceSection(q: string, ur: boolean): SectionResponse | 
     return {
       introduction: "Science Engine: Physics & Natural Sciences",
       explanation: ur
-        ? "Ask me any science, physics, chemistry, biology, or math question."
-        : "Physics and natural sciences explain matter, energy, forces, and living systems. Ask about Ohm's Law, Newton's laws, chemistry (molarity, pH), or biology (cells, DNA, photosynthesis).",
+        ? "Physics aur science maaday (matter), energy, forces, motion, aur qudrati qawanoon ka mutala kartay hain—masalan gravity, light, electricity, aur heat. Aap kisi bhi topic ya formula ke baray mein mazeed pooch sakte hain."
+        : "Science and physics study the natural world, matter, energy, motion, forces, and fundamental laws such as gravity, electricity, waves, and chemical or biological systems.",
       formula: null,
     };
   }

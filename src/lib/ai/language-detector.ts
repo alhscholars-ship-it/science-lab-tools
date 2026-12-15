@@ -112,7 +112,7 @@ export function detectResponseLanguage(
   const lower = text.toLowerCase();
 
   if (
-    /\b(kya|kia|kiya|kaise|kesy|kesay|kaisay|hai|ha|hain|hein|hn|haoi|mein|main|ma|me|mujhe|mughe|muje|mjy|mujhy|samjhao|samjha|samagh|samajh|samjh|batao|btao|bta|btaein|btaen|kyun|kiun|kyu|hota|hoti|hote|krti|karti|karta|kar|kr|kro|karo|ker|kehna|bolo|bolna|chahiye|chahta|chahti|nahi|nai|nhi|acha|achi|theek|thik|madad|sakta|sakti|sakte|rsakte|kis|cheeze|cheez|him|hoon|hain|kon|kaun|aur|or|bnana|bna|likh)\b/.test(
+    /\b(kya|kia|kiya|kaise|kesy|kesay|kaisay|hai|ha|hain|hein|hn|haoi|mein|main|mujhe|mughe|muje|mjy|mujhy|samjhao|samjha|samagh|samajh|samjh|batao|btao|bta|btaein|btaen|kyun|kiun|kyu|hota|hoti|hote|krti|karti|karta|kar|kr|kro|karo|ker|kehna|bolo|bolna|chahiye|chahta|chahti|nahi|nai|nhi|acha|achi|theek|thik|madad|sakta|sakti|sakte|rsakte|kis|cheeze|cheez|him|hoon|kon|kaun|aur|or|bnana|bna|likh)\b/.test(
       lower,
     )
   ) {
@@ -150,6 +150,11 @@ export function detectConversationResponseLanguage(
     isEnglishSwitchRequest(question)
   ) {
     return currentLanguage;
+  }
+
+  // If the current question clearly uses English words and has no Roman Urdu markers, keep it English
+  if (currentLanguage === "English") {
+    return "English";
   }
 
   for (const message of [...conversation].reverse()) {

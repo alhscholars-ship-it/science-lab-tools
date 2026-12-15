@@ -12,34 +12,73 @@ export type AllInOneResponse = {
   formula?: string | null;
 };
 
+function hasRomanUrduCue(text: string): boolean {
+  return /\b(kya|kia|kiya|kaise|kesy|kesay|kaisay|hai|ha|hain|mein|main|mujhe|samjhao|batao|btao|kyun|kiun|kyu|hota|hoti|hote|krti|karti|karta|kar|kro|karo|likh|likho|cheeze|cheez|hoon|kon|kaun|aur|or|bnana|bna)\b/i.test(
+    text,
+  );
+}
+
+function buildHtmlScriptReply(useRomanUrdu: boolean): AllInOneResponse {
+  const htmlCode = [
+    "```html",
+    "<!DOCTYPE html>",
+    "<html lang=\"en\">",
+    "<head>",
+    "  <meta charset=\"UTF-8\" />",
+    "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+    "  <title>ScienceCalcHub Starter</title>",
+    "</head>",
+    "<body>",
+    "  <h1>Hello World</h1>",
+    "  <p>Starter HTML page ready.</p>",
+    "</body>",
+    "</html>",
+    "```",
+  ].join("\n");
+
+  return {
+    introduction: "HTML Starter Script",
+    explanation: useRomanUrdu
+      ? `Yeh aik buniyadi HTML script hai jo aap index.html mein save kar ke browser mein chala sakte hain:\n\n${htmlCode}`
+      : `Here is a basic HTML starter script you can save as index.html and open in your browser:\n\n${htmlCode}`,
+    formula: null,
+  };
+}
+
 export function handleAllInOneDirectIntent(
   question: string,
   useRomanUrdu: boolean,
   conversation: ChatTurn[] = [],
 ): AllInOneResponse | null {
-  const taught = handleExplicitTeaching(question, useRomanUrdu);
+  const effectiveRomanUrdu = useRomanUrdu && hasRomanUrduCue(question);
+
+  const taught = handleExplicitTeaching(question, effectiveRomanUrdu);
   if (taught) return taught;
 
-  const social = handleSocialAndSmallTalk(question, useRomanUrdu);
-  if (social) return social;
+  if (/\b(html|css|webpage|web\s*page|landing\s*page)\b/i.test(question) && /\b(script|code|likh|bna|bnana|template|starter)\b/i.test(question)) {
+    return buildHtmlScriptReply(effectiveRomanUrdu);
+  }
 
-  const creative = handleCreativeSection(question, useRomanUrdu, conversation);
-  if (creative) return creative;
-
-  const math = handleMathSection(question, useRomanUrdu, conversation);
-  if (math) return math;
-
-  const science = handleScienceSection(question, useRomanUrdu);
-  if (science) return science;
-
-  const coding = handleCodingSection(question, useRomanUrdu, conversation);
+  const coding = handleCodingSection(question, effectiveRomanUrdu, conversation);
   if (coding) return coding;
 
-  const world = handleWorldAndHistorySection(question, useRomanUrdu, conversation);
+  const social = handleSocialAndSmallTalk(question, effectiveRomanUrdu);
+  if (social) return social;
+
+  const math = handleMathSection(question, effectiveRomanUrdu, conversation);
+  if (math) return math;
+
+  const science = handleScienceSection(question, effectiveRomanUrdu);
+  if (science) return science;
+
+  const world = handleWorldAndHistorySection(question, effectiveRomanUrdu, conversation);
   if (world) return world;
 
+  const creative = handleCreativeSection(question, effectiveRomanUrdu, conversation);
+  if (creative) return creative;
+
   const isPureLangSwitch = /^(?:in\s+)?(?:english|angrezi|roman\s+urdu|raoman\s+urdu|urdu)\s*(?:ma|mein|me)?\s*(?:batao|btao|bolo|samjhao|likho|karo|kro|please|plz)?$/i.test(question.trim());
-  const learned = !isPureLangSwitch ? queryLearnedKnowledge(question, useRomanUrdu) : null;
+  const learned = !isPureLangSwitch ? queryLearnedKnowledge(question, effectiveRomanUrdu) : null;
   if (learned) return learned;
 
   if (isFollowUpDetailRequest(question)) {
@@ -47,7 +86,7 @@ export function handleAllInOneDirectIntent(
     if (prev) {
       return {
         introduction: "Enhanced Follow-Up",
-        explanation: useRomanUrdu
+        explanation: effectiveRomanUrdu
           ? `Pichle topic par mazeed wazahat:\n${prev.slice(0, 420)}\n\nAap kisi khaas point, formula, code example, ya step-by-step calculation ka naam likh kar isay mazeed deep kar sakte hain.`
           : `Expanded follow-up on the previous topic:\n${prev.slice(0, 420)}\n\nAsk for a specific formula, worked example, or code snippet to go deeper.`,
         formula: null,
