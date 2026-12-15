@@ -10,8 +10,6 @@ type AiMessage = {
   text: string;
   formula?: string;
   example?: string;
-  imageName?: string;
-  imageDataUrl?: string;
 };
 
 const HISTORY_STORAGE_KEY = "ask_science_ai_drawer_history_v1";
@@ -70,11 +68,6 @@ export default function AskScienceAiDrawer({
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [selectedImage, setSelectedImage] = useState<{
-    name: string;
-    mimeType: string;
-    dataUrl: string;
-  } | null>(null);
   const welcomeMsg: AiMessage = {
     id: "welcome-ask-ai",
     role: "ai",
@@ -180,7 +173,6 @@ export default function AskScienceAiDrawer({
 
   const liveUserPrompts = messages.filter((m) => m.role === "user");
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -195,44 +187,16 @@ export default function AskScienceAiDrawer({
 
   if (!open) return null;
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setErrorMsg("Sirf image file (PNG, JPG, WEBP, GIF) attach karein.");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setErrorMsg(null);
-        setSelectedImage({
-          name: file.name,
-          mimeType: file.type,
-          dataUrl: reader.result
-        });
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
   const sendPrompt = async (rawText: string) => {
     const clean = rawText.trim();
-    if ((!clean && !selectedImage) || loading) return;
+    if (!clean || loading) return;
 
-    const activeImg = selectedImage;
-    const promptToSend =
-      clean ||
-      (lang === "ur"
-        ? `Is photo (${activeImg?.name || "image"}) ko Roman Urdu mein analyze aur explain karein.`
-        : `Analyze and explain this uploaded image (${activeImg?.name || "image"}).`);
+    const promptToSend = clean;
 
     const userMsg: AiMessage = {
       id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       role: "user",
-      text: clean || `Attached image: ${activeImg?.name}`,
-      imageName: activeImg?.name,
-      imageDataUrl: activeImg?.dataUrl
+      text: clean
     };
 
     const nextMessages = [...messages, userMsg];
@@ -245,8 +209,6 @@ export default function AskScienceAiDrawer({
       const conversationPayload = nextMessages.slice(-8).map((m) => ({
         role: m.role === "ai" ? "assistant" : "user",
         content: m.text,
-        imageName: m.imageName,
-        imageDataUrl: m.imageDataUrl
       }));
 
       const localizedQuestion =
@@ -259,14 +221,7 @@ export default function AskScienceAiDrawer({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           question: localizedQuestion,
-          conversation: conversationPayload,
-          image: activeImg
-            ? {
-                name: activeImg.name,
-                mimeType: activeImg.mimeType,
-                dataUrl: activeImg.dataUrl
-              }
-            : undefined
+          conversation: conversationPayload
         })
       });
 
@@ -315,7 +270,7 @@ export default function AskScienceAiDrawer({
               </span>
             </div>
             <div className="mt-0.5 text-xs text-slate-400">
-              Gemini Science Brain • Step-by-Step Solver • Vision Lab
+              Gemini Science Brain • Step-by-Step Solver
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -422,15 +377,6 @@ export default function AskScienceAiDrawer({
                     }`
               }
             >
-              {m.imageDataUrl && (
-                <div className="mb-2">
-                  <img
-                    src={m.imageDataUrl}
-                    alt={m.imageName || "Uploaded science image"}
-                    className="max-h-44 rounded-xl border border-white/15 object-contain"
-                  />
-                </div>
-              )}
               {m.id === "welcome-ask-ai" ? (<h2 className="bg-gradient-to-r from-white via-cyan-100 to-violet-200 bg-clip-text text-2xl font-bold leading-snug tracking-tight text-transparent sm:text-3xl">{m.text}</h2>) : (<div>{m.text}</div>)}
               {m.formula && (
                 <div className="mt-2.5 rounded-xl border border-cyan-400/25 bg-[#070b14] px-3 py-2 font-mono text-xs text-cyan-300">
@@ -460,19 +406,6 @@ export default function AskScienceAiDrawer({
           <div ref={bottomRef} />
         </div>
 
-        {selectedImage && (
-          <div className="flex items-center justify-between border-t border-white/10 bg-[#0b1224] px-5 py-2 text-xs text-cyan-200">
-            <span className="truncate">📎 {selectedImage.name}</span>
-            <button
-              type="button"
-              onClick={() => setSelectedImage(null)}
-              className="ml-3 text-rose-300 hover:underline"
-            >
-              Remove
-            </button>
-          </div>
-        )}
-
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -480,14 +413,6 @@ export default function AskScienceAiDrawer({
           }}
           className="flex items-center gap-2 border-t border-white/10 bg-[#060913] p-4"
         >
-<button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            title="Attach science diagram or lab photo"
-            className="rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-semibold text-cyan-200 transition hover:border-cyan-400/40"
-          >
-            📷
-          </button>
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
