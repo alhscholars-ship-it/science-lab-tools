@@ -44,7 +44,7 @@ export function CategoryHub({
           {calculators.map((calculator) => (
             <article key={calculator.slug}>
               <h3>
-                <Link href={calculator.href}>
+                <Link href={calculator.href ?? `/calculators/${calculator.slug}`}>
                   {calculator.name}
                 </Link>
               </h3>
