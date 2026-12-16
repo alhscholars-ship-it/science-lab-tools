@@ -226,7 +226,7 @@ export function CalculatorDirectory({
 
                 <Link
                   className="mt-5 inline-flex items-center justify-between rounded-xl border border-cyan-400/25 bg-[#060a14] px-4 py-2.5 text-xs font-extrabold tracking-wide text-cyan-200 transition group-hover:border-cyan-400/60 group-hover:bg-gradient-to-r group-hover:from-violet-600 group-hover:to-cyan-500 group-hover:text-white"
-                  href={calculator.href}
+                  href={calculator.href ?? `/calculators/${calculator.slug}`}
                 >
                   <span>Open calculator</span>
                   <span aria-hidden="true">→</span>
