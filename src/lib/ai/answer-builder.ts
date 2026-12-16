@@ -311,7 +311,7 @@ export async function buildScienceAnswer(
   const calculator = detectCalculator(question);
   const values = extractValues(question);
   const calculation = calculateScience(route.topic, values, question);
-  const calculators = calculator ? [calculator.href] : route.calculators;
+  const calculators = calculator ? [calculator.href ?? `/calculators/${calculator.slug}`] : route.calculators;
 
   // Attempt Gemini + Google Search Grounding first when GEMINI_API_KEY is configured
   const geminiResult = await generateGroundedScienceAnswer({

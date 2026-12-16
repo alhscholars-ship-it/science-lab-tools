@@ -243,7 +243,7 @@ export function RelatedCalculators({
             <span>{calculator.category}</span>
 
             <h3>
-              <Link href={calculator.href}>
+              <Link href={calculator.href ?? `/calculators/${calculator.slug}`}>
                 {calculator.name}
               </Link>
             </h3>
@@ -252,7 +252,7 @@ export function RelatedCalculators({
 
             <Link
               className="related-calculators__link"
-              href={calculator.href}
+              href={calculator.href ?? `/calculators/${calculator.slug}`}
             >
               Open calculator
               <span aria-hidden="true">→</span>

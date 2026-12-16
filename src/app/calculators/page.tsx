@@ -61,7 +61,7 @@ const collectionSchema = {
       "@type": "ListItem",
       position: index + 1,
       name: calculator.name,
-      url: absoluteUrl(calculator.href),
+      url: absoluteUrl(calculator.href ?? `/calculators/${calculator.slug}`),
     })),
   },
 };
