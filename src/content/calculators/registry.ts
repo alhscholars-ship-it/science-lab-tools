@@ -1993,4 +1993,2697 @@ export const calculators: readonly CalculatorDefinition[] = [
     ],
   },
 
+  {
+    slug: "carnot-efficiency-calculator",
+    name: "Carnot Efficiency Calculator",
+    shortDescription: "Calculate maximum theoretical Carnot engine efficiency from hot and cold reservoir temperatures.",
+    category: "Physics",
+    href: "/calculators/carnot-efficiency-calculator",
+    keywords: ["carnot efficiency calculator","carnot cycle efficiency","heat engine efficiency formula"],
+    relatedCalculators: ["specific-heat-calculator","power-calculator","scientific-unit-converter"],
+    relatedFormulas: ["carnot-efficiency","first-law-of-thermodynamics","entropy-change"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "thermal-expansion-calculator",
+    name: "Thermal Expansion Calculator",
+    shortDescription: "Calculate linear, area, or volumetric thermal expansion for solids and liquids across temperature changes.",
+    category: "Physics",
+    href: "/calculators/thermal-expansion-calculator",
+    keywords: ["thermal expansion calculator","linear expansion formula","volumetric thermal expansion"],
+    relatedCalculators: ["specific-heat-calculator","density-calculator","scientific-unit-converter"],
+    relatedFormulas: ["linear-thermal-expansion","volumetric-thermal-expansion","heat-conduction-fourier"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "heat-conduction-calculator",
+    name: "Heat Conduction Calculator",
+    shortDescription: "Calculate steady-state conductive heat transfer rate using thermal conductivity, area, thickness, and temperature gradient.",
+    category: "Physics",
+    href: "/calculators/heat-conduction-calculator",
+    keywords: ["heat conduction calculator","fourier law heat transfer","thermal conductivity calculator"],
+    relatedCalculators: ["thermal-expansion-calculator","specific-heat-calculator","power-calculator"],
+    relatedFormulas: ["heat-conduction-fourier","stefan-boltzmann-law","specific-heat"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "blackbody-radiation-calculator",
+    name: "Blackbody Radiation Calculator",
+    shortDescription: "Calculate radiated power, Wien peak wavelength, or surface temperature for an ideal blackbody radiator.",
+    category: "Physics",
+    href: "/calculators/blackbody-radiation-calculator",
+    keywords: ["blackbody radiation calculator","stefan boltzmann calculator","wiens displacement law calculator"],
+    relatedCalculators: ["heat-conduction-calculator","power-calculator","scientific-unit-converter"],
+    relatedFormulas: ["stefan-boltzmann-law","wiens-displacement-law","photon-energy"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "buoyancy-archimedes-calculator",
+    name: "Buoyancy & Archimedes Calculator",
+    shortDescription: "Calculate buoyant force, displaced fluid volume, or apparent weight using Archimedes principle.",
+    category: "Physics",
+    href: "/calculators/buoyancy-archimedes-calculator",
+    keywords: ["buoyancy calculator","archimedes principle calculator","apparent weight in fluid"],
+    relatedCalculators: ["density-calculator","pressure-calculator","weight-calculator"],
+    relatedFormulas: ["archimedes-buoyant-force","hydrostatic-pressure","density"],
+    relatedGuides: ["/guides/force-explained","/guides/physics-fundamentals"],
+  },
+  {
+    slug: "bernoulli-flow-calculator",
+    name: "Bernoulli Flow & Torricelli Calculator",
+    shortDescription: "Analyze fluid velocity, pressure, elevation head, and Torricelli efflux speed in steady inviscid flow.",
+    category: "Physics",
+    href: "/calculators/bernoulli-flow-calculator",
+    keywords: ["bernoulli equation calculator","torricelli efflux velocity","fluid dynamics calculator"],
+    relatedCalculators: ["pressure-calculator","density-calculator","velocity-calculator"],
+    relatedFormulas: ["bernoullis-equation","continuity-equation-fluid","torricelli-efflux-speed"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "reynolds-number-calculator",
+    name: "Reynolds Number Calculator",
+    shortDescription: "Determine laminar, transitional, or turbulent flow regime from fluid density, speed, diameter, and viscosity.",
+    category: "Physics",
+    href: "/calculators/reynolds-number-calculator",
+    keywords: ["reynolds number calculator","laminar vs turbulent flow","pipe flow calculator"],
+    relatedCalculators: ["bernoulli-flow-calculator","density-calculator","scientific-unit-converter"],
+    relatedFormulas: ["reynolds-number","poiseuille-flow-rate","continuity-equation-fluid"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "poiseuille-flow-calculator",
+    name: "Poiseuille Flow Calculator",
+    shortDescription: "Calculate volumetric flow rate or pressure drop for laminar viscous flow through a cylindrical pipe.",
+    category: "Physics",
+    href: "/calculators/poiseuille-flow-calculator",
+    keywords: ["poiseuille flow calculator","laminar pipe flow rate","viscous flow resistance"],
+    relatedCalculators: ["reynolds-number-calculator","pressure-calculator","scientific-unit-converter"],
+    relatedFormulas: ["poiseuille-flow-rate","reynolds-number","pressure"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "snells-law-calculator",
+    name: "Snell's Law & Refraction Calculator",
+    shortDescription: "Calculate refracted angle, incident angle, refractive index, or critical angle at a boundary.",
+    category: "Physics",
+    href: "/calculators/snells-law-calculator",
+    keywords: ["snells law calculator","refraction angle calculator","critical angle calculator"],
+    relatedCalculators: ["thin-lens-calculator","wave-speed-calculator","scientific-unit-converter"],
+    relatedFormulas: ["snells-law-refraction","critical-angle-optics","brewsters-angle"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "thin-lens-calculator",
+    name: "Thin Lens & Magnification Calculator",
+    shortDescription: "Solve focal length, object distance, image distance, and linear magnification for converging or diverging lenses.",
+    category: "Physics",
+    href: "/calculators/thin-lens-calculator",
+    keywords: ["thin lens calculator","lens formula calculator","lens magnification calculator"],
+    relatedCalculators: ["snells-law-calculator","scientific-unit-converter","significant-figures-calculator"],
+    relatedFormulas: ["thin-lens-equation","lens-magnification","lens-power-diopters"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "double-slit-interference-calculator",
+    name: "Double-Slit Interference Calculator",
+    shortDescription: "Calculate fringe spacing, bright/dark fringe positions, slit separation, or wavelength in Young's experiment.",
+    category: "Physics",
+    href: "/calculators/double-slit-interference-calculator",
+    keywords: ["double slit interference calculator","youngs double slit fringe spacing","wave optics calculator"],
+    relatedCalculators: ["diffraction-grating-calculator","wave-speed-calculator","snells-law-calculator"],
+    relatedFormulas: ["double-slit-fringe-spacing","double-slit-maxima","diffraction-grating-equation"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "diffraction-grating-calculator",
+    name: "Diffraction Grating Calculator",
+    shortDescription: "Calculate diffraction angle, grating line spacing, spectral order, or wavelength for optical gratings.",
+    category: "Physics",
+    href: "/calculators/diffraction-grating-calculator",
+    keywords: ["diffraction grating calculator","grating equation calculator","spectral order angle"],
+    relatedCalculators: ["double-slit-interference-calculator","wave-speed-calculator","snells-law-calculator"],
+    relatedFormulas: ["diffraction-grating-equation","braggs-law-diffraction","double-slit-fringe-spacing"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "braggs-law-calculator",
+    name: "Bragg's Law Calculator",
+    shortDescription: "Calculate crystal lattice plane spacing, Bragg angle, diffraction order, or X-ray wavelength.",
+    category: "Physics",
+    href: "/calculators/braggs-law-calculator",
+    keywords: ["braggs law calculator","x ray diffraction spacing","crystal lattice calculator"],
+    relatedCalculators: ["diffraction-grating-calculator","wave-speed-calculator","scientific-notation-calculator"],
+    relatedFormulas: ["braggs-law-diffraction","diffraction-grating-equation","de-broglie-wavelength"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "doppler-shift-calculator",
+    name: "Doppler Effect Calculator",
+    shortDescription: "Calculate observed frequency or wavelength shift for moving sound sources, observers, or wave mediums.",
+    category: "Physics",
+    href: "/calculators/doppler-shift-calculator",
+    keywords: ["doppler effect calculator","doppler shift frequency","sound doppler calculator"],
+    relatedCalculators: ["wave-speed-calculator","velocity-calculator","acceleration-calculator"],
+    relatedFormulas: ["doppler-effect-wave","wave-speed","decibel-sound-level"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "decibel-level-calculator",
+    name: "Decibel & Sound Intensity Calculator",
+    shortDescription: "Convert sound or signal power/intensity ratios to decibels (dB) and back to linear ratios.",
+    category: "Physics",
+    href: "/calculators/decibel-level-calculator",
+    keywords: ["decibel calculator","sound intensity level db","power ratio to db"],
+    relatedCalculators: ["wave-speed-calculator","doppler-shift-calculator","scientific-notation-calculator"],
+    relatedFormulas: ["decibel-sound-level","sound-intensity-inverse-square","wave-speed"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "simple-pendulum-calculator",
+    name: "Simple Pendulum Calculator",
+    shortDescription: "Calculate period, frequency, length, or local gravitational acceleration for a simple pendulum.",
+    category: "Physics",
+    href: "/calculators/simple-pendulum-calculator",
+    keywords: ["simple pendulum calculator","pendulum period formula","gravity from pendulum"],
+    relatedCalculators: ["acceleration-due-to-gravity-calculator","angular-frequency-calculator","wave-speed-calculator"],
+    relatedFormulas: ["simple-pendulum-period","mass-spring-shm-period","angular-frequency"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "mass-spring-shm-calculator",
+    name: "Mass-Spring SHM Calculator",
+    shortDescription: "Calculate oscillation period, angular frequency, maximum speed, or spring constant in simple harmonic motion.",
+    category: "Physics",
+    href: "/calculators/mass-spring-shm-calculator",
+    keywords: ["mass spring shm calculator","simple harmonic motion frequency","spring oscillation period"],
+    relatedCalculators: ["hookes-law-calculator","elastic-potential-energy-calculator","simple-pendulum-calculator"],
+    relatedFormulas: ["mass-spring-shm-period","simple-pendulum-period","hookes-law"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "orbital-mechanics-calculator",
+    name: "Orbital Velocity & Period Calculator",
+    shortDescription: "Calculate circular orbital speed, orbital period, or orbital radius around a central mass.",
+    category: "Physics",
+    href: "/calculators/orbital-mechanics-calculator",
+    keywords: ["orbital velocity calculator","orbital period calculator","kepler orbital speed"],
+    relatedCalculators: ["acceleration-due-to-gravity-calculator","circular-velocity-calculator","centripetal-force-calculator"],
+    relatedFormulas: ["circular-orbital-velocity","keplers-third-law-period","escape-velocity"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "escape-velocity-calculator",
+    name: "Escape Velocity Calculator",
+    shortDescription: "Calculate escape speed from a planet, moon, or star using gravitational parameter or mass and radius.",
+    category: "Physics",
+    href: "/calculators/escape-velocity-calculator",
+    keywords: ["escape velocity calculator","escape speed formula","gravitational escape velocity"],
+    relatedCalculators: ["orbital-mechanics-calculator","acceleration-due-to-gravity-calculator","kinetic-energy-calculator"],
+    relatedFormulas: ["escape-velocity","circular-orbital-velocity","gravitational-potential-energy"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "universal-gravitation-calculator",
+    name: "Universal Gravitation Calculator",
+    shortDescription: "Calculate gravitational attraction force between two masses separated by distance r.",
+    category: "Physics",
+    href: "/calculators/universal-gravitation-calculator",
+    keywords: ["universal gravitation calculator","newton law of gravitation","gravitational force calculator"],
+    relatedCalculators: ["weight-calculator","acceleration-due-to-gravity-calculator","coulombs-law-calculator"],
+    relatedFormulas: ["newtons-law-of-gravitation","acceleration-due-to-gravity","gravitational-potential-energy"],
+    relatedGuides: ["/guides/force-explained","/guides/physics-fundamentals"],
+  },
+  {
+    slug: "faradays-law-calculator",
+    name: "Faraday's Law & Induced EMF Calculator",
+    shortDescription: "Calculate magnetic flux, rate of flux change, or induced electromotive force across a coil.",
+    category: "Physics",
+    href: "/calculators/faradays-law-calculator",
+    keywords: ["faradays law calculator","induced emf calculator","magnetic flux calculator"],
+    relatedCalculators: ["inductance-calculator","magnetic-field-calculator","rl-time-constant-calculator"],
+    relatedFormulas: ["faradays-law-emf","magnetic-flux","self-induced-emf"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "lorentz-force-calculator",
+    name: "Lorentz Force Calculator",
+    shortDescription: "Calculate magnetic or electromagnetic Lorentz force on a moving charge in electric and magnetic fields.",
+    category: "Physics",
+    href: "/calculators/lorentz-force-calculator",
+    keywords: ["lorentz force calculator","magnetic force on moving charge","electromagnetic force calculator"],
+    relatedCalculators: ["magnetic-field-calculator","electric-field-calculator","centripetal-force-calculator"],
+    relatedFormulas: ["lorentz-magnetic-force","magnetic-field-force","electric-field"],
+    relatedGuides: ["/guides/force-explained","/guides/physics-fundamentals"],
+  },
+  {
+    slug: "biot-savart-calculator",
+    name: "Biot-Savart Magnetic Field Calculator",
+    shortDescription: "Calculate magnetic field from a long straight current-carrying wire or circular current loop.",
+    category: "Physics",
+    href: "/calculators/biot-savart-calculator",
+    keywords: ["biot savart calculator","magnetic field of wire","magnetic field of circular loop"],
+    relatedCalculators: ["magnetic-field-calculator","inductance-calculator","faradays-law-calculator"],
+    relatedFormulas: ["straight-wire-magnetic-field","circular-coil-magnetic-field","solenoid-magnetic-field"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "parallel-plate-capacitor-calculator",
+    name: "Parallel Plate Capacitor Calculator",
+    shortDescription: "Calculate plate capacitance, stored charge, or dielectric effect from plate area, separation, and permittivity.",
+    category: "Physics",
+    href: "/calculators/parallel-plate-capacitor-calculator",
+    keywords: ["parallel plate capacitor calculator","plate capacitance formula","dielectric capacitor calculator"],
+    relatedCalculators: ["capacitance-calculator","capacitor-energy-calculator","rc-time-constant-calculator"],
+    relatedFormulas: ["parallel-plate-capacitance","capacitance","capacitor-energy"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "de-broglie-wavelength-calculator",
+    name: "De Broglie Wavelength Calculator",
+    shortDescription: "Calculate matter wavelength from particle mass and velocity or momentum.",
+    category: "Physics",
+    href: "/calculators/de-broglie-wavelength-calculator",
+    keywords: ["de broglie wavelength calculator","matter wave wavelength","momentum wavelength formula"],
+    relatedCalculators: ["momentum-calculator","kinetic-energy-calculator","scientific-notation-calculator"],
+    relatedFormulas: ["de-broglie-wavelength","photon-energy","compton-wavelength-shift"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "photon-energy-calculator",
+    name: "Photon Energy & Wavelength Calculator",
+    shortDescription: "Calculate photon energy in Joules or electron-volts (eV) from frequency or wavelength.",
+    category: "Physics",
+    href: "/calculators/photon-energy-calculator",
+    keywords: ["photon energy calculator","planck einstein relation","wavelength to photon energy"],
+    relatedCalculators: ["de-broglie-wavelength-calculator","blackbody-radiation-calculator","wave-speed-calculator"],
+    relatedFormulas: ["photon-energy","photoelectric-kinetic-energy","de-broglie-wavelength"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "photoelectric-effect-calculator",
+    name: "Photoelectric Effect Calculator",
+    shortDescription: "Calculate maximum photoelectron kinetic energy, stopping potential, or threshold frequency.",
+    category: "Physics",
+    href: "/calculators/photoelectric-effect-calculator",
+    keywords: ["photoelectric effect calculator","stopping potential calculator","work function photon energy"],
+    relatedCalculators: ["photon-energy-calculator","electric-potential-calculator","kinetic-energy-calculator"],
+    relatedFormulas: ["photoelectric-kinetic-energy","photon-energy","bohr-energy-level"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "compton-scattering-calculator",
+    name: "Compton Scattering Calculator",
+    shortDescription: "Calculate scattered photon wavelength shift and scattered energy at a given scattering angle.",
+    category: "Physics",
+    href: "/calculators/compton-scattering-calculator",
+    keywords: ["compton scattering calculator","compton wavelength shift","photon scattering formula"],
+    relatedCalculators: ["photon-energy-calculator","de-broglie-wavelength-calculator","braggs-law-calculator"],
+    relatedFormulas: ["compton-wavelength-shift","photon-energy","de-broglie-wavelength"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "bohr-rydberg-calculator",
+    name: "Bohr & Rydberg Transition Calculator",
+    shortDescription: "Calculate emitted/absorbed photon wavelength, frequency, or energy for hydrogen-like atomic transitions.",
+    category: "Physics",
+    href: "/calculators/bohr-rydberg-calculator",
+    keywords: ["bohr model calculator","rydberg formula calculator","hydrogen spectral line wavelength"],
+    relatedCalculators: ["photon-energy-calculator","photoelectric-effect-calculator","scientific-notation-calculator"],
+    relatedFormulas: ["bohr-energy-level","rydberg-transition-wavelength","photon-energy"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "radioactive-decay-calculator",
+    name: "Radioactive Decay & Half-Life Calculator",
+    shortDescription: "Calculate remaining nuclei/activity, initial amount, elapsed time, or half-life in exponential decay.",
+    category: "Physics",
+    href: "/calculators/radioactive-decay-calculator",
+    keywords: ["radioactive decay calculator","half life calculator","decay constant calculator"],
+    relatedCalculators: ["scientific-notation-calculator","significant-figures-calculator","scientific-unit-converter"],
+    relatedFormulas: ["radioactive-decay-law","half-life-decay-constant","mean-lifetime-decay"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "special-relativity-calculator",
+    name: "Special Relativity Calculator",
+    shortDescription: "Calculate Lorentz factor gamma, time dilation, or relativistic length contraction from velocity ratio v/c.",
+    category: "Physics",
+    href: "/calculators/special-relativity-calculator",
+    keywords: ["special relativity calculator","time dilation calculator","length contraction lorentz factor"],
+    relatedCalculators: ["velocity-calculator","kinetic-energy-calculator","scientific-notation-calculator"],
+    relatedFormulas: ["lorentz-factor-gamma","relativistic-time-dilation","relativistic-length-contraction"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "hydrostatic-pressure-calculator",
+    name: "Hydrostatic Pressure Calculator",
+    shortDescription: "Calculate fluid gauge or absolute pressure at depth using fluid density, gravity, and depth.",
+    category: "Physics",
+    href: "/calculators/hydrostatic-pressure-calculator",
+    keywords: ["hydrostatic pressure calculator","fluid pressure at depth","gauge pressure formula"],
+    relatedCalculators: ["pressure-calculator","buoyancy-archimedes-calculator","density-calculator"],
+    relatedFormulas: ["hydrostatic-pressure","pressure","archimedes-buoyant-force"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "resistivity-resistance-calculator",
+    name: "Wire Resistivity & Resistance Calculator",
+    shortDescription: "Calculate electrical resistance from material resistivity, conductor length, and cross-sectional area.",
+    category: "Physics",
+    href: "/calculators/resistivity-resistance-calculator",
+    keywords: ["wire resistance calculator","electrical resistivity formula","conductor resistance calculator"],
+    relatedCalculators: ["ohms-law-calculator","voltage-drop-calculator","series-parallel-resistance-calculator"],
+    relatedFormulas: ["electrical-resistivity-resistance","ohms-law","voltage-drop"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "power-factor-ac-calculator",
+    name: "AC Power Factor Calculator",
+    shortDescription: "Calculate real power, apparent power, reactive power, and power factor in AC circuits.",
+    category: "Physics",
+    href: "/calculators/power-factor-ac-calculator",
+    keywords: ["power factor calculator","apparent power vs real power","ac power triangle calculator"],
+    relatedCalculators: ["ac-impedance-calculator","rlc-phase-angle-calculator","power-calculator"],
+    relatedFormulas: ["ac-power-factor","ac-impedance-series","rlc-phase-angle"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    slug: "work-energy-theorem-calculator",
+    name: "Work-Energy Theorem Calculator",
+    shortDescription: "Relate net work done on a system to change in kinetic energy, initial speed, and final speed.",
+    category: "Physics",
+    href: "/calculators/work-energy-theorem-calculator",
+    keywords: ["work energy theorem calculator","net work kinetic energy","change in kinetic energy"],
+    relatedCalculators: ["work-calculator","kinetic-energy-calculator","force-calculator"],
+    relatedFormulas: ["work-energy-theorem","kinetic-energy","work"],
+    relatedGuides: ["/guides/force-explained","/guides/physics-fundamentals"],
+  },
+  {
+    slug: "center-of-mass-calculator",
+    name: "Center of Mass Calculator",
+    shortDescription: "Calculate 1D or 2D center of mass coordinates for a system of discrete masses.",
+    category: "Physics",
+    href: "/calculators/center-of-mass-calculator",
+    keywords: ["center of mass calculator","system of particles center of mass","centroid mass formula"],
+    relatedCalculators: ["moment-of-inertia-calculator","torque-calculator","momentum-calculator"],
+    relatedFormulas: ["center-of-mass-position","moment-of-inertia-rod","linear-momentum"],
+    relatedGuides: ["/guides/physics-fundamentals"],
+  },
+  {
+    "slug": "boyles-law-calculator",
+    "name": "Boyle's Law Calculator",
+    "shortDescription": "Calculate initial or final pressure and volume at constant temperature using P1V1 = P2V2.",
+    "category": "Chemistry",
+    "href": "/calculators/boyles-law-calculator",
+    "keywords": [
+      "boyles law calculator",
+      "p1v1 p2v2 calculator",
+      "isothermal gas pressure volume"
+    ],
+    "relatedCalculators": [
+      "ideal-gas-law-calculator",
+      "charles-law-calculator",
+      "combined-gas-law-calculator"
+    ],
+    "relatedFormulas": [
+      "boyles-law",
+      "charles-law",
+      "ideal-gas-law"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "charles-law-calculator",
+    "name": "Charles's Law Calculator",
+    "shortDescription": "Calculate initial or final volume and Kelvin temperature at constant pressure using V1/T1 = V2/T2.",
+    "category": "Chemistry",
+    "href": "/calculators/charles-law-calculator",
+    "keywords": [
+      "charles law calculator",
+      "v1 t1 v2 t2 calculator",
+      "isobaric gas volume temperature"
+    ],
+    "relatedCalculators": [
+      "boyles-law-calculator",
+      "ideal-gas-law-calculator",
+      "combined-gas-law-calculator"
+    ],
+    "relatedFormulas": [
+      "charles-law",
+      "boyles-law",
+      "ideal-gas-law"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "combined-gas-law-calculator",
+    "name": "Combined Gas Law Calculator",
+    "shortDescription": "Solve for pressure, volume, or temperature when gas state changes using P1V1/T1 = P2V2/T2.",
+    "category": "Chemistry",
+    "href": "/calculators/combined-gas-law-calculator",
+    "keywords": [
+      "combined gas law calculator",
+      "p1v1/t1 p2v2/t2 calculator",
+      "gas law state change"
+    ],
+    "relatedCalculators": [
+      "ideal-gas-law-calculator",
+      "boyles-law-calculator",
+      "daltons-law-calculator"
+    ],
+    "relatedFormulas": [
+      "combined-gas-law",
+      "ideal-gas-law",
+      "daltons-law"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "daltons-law-calculator",
+    "name": "Dalton's Law of Partial Pressures Calculator",
+    "shortDescription": "Calculate total gas pressure or partial pressure from mole fraction and total pressure.",
+    "category": "Chemistry",
+    "href": "/calculators/daltons-law-calculator",
+    "keywords": [
+      "daltons law calculator",
+      "partial pressure calculator",
+      "mole fraction pressure"
+    ],
+    "relatedCalculators": [
+      "ideal-gas-law-calculator",
+      "mole-fraction-calculator",
+      "grahams-law-calculator"
+    ],
+    "relatedFormulas": [
+      "daltons-law",
+      "mole-fraction",
+      "grahams-law"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "grahams-law-calculator",
+    "name": "Graham's Law of Effusion Calculator",
+    "shortDescription": "Compare gas effusion or diffusion rates using inverse square root of molar masses.",
+    "category": "Chemistry",
+    "href": "/calculators/grahams-law-calculator",
+    "keywords": [
+      "grahams law calculator",
+      "gas effusion rate calculator",
+      "molar mass effusion ratio"
+    ],
+    "relatedCalculators": [
+      "daltons-law-calculator",
+      "ideal-gas-law-calculator",
+      "molecular-weight-calculator"
+    ],
+    "relatedFormulas": [
+      "grahams-law",
+      "daltons-law",
+      "ideal-gas-law"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "poh-calculator",
+    "name": "pOH & Hydroxide Concentration Calculator",
+    "shortDescription": "Calculate pOH, pH, [OH-], and [H+] at 25°C using pH + pOH = 14.",
+    "category": "Chemistry",
+    "href": "/calculators/poh-calculator",
+    "keywords": [
+      "poh calculator",
+      "hydroxide concentration calculator",
+      "ph poh 14 calculator"
+    ],
+    "relatedCalculators": [
+      "ph-calculator",
+      "henderson-hasselbalch-calculator",
+      "molarity-calculator"
+    ],
+    "relatedFormulas": [
+      "poh-relationship",
+      "ph-definition",
+      "henderson-hasselbalch"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "henderson-hasselbalch-calculator",
+    "name": "Henderson-Hasselbalch Buffer Calculator",
+    "shortDescription": "Calculate buffer pH from pKa, conjugate base concentration, and weak acid concentration.",
+    "category": "Chemistry",
+    "href": "/calculators/henderson-hasselbalch-calculator",
+    "keywords": [
+      "henderson hasselbalch calculator",
+      "buffer ph calculator",
+      "pka acid base buffer"
+    ],
+    "relatedCalculators": [
+      "ph-calculator",
+      "poh-calculator",
+      "molarity-calculator"
+    ],
+    "relatedFormulas": [
+      "henderson-hasselbalch",
+      "ph-definition",
+      "poh-relationship"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "percent-composition-calculator",
+    "name": "Percent Composition by Mass Calculator",
+    "shortDescription": "Calculate mass percent of an element in a compound from element mass and total molar mass.",
+    "category": "Chemistry",
+    "href": "/calculators/percent-composition-calculator",
+    "keywords": [
+      "percent composition calculator",
+      "mass percent element compound",
+      "chemical formula mass percent"
+    ],
+    "relatedCalculators": [
+      "molecular-weight-calculator",
+      "mass-moles-calculator",
+      "mole-fraction-calculator"
+    ],
+    "relatedFormulas": [
+      "percent-composition-mass",
+      "molar-mass-sum",
+      "mole-fraction"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "ppm-ppb-calculator",
+    "name": "PPM & PPB Concentration Calculator",
+    "shortDescription": "Convert between solute mass, solution mass or volume, and parts per million (ppm) or billion (ppb).",
+    "category": "Chemistry",
+    "href": "/calculators/ppm-ppb-calculator",
+    "keywords": [
+      "ppm calculator",
+      "ppb calculator",
+      "parts per million concentration"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "dilution-calculator",
+      "percent-composition-calculator"
+    ],
+    "relatedFormulas": [
+      "ppm-concentration",
+      "molarity-formula",
+      "dilution-equation"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "calorimetry-heat-calculator",
+    "name": "Calorimetry & Specific Heat Calculator",
+    "shortDescription": "Calculate sensible heat transfer using q = m × c × ΔT for chemical and thermal experiments.",
+    "category": "Chemistry",
+    "href": "/calculators/calorimetry-heat-calculator",
+    "keywords": [
+      "calorimetry calculator",
+      "q mc delta t calculator",
+      "specific heat capacity calculator"
+    ],
+    "relatedCalculators": [
+      "enthalpy-change-calculator",
+      "gibbs-free-energy-calculator",
+      "scientific-unit-converter"
+    ],
+    "relatedFormulas": [
+      "calorimetry-heat",
+      "enthalpy-reaction",
+      "gibbs-free-energy"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "enthalpy-change-calculator",
+    "name": "Enthalpy of Reaction Calculator",
+    "shortDescription": "Calculate reaction enthalpy change from moles reacted and molar enthalpy change ΔH.",
+    "category": "Chemistry",
+    "href": "/calculators/enthalpy-change-calculator",
+    "keywords": [
+      "enthalpy change calculator",
+      "delta h reaction calculator",
+      "heat of reaction moles"
+    ],
+    "relatedCalculators": [
+      "calorimetry-heat-calculator",
+      "gibbs-free-energy-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "enthalpy-reaction",
+      "calorimetry-heat",
+      "gibbs-free-energy"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "gibbs-free-energy-calculator",
+    "name": "Gibbs Free Energy Calculator",
+    "shortDescription": "Calculate ΔG = ΔH - TΔS in kJ/mol and evaluate reaction spontaneity at temperature T.",
+    "category": "Chemistry",
+    "href": "/calculators/gibbs-free-energy-calculator",
+    "keywords": [
+      "gibbs free energy calculator",
+      "delta g delta h t delta s",
+      "spontaneity calculator"
+    ],
+    "relatedCalculators": [
+      "enthalpy-change-calculator",
+      "calorimetry-heat-calculator",
+      "nernst-equation-calculator"
+    ],
+    "relatedFormulas": [
+      "gibbs-free-energy",
+      "enthalpy-reaction",
+      "nernst-potential"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "first-order-kinetics-calculator",
+    "name": "First-Order Kinetics & Half-Life Calculator",
+    "shortDescription": "Calculate rate constant, half-life, initial concentration, or remaining concentration for first-order reactions.",
+    "category": "Chemistry",
+    "href": "/calculators/first-order-kinetics-calculator",
+    "keywords": [
+      "first order kinetics calculator",
+      "half life rate constant calculator",
+      "chemical kinetics"
+    ],
+    "relatedCalculators": [
+      "arrhenius-equation-calculator",
+      "gibbs-free-energy-calculator",
+      "molarity-calculator"
+    ],
+    "relatedFormulas": [
+      "first-order-half-life",
+      "arrhenius-rate",
+      "gibbs-free-energy"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "arrhenius-equation-calculator",
+    "name": "Arrhenius Equation Rate Calculator",
+    "shortDescription": "Calculate rate constant k or activation energy Ea from temperature and pre-exponential factor A.",
+    "category": "Chemistry",
+    "href": "/calculators/arrhenius-equation-calculator",
+    "keywords": [
+      "arrhenius equation calculator",
+      "activation energy calculator",
+      "rate constant temperature"
+    ],
+    "relatedCalculators": [
+      "first-order-kinetics-calculator",
+      "gibbs-free-energy-calculator",
+      "calorimetry-heat-calculator"
+    ],
+    "relatedFormulas": [
+      "arrhenius-rate",
+      "first-order-half-life",
+      "gibbs-free-energy"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "faradays-electrolysis-calculator",
+    "name": "Faraday's Laws of Electrolysis Calculator",
+    "shortDescription": "Calculate deposited mass or charge from current, time, molar mass, and electron equivalence n.",
+    "category": "Chemistry",
+    "href": "/calculators/faradays-electrolysis-calculator",
+    "keywords": [
+      "faradays electrolysis calculator",
+      "electroplating mass calculator",
+      "charge it faraday constant"
+    ],
+    "relatedCalculators": [
+      "nernst-equation-calculator",
+      "mass-moles-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "faraday-electrolysis",
+      "nernst-potential",
+      "molar-mass-sum"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "nernst-equation-calculator",
+    "name": "Nernst Equation Cell Potential Calculator",
+    "shortDescription": "Calculate non-standard electrochemical cell potential E from E°, temperature, n, and reaction quotient Q.",
+    "category": "Chemistry",
+    "href": "/calculators/nernst-equation-calculator",
+    "keywords": [
+      "nernst equation calculator",
+      "cell potential calculator",
+      "electrochemistry nernst"
+    ],
+    "relatedCalculators": [
+      "faradays-electrolysis-calculator",
+      "gibbs-free-energy-calculator",
+      "ph-calculator"
+    ],
+    "relatedFormulas": [
+      "nernst-potential",
+      "faraday-electrolysis",
+      "gibbs-free-energy"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "raoults-law-vapor-pressure-calculator",
+    "name": "Raoult's Law Vapor Pressure Calculator",
+    "shortDescription": "Calculate solution vapor pressure or freezing/boiling point shifts from solvent mole fraction and properties.",
+    "category": "Chemistry",
+    "href": "/calculators/raoults-law-vapor-pressure-calculator",
+    "keywords": [
+      "raoults law calculator",
+      "vapor pressure lowering calculator",
+      "colligative properties"
+    ],
+    "relatedCalculators": [
+      "mole-fraction-calculator",
+      "molality-calculator",
+      "molarity-calculator"
+    ],
+    "relatedFormulas": [
+      "raoult-vapor-pressure",
+      "mole-fraction",
+      "molality-formula"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "empirical-formula-mass-ratio-calculator",
+    "name": "Empirical Formula Mass Ratio Calculator",
+    "shortDescription": "Calculate empirical formula mass ratio calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/empirical-formula-mass-ratio-calculator",
+    "keywords": [
+      "empirical formula mass ratio calculator",
+      "empirical formula mass ratio formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "empirical-formula-mass-ratio-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "molecular-formula-multiplier-calculator",
+    "name": "Molecular Formula Multiplier Calculator",
+    "shortDescription": "Calculate molecular formula multiplier calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/molecular-formula-multiplier-calculator",
+    "keywords": [
+      "molecular formula multiplier calculator",
+      "molecular formula multiplier formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "molecular-formula-multiplier-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "theoretical-yield-from-limiting-moles-calculator",
+    "name": "Theoretical Yield From Limiting Moles Calculator",
+    "shortDescription": "Calculate theoretical yield from limiting moles calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/theoretical-yield-from-limiting-moles-calculator",
+    "keywords": [
+      "theoretical yield from limiting moles calculator",
+      "theoretical yield from limiting moles formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "theoretical-yield-from-limiting-moles-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "percent-recovery-calculation-calculator",
+    "name": "Percent Recovery Calculation Calculator",
+    "shortDescription": "Calculate percent recovery calculation calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/percent-recovery-calculation-calculator",
+    "keywords": [
+      "percent recovery calculation calculator",
+      "percent recovery calculation formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "percent-recovery-calculation-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "excess-reactant-remaining-moles-calculator",
+    "name": "Excess Reactant Remaining Moles Calculator",
+    "shortDescription": "Calculate excess reactant remaining moles calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/excess-reactant-remaining-moles-calculator",
+    "keywords": [
+      "excess reactant remaining moles calculator",
+      "excess reactant remaining moles formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "excess-reactant-remaining-moles-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "combustion-carbon-moles-from-co2-calculator",
+    "name": "Combustion Carbon Moles From CO2 Calculator",
+    "shortDescription": "Calculate combustion carbon moles from co2 calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/combustion-carbon-moles-from-co2-calculator",
+    "keywords": [
+      "combustion carbon moles from co2 calculator",
+      "combustion carbon moles from co2 formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "combustion-carbon-moles-from-co2-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "combustion-hydrogen-moles-from-h2o-calculator",
+    "name": "Combustion Hydrogen Moles From H2O Calculator",
+    "shortDescription": "Calculate combustion hydrogen moles from h2o calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/combustion-hydrogen-moles-from-h2o-calculator",
+    "keywords": [
+      "combustion hydrogen moles from h2o calculator",
+      "combustion hydrogen moles from h2o formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "combustion-hydrogen-moles-from-h2o-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "hydrate-water-moles-loss-calculator",
+    "name": "Hydrate Water Moles Loss Calculator",
+    "shortDescription": "Calculate hydrate water moles loss calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/hydrate-water-moles-loss-calculator",
+    "keywords": [
+      "hydrate water moles loss calculator",
+      "hydrate water moles loss formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "hydrate-water-moles-loss-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "anhydrous-salt-residue-mass-calculator",
+    "name": "Anhydrous Salt Residue Mass Calculator",
+    "shortDescription": "Calculate anhydrous salt residue mass calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/anhydrous-salt-residue-mass-calculator",
+    "keywords": [
+      "anhydrous salt residue mass calculator",
+      "anhydrous salt residue mass formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "anhydrous-salt-residue-mass-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "titration-analyte-moles-calculator",
+    "name": "Titration Analyte Moles Calculator",
+    "shortDescription": "Calculate titration analyte moles calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/titration-analyte-moles-calculator",
+    "keywords": [
+      "titration analyte moles calculator",
+      "titration analyte moles formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "titration-analyte-moles-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "back-titration-excess-moles-calculator",
+    "name": "Back Titration Excess Moles Calculator",
+    "shortDescription": "Calculate back titration excess moles calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/back-titration-excess-moles-calculator",
+    "keywords": [
+      "back titration excess moles calculator",
+      "back titration excess moles formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "back-titration-excess-moles-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "gravimetric-precipitate-moles-calculator",
+    "name": "Gravimetric Precipitate Moles Calculator",
+    "shortDescription": "Calculate gravimetric precipitate moles calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/gravimetric-precipitate-moles-calculator",
+    "keywords": [
+      "gravimetric precipitate moles calculator",
+      "gravimetric precipitate moles formula",
+      "stoichiometry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "gravimetric-precipitate-moles-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "mass-percent-of-solution-calculator",
+    "name": "Mass Percent of Solution Calculator",
+    "shortDescription": "Calculate mass percent of solution calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/mass-percent-of-solution-calculator",
+    "keywords": [
+      "mass percent of solution calculator",
+      "mass percent of solution formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "mass-percent-of-solution-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "volume-percent-of-solution-calculator",
+    "name": "Volume Percent of Solution Calculator",
+    "shortDescription": "Calculate volume percent of solution calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/volume-percent-of-solution-calculator",
+    "keywords": [
+      "volume percent of solution calculator",
+      "volume percent of solution formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "volume-percent-of-solution-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "molarity-from-mass-and-volume-calculator",
+    "name": "Molarity From Mass and Volume Calculator",
+    "shortDescription": "Calculate molarity from mass and volume calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/molarity-from-mass-and-volume-calculator",
+    "keywords": [
+      "molarity from mass and volume calculator",
+      "molarity from mass and volume formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "molarity-from-mass-and-volume-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "molality-from-mass-and-solvent-kg-calculator",
+    "name": "Molality From Mass and Solvent Kg Calculator",
+    "shortDescription": "Calculate molality from mass and solvent kg calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/molality-from-mass-and-solvent-kg-calculator",
+    "keywords": [
+      "molality from mass and solvent kg calculator",
+      "molality from mass and solvent kg formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "molality-from-mass-and-solvent-kg-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "normality-from-equivalents-and-liters-calculator",
+    "name": "Normality From Equivalents and Liters Calculator",
+    "shortDescription": "Calculate normality from equivalents and liters calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/normality-from-equivalents-and-liters-calculator",
+    "keywords": [
+      "normality from equivalents and liters calculator",
+      "normality from equivalents and liters formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "normality-from-equivalents-and-liters-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "final-molarity-after-dilution-calculator",
+    "name": "Final Molarity After Dilution Calculator",
+    "shortDescription": "Calculate final molarity after dilution calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/final-molarity-after-dilution-calculator",
+    "keywords": [
+      "final molarity after dilution calculator",
+      "final molarity after dilution formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "final-molarity-after-dilution-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "initial-volume-needed-for-dilution-calculator",
+    "name": "Initial Volume Needed for Dilution Calculator",
+    "shortDescription": "Calculate initial volume needed for dilution calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/initial-volume-needed-for-dilution-calculator",
+    "keywords": [
+      "initial volume needed for dilution calculator",
+      "initial volume needed for dilution formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "initial-volume-needed-for-dilution-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "boiling-point-elevation-calculator",
+    "name": "Boiling Point Elevation Calculator",
+    "shortDescription": "Calculate boiling point elevation calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/boiling-point-elevation-calculator",
+    "keywords": [
+      "boiling point elevation calculator",
+      "boiling point elevation formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "boiling-point-elevation-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "freezing-point-depression-calculator",
+    "name": "Freezing Point Depression Calculator",
+    "shortDescription": "Calculate freezing point depression calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/freezing-point-depression-calculator",
+    "keywords": [
+      "freezing point depression calculator",
+      "freezing point depression formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "freezing-point-depression-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "osmotic-pressure-calculation-calculator",
+    "name": "Osmotic Pressure Calculation Calculator",
+    "shortDescription": "Calculate osmotic pressure calculation calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/osmotic-pressure-calculation-calculator",
+    "keywords": [
+      "osmotic pressure calculation calculator",
+      "osmotic pressure calculation formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "osmotic-pressure-calculation-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "van-t-hoff-osmolarity-calculator",
+    "name": "Van t Hoff Osmolarity Calculator",
+    "shortDescription": "Calculate van t hoff osmolarity calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/van-t-hoff-osmolarity-calculator",
+    "keywords": [
+      "van t hoff osmolarity calculator",
+      "van t hoff osmolarity formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "van-t-hoff-osmolarity-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "solubility-product-ksp-from-molar-solubility-calculator",
+    "name": "Solubility Product Ksp From Molar Solubility Calculator",
+    "shortDescription": "Calculate solubility product ksp from molar solubility calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/solubility-product-ksp-from-molar-solubility-calculator",
+    "keywords": [
+      "solubility product ksp from molar solubility calculator",
+      "solubility product ksp from molar solubility formula",
+      "solutions calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "solubility-product-ksp-from-molar-solubility-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "molar-heat-capacity-from-heat-and-delta-t-calculator",
+    "name": "Molar Heat Capacity From Heat and Delta T Calculator",
+    "shortDescription": "Calculate molar heat capacity from heat and delta t calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/molar-heat-capacity-from-heat-and-delta-t-calculator",
+    "keywords": [
+      "molar heat capacity from heat and delta t calculator",
+      "molar heat capacity from heat and delta t formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "molar-heat-capacity-from-heat-and-delta-t-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "enthalpy-of-fusion-heat-absorbed-calculator",
+    "name": "Enthalpy of Fusion Heat Absorbed Calculator",
+    "shortDescription": "Calculate enthalpy of fusion heat absorbed calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/enthalpy-of-fusion-heat-absorbed-calculator",
+    "keywords": [
+      "enthalpy of fusion heat absorbed calculator",
+      "enthalpy of fusion heat absorbed formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "enthalpy-of-fusion-heat-absorbed-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "enthalpy-of-vaporization-heat-required-calculator",
+    "name": "Enthalpy of Vaporization Heat Required Calculator",
+    "shortDescription": "Calculate enthalpy of vaporization heat required calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/enthalpy-of-vaporization-heat-required-calculator",
+    "keywords": [
+      "enthalpy of vaporization heat required calculator",
+      "enthalpy of vaporization heat required formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "enthalpy-of-vaporization-heat-required-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "hess-law-step-enthalpy-sum-calculator",
+    "name": "Hess Law Step Enthalpy Sum Calculator",
+    "shortDescription": "Calculate hess law step enthalpy sum calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/hess-law-step-enthalpy-sum-calculator",
+    "keywords": [
+      "hess law step enthalpy sum calculator",
+      "hess law step enthalpy sum formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "hess-law-step-enthalpy-sum-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "bond-dissociation-net-enthalpy-calculator",
+    "name": "Bond Dissociation Net Enthalpy Calculator",
+    "shortDescription": "Calculate bond dissociation net enthalpy calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/bond-dissociation-net-enthalpy-calculator",
+    "keywords": [
+      "bond dissociation net enthalpy calculator",
+      "bond dissociation net enthalpy formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "bond-dissociation-net-enthalpy-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "entropy-change-from-reversible-heat-calculator",
+    "name": "Entropy Change From Reversible Heat Calculator",
+    "shortDescription": "Calculate entropy change from reversible heat calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/entropy-change-from-reversible-heat-calculator",
+    "keywords": [
+      "entropy change from reversible heat calculator",
+      "entropy change from reversible heat formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "entropy-change-from-reversible-heat-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "standard-gibbs-energy-from-equilibrium-k-calculator",
+    "name": "Standard Gibbs Energy From Equilibrium K Calculator",
+    "shortDescription": "Calculate standard gibbs energy from equilibrium k calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/standard-gibbs-energy-from-equilibrium-k-calculator",
+    "keywords": [
+      "standard gibbs energy from equilibrium k calculator",
+      "standard gibbs energy from equilibrium k formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "standard-gibbs-energy-from-equilibrium-k-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "equilibrium-constant-from-standard-gibbs-calculator",
+    "name": "Equilibrium Constant From Standard Gibbs Calculator",
+    "shortDescription": "Calculate equilibrium constant from standard gibbs calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/equilibrium-constant-from-standard-gibbs-calculator",
+    "keywords": [
+      "equilibrium constant from standard gibbs calculator",
+      "equilibrium constant from standard gibbs formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "equilibrium-constant-from-standard-gibbs-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "temperature-of-spontaneity-crossover-calculator",
+    "name": "Temperature of Spontaneity Crossover Calculator",
+    "shortDescription": "Calculate temperature of spontaneity crossover calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/temperature-of-spontaneity-crossover-calculator",
+    "keywords": [
+      "temperature of spontaneity crossover calculator",
+      "temperature of spontaneity crossover formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "temperature-of-spontaneity-crossover-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "internal-energy-change-from-heat-and-work-calculator",
+    "name": "Internal Energy Change From Heat and Work Calculator",
+    "shortDescription": "Calculate internal energy change from heat and work calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/internal-energy-change-from-heat-and-work-calculator",
+    "keywords": [
+      "internal energy change from heat and work calculator",
+      "internal energy change from heat and work formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "internal-energy-change-from-heat-and-work-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "pressure-volume-expansion-work-calculator",
+    "name": "Pressure Volume Expansion Work Calculator",
+    "shortDescription": "Calculate pressure volume expansion work calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/pressure-volume-expansion-work-calculator",
+    "keywords": [
+      "pressure volume expansion work calculator",
+      "pressure volume expansion work formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "pressure-volume-expansion-work-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "molar-enthalpy-from-calorimetry-calculator",
+    "name": "Molar Enthalpy From Calorimetry Calculator",
+    "shortDescription": "Calculate molar enthalpy from calorimetry calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/molar-enthalpy-from-calorimetry-calculator",
+    "keywords": [
+      "molar enthalpy from calorimetry calculator",
+      "molar enthalpy from calorimetry formula",
+      "thermochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "molar-enthalpy-from-calorimetry-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "average-reaction-rate-over-time-calculator",
+    "name": "Average Reaction Rate Over Time Calculator",
+    "shortDescription": "Calculate average reaction rate over time calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/average-reaction-rate-over-time-calculator",
+    "keywords": [
+      "average reaction rate over time calculator",
+      "average reaction rate over time formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "average-reaction-rate-over-time-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "first-order-rate-constant-from-half-life-calculator",
+    "name": "First Order Rate Constant From Half Life Calculator",
+    "shortDescription": "Calculate first order rate constant from half life calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/first-order-rate-constant-from-half-life-calculator",
+    "keywords": [
+      "first order rate constant from half life calculator",
+      "first order rate constant from half life formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "first-order-rate-constant-from-half-life-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "second-order-integrated-concentration-calculator",
+    "name": "Second Order Integrated Concentration Calculator",
+    "shortDescription": "Calculate second order integrated concentration calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/second-order-integrated-concentration-calculator",
+    "keywords": [
+      "second order integrated concentration calculator",
+      "second order integrated concentration formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "second-order-integrated-concentration-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "zero-order-reactant-concentration-calculator",
+    "name": "Zero Order Reactant Concentration Calculator",
+    "shortDescription": "Calculate zero order reactant concentration calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/zero-order-reactant-concentration-calculator",
+    "keywords": [
+      "zero order reactant concentration calculator",
+      "zero order reactant concentration formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "zero-order-reactant-concentration-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "arrhenius-rate-constant-at-target-temp-calculator",
+    "name": "Arrhenius Rate Constant at Target Temp Calculator",
+    "shortDescription": "Calculate arrhenius rate constant at target temp calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/arrhenius-rate-constant-at-target-temp-calculator",
+    "keywords": [
+      "arrhenius rate constant at target temp calculator",
+      "arrhenius rate constant at target temp formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "arrhenius-rate-constant-at-target-temp-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "two-point-activation-energy-estimate-calculator",
+    "name": "Two Point Activation Energy Estimate Calculator",
+    "shortDescription": "Calculate two point activation energy estimate calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/two-point-activation-energy-estimate-calculator",
+    "keywords": [
+      "two point activation energy estimate calculator",
+      "two point activation energy estimate formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "two-point-activation-energy-estimate-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "half-life-from-rate-constant-calculator",
+    "name": "Half Life From Rate Constant Calculator",
+    "shortDescription": "Calculate half life from rate constant calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/half-life-from-rate-constant-calculator",
+    "keywords": [
+      "half life from rate constant calculator",
+      "half life from rate constant formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "half-life-from-rate-constant-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "time-to-reach-target-fraction-calculator",
+    "name": "Time to Reach Target Fraction Calculator",
+    "shortDescription": "Calculate time to reach target fraction calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/time-to-reach-target-fraction-calculator",
+    "keywords": [
+      "time to reach target fraction calculator",
+      "time to reach target fraction formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "time-to-reach-target-fraction-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "initial-rate-from-rate-law-calculator",
+    "name": "Initial Rate From Rate Law Calculator",
+    "shortDescription": "Calculate initial rate from rate law calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/initial-rate-from-rate-law-calculator",
+    "keywords": [
+      "initial rate from rate law calculator",
+      "initial rate from rate law formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "initial-rate-from-rate-law-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "pseudo-first-order-observed-rate-calculator",
+    "name": "Pseudo First Order Observed Rate Calculator",
+    "shortDescription": "Calculate pseudo first order observed rate calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/pseudo-first-order-observed-rate-calculator",
+    "keywords": [
+      "pseudo first order observed rate calculator",
+      "pseudo first order observed rate formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "pseudo-first-order-observed-rate-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "collision-frequency-temperature-factor-calculator",
+    "name": "Collision Frequency Temperature Factor Calculator",
+    "shortDescription": "Calculate collision frequency temperature factor calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/collision-frequency-temperature-factor-calculator",
+    "keywords": [
+      "collision frequency temperature factor calculator",
+      "collision frequency temperature factor formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "collision-frequency-temperature-factor-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "turnover-frequency-catalyst-rate-calculator",
+    "name": "Turnover Frequency Catalyst Rate Calculator",
+    "shortDescription": "Calculate turnover frequency catalyst rate calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/turnover-frequency-catalyst-rate-calculator",
+    "keywords": [
+      "turnover frequency catalyst rate calculator",
+      "turnover frequency catalyst rate formula",
+      "kinetics calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "turnover-frequency-catalyst-rate-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "reaction-quotient-q-calculation-calculator",
+    "name": "Reaction Quotient Q Calculation Calculator",
+    "shortDescription": "Calculate reaction quotient q calculation calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/reaction-quotient-q-calculation-calculator",
+    "keywords": [
+      "reaction quotient q calculation calculator",
+      "reaction quotient q calculation formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "reaction-quotient-q-calculation-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "kp-from-kc-and-delta-n-gas-calculator",
+    "name": "Kp From Kc and Delta N Gas Calculator",
+    "shortDescription": "Calculate kp from kc and delta n gas calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/kp-from-kc-and-delta-n-gas-calculator",
+    "keywords": [
+      "kp from kc and delta n gas calculator",
+      "kp from kc and delta n gas formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "kp-from-kc-and-delta-n-gas-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "weak-acid-h-ion-from-ka-and-c0-calculator",
+    "name": "Weak Acid H Ion From Ka and C0 Calculator",
+    "shortDescription": "Calculate weak acid h ion from ka and c0 calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/weak-acid-h-ion-from-ka-and-c0-calculator",
+    "keywords": [
+      "weak acid h ion from ka and c0 calculator",
+      "weak acid h ion from ka and c0 formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "weak-acid-h-ion-from-ka-and-c0-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "percent-ionization-of-weak-acid-calculator",
+    "name": "Percent Ionization of Weak Acid Calculator",
+    "shortDescription": "Calculate percent ionization of weak acid calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/percent-ionization-of-weak-acid-calculator",
+    "keywords": [
+      "percent ionization of weak acid calculator",
+      "percent ionization of weak acid formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "percent-ionization-of-weak-acid-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "weak-base-oh-ion-from-kb-and-c0-calculator",
+    "name": "Weak Base OH Ion From Kb and C0 Calculator",
+    "shortDescription": "Calculate weak base oh ion from kb and c0 calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/weak-base-oh-ion-from-kb-and-c0-calculator",
+    "keywords": [
+      "weak base oh ion from kb and c0 calculator",
+      "weak base oh ion from kb and c0 formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "weak-base-oh-ion-from-kb-and-c0-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "pka-from-acid-dissociation-ka-calculator",
+    "name": "pKa From Acid Dissociation Ka Calculator",
+    "shortDescription": "Calculate pka from acid dissociation ka calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/pka-from-acid-dissociation-ka-calculator",
+    "keywords": [
+      "pka from acid dissociation ka calculator",
+      "pka from acid dissociation ka formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "pka-from-acid-dissociation-ka-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "pkb-from-base-dissociation-kb-calculator",
+    "name": "pKb From Base Dissociation Kb Calculator",
+    "shortDescription": "Calculate pkb from base dissociation kb calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/pkb-from-base-dissociation-kb-calculator",
+    "keywords": [
+      "pkb from base dissociation kb calculator",
+      "pkb from base dissociation kb formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "pkb-from-base-dissociation-kb-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "buffer-salt-to-acid-ratio-calculator",
+    "name": "Buffer Salt to Acid Ratio Calculator",
+    "shortDescription": "Calculate buffer salt to acid ratio calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/buffer-salt-to-acid-ratio-calculator",
+    "keywords": [
+      "buffer salt to acid ratio calculator",
+      "buffer salt to acid ratio formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "buffer-salt-to-acid-ratio-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "hydroxide-concentration-from-poh-calculator",
+    "name": "Hydroxide Concentration From pOH Calculator",
+    "shortDescription": "Calculate hydroxide concentration from poh calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/hydroxide-concentration-from-poh-calculator",
+    "keywords": [
+      "hydroxide concentration from poh calculator",
+      "hydroxide concentration from poh formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "hydroxide-concentration-from-poh-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "hydrogen-ion-from-ph-value-calculator",
+    "name": "Hydrogen Ion From pH Value Calculator",
+    "shortDescription": "Calculate hydrogen ion from ph value calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/hydrogen-ion-from-ph-value-calculator",
+    "keywords": [
+      "hydrogen ion from ph value calculator",
+      "hydrogen ion from ph value formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "hydrogen-ion-from-ph-value-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "water-ionization-constant-kw-at-temp-calculator",
+    "name": "Water Ionization Constant Kw at Temp Calculator",
+    "shortDescription": "Calculate water ionization constant kw at temp calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/water-ionization-constant-kw-at-temp-calculator",
+    "keywords": [
+      "water ionization constant kw at temp calculator",
+      "water ionization constant kw at temp formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "water-ionization-constant-kw-at-temp-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "polyprotic-step-ratio-adjustment-calculator",
+    "name": "Polyprotic Step Ratio Adjustment Calculator",
+    "shortDescription": "Calculate polyprotic step ratio adjustment calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/polyprotic-step-ratio-adjustment-calculator",
+    "keywords": [
+      "polyprotic step ratio adjustment calculator",
+      "polyprotic step ratio adjustment formula",
+      "equilibrium calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "polyprotic-step-ratio-adjustment-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "standard-cell-potential-from-half-cells-calculator",
+    "name": "Standard Cell Potential From Half Cells Calculator",
+    "shortDescription": "Calculate standard cell potential from half cells calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/standard-cell-potential-from-half-cells-calculator",
+    "keywords": [
+      "standard cell potential from half cells calculator",
+      "standard cell potential from half cells formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "standard-cell-potential-from-half-cells-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "gibbs-energy-from-standard-cell-potential-calculator",
+    "name": "Gibbs Energy From Standard Cell Potential Calculator",
+    "shortDescription": "Calculate gibbs energy from standard cell potential calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/gibbs-energy-from-standard-cell-potential-calculator",
+    "keywords": [
+      "gibbs energy from standard cell potential calculator",
+      "gibbs energy from standard cell potential formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "gibbs-energy-from-standard-cell-potential-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "electrochemical-charge-from-current-and-time-calculator",
+    "name": "Electrochemical Charge From Current and Time Calculator",
+    "shortDescription": "Calculate electrochemical charge from current and time calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/electrochemical-charge-from-current-and-time-calculator",
+    "keywords": [
+      "electrochemical charge from current and time calculator",
+      "electrochemical charge from current and time formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "electrochemical-charge-from-current-and-time-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "moles-of-electrons-transferred-in-electrolysis-calculator",
+    "name": "Moles of Electrons Transferred in Electrolysis Calculator",
+    "shortDescription": "Calculate moles of electrons transferred in electrolysis calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/moles-of-electrons-transferred-in-electrolysis-calculator",
+    "keywords": [
+      "moles of electrons transferred in electrolysis calculator",
+      "moles of electrons transferred in electrolysis formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "moles-of-electrons-transferred-in-electrolysis-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "nernst-potential-shift-at-298-k-calculator",
+    "name": "Nernst Potential Shift at 298 K Calculator",
+    "shortDescription": "Calculate nernst potential shift at 298 k calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/nernst-potential-shift-at-298-k-calculator",
+    "keywords": [
+      "nernst potential shift at 298 k calculator",
+      "nernst potential shift at 298 k formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "nernst-potential-shift-at-298-k-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "radioactive-decay-remaining-amount-calculator",
+    "name": "Radioactive Decay Remaining Amount Calculator",
+    "shortDescription": "Calculate radioactive decay remaining amount calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/radioactive-decay-remaining-amount-calculator",
+    "keywords": [
+      "radioactive decay remaining amount calculator",
+      "radioactive decay remaining amount formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "radioactive-decay-remaining-amount-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "decay-constant-from-half-life-calculator",
+    "name": "Decay Constant From Half Life Calculator",
+    "shortDescription": "Calculate decay constant from half life calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/decay-constant-from-half-life-calculator",
+    "keywords": [
+      "decay constant from half life calculator",
+      "decay constant from half life formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "decay-constant-from-half-life-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "nuclear-binding-energy-mass-defect-calculator",
+    "name": "Nuclear Binding Energy Mass Defect Calculator",
+    "shortDescription": "Calculate nuclear binding energy mass defect calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/nuclear-binding-energy-mass-defect-calculator",
+    "keywords": [
+      "nuclear binding energy mass defect calculator",
+      "nuclear binding energy mass defect formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "nuclear-binding-energy-mass-defect-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "integrated-decay-time-from-ratio-calculator",
+    "name": "Integrated Decay Time From Ratio Calculator",
+    "shortDescription": "Calculate integrated decay time from ratio calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/integrated-decay-time-from-ratio-calculator",
+    "keywords": [
+      "integrated decay time from ratio calculator",
+      "integrated decay time from ratio formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "integrated-decay-time-from-ratio-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "coordination-complex-cfse-split-calculator",
+    "name": "Coordination Complex CFSE Split Calculator",
+    "shortDescription": "Calculate coordination complex cfse split calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/coordination-complex-cfse-split-calculator",
+    "keywords": [
+      "coordination complex cfse split calculator",
+      "coordination complex cfse split formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "coordination-complex-cfse-split-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "beer-lambert-absorbance-calculation-calculator",
+    "name": "Beer Lambert Absorbance Calculation Calculator",
+    "shortDescription": "Calculate beer lambert absorbance calculation calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/beer-lambert-absorbance-calculation-calculator",
+    "keywords": [
+      "beer lambert absorbance calculation calculator",
+      "beer lambert absorbance calculation formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "beer-lambert-absorbance-calculation-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
+  {
+    "slug": "molar-absorptivity-from-absorbance-calculator",
+    "name": "Molar Absorptivity From Absorbance Calculator",
+    "shortDescription": "Calculate molar absorptivity from absorbance calculator with step-by-step chemistry formulas and unit checks.",
+    "category": "Chemistry",
+    "href": "/calculators/molar-absorptivity-from-absorbance-calculator",
+    "keywords": [
+      "molar absorptivity from absorbance calculator",
+      "molar absorptivity from absorbance formula",
+      "electrochemistry calculator",
+      "chemistry calculator with steps"
+    ],
+    "relatedCalculators": [
+      "molarity-calculator",
+      "ph-calculator",
+      "stoichiometry-calculator"
+    ],
+    "relatedFormulas": [
+      "molar-absorptivity-from-absorbance-formula",
+      "ideal-gas-law",
+      "calorimetry-heat"
+    ],
+    "relatedGuides": [
+      "/guides/chemistry-fundamentals"
+    ]
+  },
 ];

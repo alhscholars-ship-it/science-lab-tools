@@ -1,3 +1,4 @@
+import { calculators } from "@/content/calculators/registry";
 import type { Metadata } from "next";
 import Link from "next/link";
 import FlagshipHomeClient from "@/components/FlagshipHomeClient";
@@ -25,7 +26,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <FlagshipHomeClient />
+      <FlagshipHomeClient totalCalculators={calculators.length} />
       <section className="sr-only" aria-label="Primary science navigation and heading">
         <h1>Build the reasoning behind your science work.</h1>
         <Link href="/calculators">Calculators</Link>

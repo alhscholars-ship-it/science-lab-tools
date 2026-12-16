@@ -1,0 +1,71 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+
+export function BraggsLawCalculator() {
+  const [valA, setValA] = useState("154");
+  const [valB, setValB] = useState("564");
+  const [valC, setValC] = useState("282");
+  const [output, setOutput] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const a = Number(valA);
+    const b = Number(valB);
+    const c = Number(valC);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c)) {
+      setError("Please enter valid numeric values.");
+      setOutput(null);
+      return;
+    }
+    if (b <= 0) {
+      setError("Second parameter must be greater than zero.");
+      setOutput(null);
+      return;
+    }
+    const runner = (a: number, b: number) => {
+      const sinTheta = a / b;
+      if (Math.abs(sinTheta) > 1) return { err: "No Bragg peak for |sin θ| > 1." };
+      const deg = (Math.asin(sinTheta) * 180) / Math.PI;
+      return `Bragg Angle θ = ${deg.toFixed(2)}° | sin(θ) = ${sinTheta.toFixed(4)}`;
+    };
+    const res = runner(a, b) as string | { err?: string };
+    if (typeof res === "object" && res !== null && "err" in res && res.err) {
+      setError(String(res.err));
+      setOutput(null);
+      return;
+    }
+    setError(null);
+    setOutput(String(res));
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="calculator-card" aria-label="Bragg's Law Diffraction Calculator">
+      <p className="calculator-formula">Formula: <strong>2 · d · sin(θ) = n · λ</strong></p>
+      <div className="calculator-grid">
+        <label className="calculator-field">
+          <span>Order n × Wavelength λ (pm)</span>
+          <input type="number" step="any" value={valA} onChange={(e) => setValA(e.target.value)} required />
+        </label>
+        <label className="calculator-field">
+          <span>2 × Lattice Spacing 2d (pm, &gt; 0)</span>
+          <input type="number" step="any" value={valB} onChange={(e) => setValB(e.target.value)} required />
+        </label>
+        <label className="calculator-field">
+          <span>Lattice Plane Spacing d (pm)</span>
+          <input type="number" step="any" value={valC} onChange={(e) => setValC(e.target.value)} required />
+        </label>
+      </div>
+      <button type="submit" className="button button--primary">
+        Calculate Bragg's Law Diffraction
+      </button>
+      {error ? <p role="alert" className="calculator-error">{error}</p> : null}
+      {output ? (
+        <div className="calculator-result" role="status">
+          <p>{output}</p>
+        </div>
+      ) : null}
+    </form>
+  );
+}

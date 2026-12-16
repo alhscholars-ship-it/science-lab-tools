@@ -20,6 +20,45 @@ export const physicsHub = {
         "momentum-calculator",
         "work-calculator",
         "kinetic-energy-calculator",
+    {
+      name: "Thermodynamics & Heat",
+      calculators: [
+        "carnot-efficiency-calculator",
+        "thermal-expansion-calculator",
+        "heat-conduction-calculator",
+        "blackbody-radiation-calculator",
+      ],
+    },
+    {
+      name: "Optics & Waves",
+      calculators: [
+        "snells-law-calculator",
+        "thin-lens-calculator",
+        "double-slit-interference-calculator",
+        "diffraction-grating-calculator",
+        "doppler-shift-calculator",
+      ],
+    },
+    {
+      name: "Fluids & Gravitation",
+      calculators: [
+        "buoyancy-archimedes-calculator",
+        "bernoulli-flow-calculator",
+        "reynolds-number-calculator",
+        "orbital-mechanics-calculator",
+        "escape-velocity-calculator",
+      ],
+    },
+    {
+      name: "Modern Physics",
+      calculators: [
+        "de-broglie-wavelength-calculator",
+        "photon-energy-calculator",
+        "photoelectric-effect-calculator",
+        "radioactive-decay-calculator",
+        "special-relativity-calculator",
+      ],
+    },
       ],
     },
     {

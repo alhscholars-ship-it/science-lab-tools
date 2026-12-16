@@ -65,7 +65,7 @@ const QUICK_LINKS = [
   { id: "projectile" as CalcKey, code: "04", name: "Projectile Motion Calculator", href: "/calculators/projectile-motion-calculator" }
 ];
 
-export default function FlagshipHomeClient() {
+export default function FlagshipHomeClient({ totalCalculators = 130 }: { totalCalculators?: number }) {
   const [activeCalc, setActiveCalc] = useState<CalcKey>("molarity");
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -219,7 +219,7 @@ export default function FlagshipHomeClient() {
           <div className="lg:col-span-7">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-cyan-200 uppercase">
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-              ALH COMMAND LAB • 150+ PRECISION CALCULATORS &amp; SOLVERS &amp; LAB WORKSPACE
+              ALH COMMAND LAB • {totalCalculators} PRECISION CALCULATORS &amp; SOLVERS &amp; LAB WORKSPACE
             </div>
 
             <h1 className="text-4xl font-black tracking-tight text-white sm:text-6xl sm:leading-[1.04]">
@@ -282,7 +282,7 @@ export default function FlagshipHomeClient() {
 
             <div className="mt-8 grid grid-cols-3 gap-3 border-t border-white/10 pt-6">
               <div className="rounded-xl border border-white/10 bg-[#0b1124]/80 px-3.5 py-3">
-                <div className="font-mono text-lg font-black text-cyan-300">150+</div>
+                <div className="font-mono text-lg font-black text-cyan-300">{totalCalculators}</div>
                 <div className="text-[11px] text-slate-400">Precision Calculators</div>
               </div>
               <div className="rounded-xl border border-white/10 bg-[#0b1124]/80 px-3.5 py-3">
@@ -486,7 +486,7 @@ export default function FlagshipHomeClient() {
                 href="/calculators"
                 className="mt-4 flex items-center justify-between pt-1 text-xs font-bold text-cyan-300 hover:text-cyan-200"
               >
-                <span>Explore 150+ calculators & Studio</span>
+                <span>Explore {totalCalculators} calculators & Studio</span>
                 <span>→</span>
               </Link>
             </div>

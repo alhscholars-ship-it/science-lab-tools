@@ -71,11 +71,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
-  return [
+  const merged = [
     ...staticEntries,
     ...calculatorEntries,
     ...formulaEntries,
     ...guideEntries,
     ...aiToolEntries,
   ];
+  const seenUrls = new Set<string>();
+  return merged.filter((entry) => {
+    if (seenUrls.has(entry.url)) return false;
+    seenUrls.add(entry.url);
+    return true;
+  });
 }
