@@ -26,7 +26,7 @@ export default function LaboratoryCalculatorsPage() {
     name: laboratoryHub.title,
     description: laboratoryHub.description,
     path: "/laboratory-calculators",
-    items: laboratoryCalculators,
+    items: laboratoryCalculators.map((item) => ({ ...item, href: item.href ?? `/calculators/${item.slug}` })),
   });
 
   const breadcrumbSchema = createBreadcrumbSchema({
