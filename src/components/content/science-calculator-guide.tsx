@@ -3,22 +3,22 @@ export function ScienceCalculatorGuide() {
     {
       tag: "PHYSICS",
       title: "Physics Calculators",
-      body: "Physics calculators support calculations involving motion, forces, energy, electricity, waves, and rotational systems. Each calculator explains formulas, variables, and units to help users understand the underlying science.",
+      body: "Solve kinematics, forces, work and energy, rotational motion, electricity, waves, and thermodynamics problems with standard SI units, clear formula breakdowns, and step-by-step verification.",
     },
     {
       tag: "CHEMISTRY",
       title: "Chemistry Calculators",
-      body: "Chemistry calculators help with molarity, dilution, molecular weight, stoichiometry, pH, and other common laboratory calculations used in chemistry studies and experiments.",
+      body: "Calculate molarity, molality, normality, dilutions, stoichiometry, limiting reactants, gas laws, and pH accurately for laboratory preparation and quantitative problem solving.",
     },
     {
       tag: "LABORATORY",
-      title: "Laboratory Calculators",
-      body: "Laboratory calculators support scientific measurements, uncertainty analysis, statistics, significant figures, and experimental data processing.",
+      title: "Laboratory & Measurement Calculators",
+      body: "Analyze measurement uncertainty, uncertainty propagation, percent error, percent difference, significant figures, mean, and standard deviation before writing lab reports.",
     },
     {
       tag: "WORKFLOW",
-      title: "How To Use Science Calculators",
-      body: "Enter the required values, check the units, review the formula, and examine the worked result. Understanding the calculation process helps users apply scientific concepts correctly.",
+      title: "Accurate Calculation Workflow",
+      body: "Convert all inputs to matching SI or stated units first, check physical bounds (such as non-zero denominators and non-negative uncertainty), review the worked formula, and round according to instrument precision.",
     },
   ];
 
@@ -38,7 +38,7 @@ export function ScienceCalculatorGuide() {
           Complete Guide to Science Calculators
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300">
-          Science calculators help students, researchers, and laboratory users solve mathematical problems using tested formulas and clear calculation steps across physics, chemistry, statistics, and experimental science.
+          Science calculators help students, educators, and laboratory researchers verify numerical results using tested equations, explicit unit handling, and practical worked examples across physics, chemistry, statistics, and experimental science.
         </p>
       </div>
 
@@ -63,10 +63,24 @@ export function ScienceCalculatorGuide() {
 
       <div className="mt-6 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5">
         <h3 className="text-base font-extrabold text-cyan-200">
-          Why Use Our Science Calculators?
+          Units, Precision &amp; Lab Quality Standard
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
-          Our calculators are designed around validated formulas, educational explanations, and practical examples to support accurate science learning.
+          Always pair calculated values with appropriate units and uncertainty limits. Pair your numerical results with the{" "}
+          <a
+            href="/templates/data-table-template"
+            className="underline decoration-cyan-400/60 underline-offset-2 hover:text-white"
+          >
+            Scientific Data Table Template
+          </a>{" "}
+          and{" "}
+          <a
+            href="/templates/experiment-planning-template"
+            className="underline decoration-cyan-400/60 underline-offset-2 hover:text-white"
+          >
+            Experiment Planning Template
+          </a>{" "}
+          for complete experimental documentation.
         </p>
       </div>
     </section>

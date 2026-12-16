@@ -47,8 +47,12 @@ export async function generateMetadata({
   );
 
   if (!exists) {
-    return {};
-  }
+      return {
+        title: "Formula Category Not Found",
+        description: "Requested formula category could not be found. Explore physics, chemistry, and laboratory formulas and calculators on Science Lab Tools.",
+        robots: { index: false, follow: true },
+      };
+    }
 
   const title =
     `${category.charAt(0).toUpperCase() + category.slice(1)} Formulas`;

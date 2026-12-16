@@ -219,6 +219,45 @@ export default function MolarityCalculatorPage() {
               </ul>
             </section>
 
+            <section aria-labelledby="molarity-guide-heading">
+              <p className="eyebrow">
+                Formula, units and worked example
+              </p>
+
+              <h2 id="molarity-guide-heading">
+                How to calculate molarity (M) accurately in lab prep
+              </h2>
+
+              <p>
+                Molarity measures moles of solute per liter of final solution, so volume must be in liters (L) and solute mass must be converted via molar mass:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Molarity formula:</strong>{" "}
+                  <span>Molarity (M) = moles of solute (mol) ÷ volume of solution (L)</span>
+                </li>
+                <li>
+                  <strong>Unit conversion rule:</strong>{" "}
+                  <span>Convert mass (g) to moles using n = m ÷ M_molar, and convert mL to L by dividing by 1000.</span>
+                </li>
+              </ul>
+
+              <h3>Worked example: preparing an aqueous solution</h3>
+              <p>
+                Suppose 5.85 g of NaCl (molar mass ≈ 58.44 g/mol) is dissolved to make 250 mL (0.250 L) of solution:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Moles of solute:</strong> 5.85 g ÷ 58.44 g/mol ≈ 0.100 mol.
+                </li>
+                <li>
+                  <strong>Molarity:</strong> 0.100 mol ÷ 0.250 L = 0.400 M (mol/L).
+                </li>
+              </ul>
+            </section>
+
             <RelatedCalculators
               currentSlug="molarity-calculator"
               heading="Continue your chemistry calculations"

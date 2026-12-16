@@ -191,6 +191,45 @@ export default function PercentErrorCalculatorPage() {
               </ul>
             </section>
 
+            <section aria-labelledby="percent-error-guide-heading">
+              <p className="eyebrow">
+                Formula, units and worked example
+              </p>
+
+              <h2 id="percent-error-guide-heading">
+                How to calculate percent error in laboratory data
+              </h2>
+
+              <p>
+                Always keep the experimental value and accepted value in the same measurement unit before computing percent error:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Percent error formula:</strong>{" "}
+                  <span>Percent Error = (|Experimental Value − Accepted Value| ÷ |Accepted Value|) × 100%</span>
+                </li>
+                <li>
+                  <strong>Unit and sign rule:</strong>{" "}
+                  <span>Absolute bars keep percent error non-negative, while units cancel out in the final percentage.</span>
+                </li>
+              </ul>
+
+              <h3>Worked example: density or titration measurement</h3>
+              <p>
+                Suppose an experimental density is <strong>0.92 g/mL</strong> and the accepted reference value is <strong>1.00 g/mL</strong>:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Step 1 (Absolute difference):</strong> |0.92 − 1.00| = 0.08 g/mL.
+                </li>
+                <li>
+                  <strong>Step 2 (Divide and multiply by 100%):</strong> (0.08 ÷ 1.00) × 100% = <strong>8.0%</strong> percent error.
+                </li>
+              </ul>
+            </section>
+
             <RelatedCalculators
               currentSlug="percent-error-calculator"
               heading="Compare and evaluate experimental results"

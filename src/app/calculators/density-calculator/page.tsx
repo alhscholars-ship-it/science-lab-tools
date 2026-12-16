@@ -224,6 +224,45 @@ export default function DensityCalculatorPage() {
               </ul>
             </section>
 
+            <section aria-labelledby="density-guide-heading">
+              <p className="eyebrow">
+                Formula, SI units and worked example
+              </p>
+
+              <h2 id="density-guide-heading">
+                How to calculate density (ρ = m ÷ V) in physics and chemistry
+              </h2>
+
+              <p>
+                Density compares mass per unit volume; keep mass and volume units consistent (such as g and mL/cm³, or kg and m³):
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Density formula:</strong>{" "}
+                  <span>ρ = mass (m) ÷ volume (V)</span>
+                </li>
+                <li>
+                  <strong>Unit equivalence:</strong>{" "}
+                  <span>1 g/cm³ equals 1 g/mL and corresponds to 1000 kg/m³.</span>
+                </li>
+              </ul>
+
+              <h3>Worked example: solid sample density</h3>
+              <p>
+                A sample has mass 24.0 g and displaces 8.0 cm³ of liquid:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Density calculation:</strong> 24.0 g ÷ 8.0 cm³ = 3.0 g/cm³.
+                </li>
+                <li>
+                  <strong>SI conversion check:</strong> 3.0 g/cm³ = 3,000 kg/m³.
+                </li>
+              </ul>
+            </section>
+
             <RelatedCalculators
               currentSlug="density-calculator"
               heading="Continue your measurement analysis"

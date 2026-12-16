@@ -280,6 +280,45 @@ export default function DilutionCalculatorPage() {
               </p>
             </section>
 
+            <section aria-labelledby="dilution-guide-heading">
+              <p className="eyebrow">
+                Formula, units and worked example
+              </p>
+
+              <h2 id="dilution-guide-heading">
+                How to apply the dilution equation (M1V1 = M2V2)
+              </h2>
+
+              <p>
+                Dilution adds solvent without changing total moles of solute, provided concentration units match on both sides and volume units match on both sides:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Dilution formula:</strong>{" "}
+                  <span>C1 × V1 = C2 × V2 (for matching concentration and volume units)</span>
+                </li>
+                <li>
+                  <strong>Solvent volume note:</strong>{" "}
+                  <span>V2 is total final solution volume; volume of solvent added equals V2 − V1 when volumes are additive.</span>
+                </li>
+              </ul>
+
+              <h3>Worked example: diluting a stock solution</h3>
+              <p>
+                To prepare 500 mL of 0.10 M solution from a 2.0 M stock solution:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Required stock volume (V1):</strong> (0.10 M × 500 mL) ÷ 2.0 M = 25 mL of stock.
+                </li>
+                <li>
+                  <strong>Final volume check:</strong> Dilute 25 mL stock up to 500 mL total solution volume.
+                </li>
+              </ul>
+            </section>
+
             <RelatedCalculators
               currentSlug="dilution-calculator"
               heading="Continue your chemistry calculations"

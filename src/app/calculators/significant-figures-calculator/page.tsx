@@ -316,6 +316,41 @@ export default function SignificantFiguresCalculatorPage() {
               </p>
             </section>
 
+            <section aria-labelledby="sig-figs-guide-heading">
+              <p className="eyebrow">
+                Rules, precision and worked example
+              </p>
+
+              <h2 id="sig-figs-guide-heading">
+                How to count and round significant figures
+              </h2>
+
+              <p>
+                Significant figures communicate measurement resolution and prevent false precision in lab calculations:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Non-zero digits &amp; captive zeros:</strong>{" "}
+                  <span>All non-zero digits (1–9) and zeros trapped between them are always significant.</span>
+                </li>
+                <li>
+                  <strong>Leading vs. trailing zeros:</strong>{" "}
+                  <span>Leading zeros before the first non-zero digit are not significant; trailing zeros after a decimal point or with an explicit decimal mark are significant.</span>
+                </li>
+              </ul>
+
+              <h3>Worked example: counting and rounding lab measurements</h3>
+              <ul className="article-list">
+                <li>
+                  <strong>0.00450 g:</strong> Leading zeros do not count, giving <strong>3 significant figures</strong> (4, 5, and trailing 0).
+                </li>
+                <li>
+                  <strong>120.40 mL:</strong> All five digits are significant (<strong>5 sig figs</strong>) because the decimal point is present.
+                </li>
+              </ul>
+            </section>
+
             <RelatedCalculators
               currentSlug="significant-figures-calculator"
               heading="Continue your measurement analysis"

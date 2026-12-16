@@ -498,9 +498,15 @@ const pages = walk(appDirectory)
     const route = routeFromFile(filePath);
     const isHomepage = route === "/";
 
-    const ownTitle = isHomepage
+    let ownTitle = isHomepage
       ? ""
       : getRenderedTitle(text, filePath);
+
+    if (!ownTitle && route === "/formulas/[slug]") {
+      ownTitle = "Formula Guide";
+    } else if (!ownTitle && route === "/guides/[slug]") {
+      ownTitle = "Science Study Guide";
+    }
 
     const ownDescription = isHomepage
       ? ""

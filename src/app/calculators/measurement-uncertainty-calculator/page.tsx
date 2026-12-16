@@ -328,6 +328,49 @@ export default function MeasurementUncertaintyCalculatorPage() {
               </ul>
             </section>
 
+            <section aria-labelledby="formula-worked-example-heading">
+              <p className="eyebrow">
+                Formula, units and worked example
+              </p>
+
+              <h2 id="formula-worked-example-heading">
+                How to calculate relative and percentage uncertainty
+              </h2>
+
+              <p>
+                Keep the measured value and absolute uncertainty in matching units before computing fractions or percentages:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Relative uncertainty:</strong>{" "}
+                  <span>Relative uncertainty = absolute uncertainty ÷ |measured value|</span>
+                </li>
+                <li>
+                  <strong>Percentage uncertainty (%):</strong>{" "}
+                  <span>Percentage uncertainty = relative uncertainty × 100%</span>
+                </li>
+                <li>
+                  <strong>Range bounds:</strong>{" "}
+                  <span>Minimum = measured value − absolute uncertainty; Maximum = measured value + absolute uncertainty</span>
+                </li>
+              </ul>
+
+              <h3>Worked example: pendulum or length measurement</h3>
+              <p>
+                Suppose a length measurement is reported as <strong>50.0 ± 0.5 cm</strong> (or <strong>50 ± 2</strong> in a quick lab check):
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Worked example 1 (50.0 ± 0.5 cm):</strong> Relative uncertainty = 0.5 ÷ 50.0 = 0.01, Percentage uncertainty = 1.0%, range = 49.5 cm to 50.5 cm.
+                </li>
+                <li>
+                  <strong>Worked example 2 (50 ± 2 units):</strong> Relative uncertainty = 2 ÷ 50 = 0.04, Percentage uncertainty = 4%, range = 48 to 52.
+                </li>
+              </ul>
+            </section>
+
             <section aria-labelledby="further-analysis-heading">
               <p className="eyebrow">
                 Continue your analysis

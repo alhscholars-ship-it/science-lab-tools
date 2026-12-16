@@ -323,6 +323,45 @@ export default function UncertaintyPropagationCalculatorPage() {
               </p>
             </section>
 
+            <section aria-labelledby="unc-prop-guide-heading">
+              <p className="eyebrow">
+                Propagation rules and worked example
+              </p>
+
+              <h2 id="unc-prop-guide-heading">
+                How uncertainty propagates through sums, products, and powers
+              </h2>
+
+              <p>
+                Independent random uncertainties combine in quadrature rather than simple worst-case addition when estimating combined lab error:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Addition / subtraction:</strong>{" "}
+                  <span>Absolute uncertainties combine in quadrature: δz = √((δx)² + (δy)²).</span>
+                </li>
+                <li>
+                  <strong>Multiplication / division:</strong>{" "}
+                  <span>Relative uncertainties combine in quadrature: (δz ÷ |z|) = √((δx ÷ |x|)² + (δy ÷ |y|)²).</span>
+                </li>
+              </ul>
+
+              <h3>Worked example: combined measurement error</h3>
+              <p>
+                For two independent measurements x = 20.0 ± 0.4 and y = 10.0 ± 0.3 in a sum/difference z:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Quadrature combination:</strong> √((0.4)² + (0.3)²) = √(0.16 + 0.09) = √0.25 = 0.50.
+                </li>
+                <li>
+                  <strong>Reporting rule:</strong> Keep matching units and round uncertainty to appropriate significant figures.
+                </li>
+              </ul>
+            </section>
+
             <RelatedCalculators
               currentSlug="uncertainty-propagation-calculator"
               heading="Build a complete uncertainty workflow"

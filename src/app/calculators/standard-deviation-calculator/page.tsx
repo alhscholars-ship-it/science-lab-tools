@@ -337,6 +337,45 @@ export default function StandardDeviationCalculatorPage() {
               </p>
             </section>
 
+            <section aria-labelledby="std-dev-guide-heading">
+              <p className="eyebrow">
+                Formula, sample vs. population and worked example
+              </p>
+
+              <h2 id="std-dev-guide-heading">
+                How to calculate sample (s) and population (σ) standard deviation
+              </h2>
+
+              <p>
+                Standard deviation shows how tightly repeated measurements cluster around the mean in the same units as the data:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Sample standard deviation (s):</strong>{" "}
+                  <span>Uses (n − 1) in the denominator for repeated experimental samples or trials.</span>
+                </li>
+                <li>
+                  <strong>Population standard deviation (σ):</strong>{" "}
+                  <span>Uses n in the denominator when measuring every member of a complete set.</span>
+                </li>
+              </ul>
+
+              <h3>Worked example: repeated lab trials</h3>
+              <p>
+                Consider four measurements: 10.0, 10.2, 9.8, and 10.0 (mean = 10.0):
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Squared deviations:</strong> (0.0)² + (0.2)² + (−0.2)² + (0.0)² = 0.08.
+                </li>
+                <li>
+                  <strong>Sample std dev (s):</strong> √(0.08 ÷ 3) ≈ 0.163 (same unit as measurements).
+                </li>
+              </ul>
+            </section>
+
             <RelatedCalculators
               currentSlug="standard-deviation-calculator"
               heading="Continue your statistical analysis"

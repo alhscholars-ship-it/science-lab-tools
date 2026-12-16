@@ -7,37 +7,69 @@ import { sitemapRoutes } from "@/content/site-routes";
 import { scienceAITools } from "@/content/ai-tools/registry";
 
 const productionOrigin = "https://sciencecalchub.com";
+const lastModifiedDate = new Date("2026-12-16T00:00:00.000Z");
+
+const flagshipPaths = new Set<string>([
+  "/calculators/measurement-uncertainty-calculator",
+  "/calculators/percent-error-calculator",
+  "/calculators/significant-figures-calculator",
+  "/templates/experiment-planning-template",
+  "/templates/data-table-template",
+]);
 
 function productionUrl(path: string): string {
-  return new URL(path.startsWith("/") ? path : `/${path}`, `${productionOrigin}/`).toString();
+  return new URL(
+    path.startsWith("/") ? path : `/${path}`,
+    `${productionOrigin}/`,
+  ).toString();
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticEntries = sitemapRoutes.map(
-    ({
-      path,
-      changeFrequency,
-      priority,
-    }) => ({
+  const staticEntries: MetadataRoute.Sitemap = sitemapRoutes.map(
+    ({ path, changeFrequency, priority }) => ({
       url: productionUrl(path),
+      lastModified: lastModifiedDate,
       changeFrequency,
       priority,
     }),
   );
 
-  const calculatorEntries = calculators.map(({ href, slug }) => ({ url: productionUrl(href ?? `/calculators/${slug}`) }));
+  const calculatorEntries: MetadataRoute.Sitemap = calculators.map(
+    ({ href, slug }) => {
+      const targetPath = href ?? `/calculators/${slug}`;
+      return {
+        url: productionUrl(targetPath),
+        lastModified: lastModifiedDate,
+        changeFrequency: "weekly",
+        priority: flagshipPaths.has(targetPath) ? 0.9 : 0.8,
+      };
+    },
+  );
 
-  const formulaEntries = scienceFormulas.map(({ slug }) => ({
-    url: productionUrl(`/formulas/${slug}`),
-  }));
+  const formulaEntries: MetadataRoute.Sitemap = scienceFormulas.map(
+    ({ slug }) => ({
+      url: productionUrl(`/formulas/${slug}`),
+      lastModified: lastModifiedDate,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    }),
+  );
 
-  const guideEntries = scienceGuides.map(({ slug }) => ({
+  const guideEntries: MetadataRoute.Sitemap = scienceGuides.map(({ slug }) => ({
     url: productionUrl(`/guides/${slug}`),
+    lastModified: lastModifiedDate,
+    changeFrequency: "monthly",
+    priority: 0.75,
   }));
 
-  const aiToolEntries = scienceAITools.map(({ href }) => ({
-    url: productionUrl(href),
-  }));
+  const aiToolEntries: MetadataRoute.Sitemap = scienceAITools.map(
+    ({ href }) => ({
+      url: productionUrl(href),
+      lastModified: lastModifiedDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }),
+  );
 
   return [
     ...staticEntries,

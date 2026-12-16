@@ -83,7 +83,46 @@ export default function ScientificNotationCalculatorPage() {
             <ul className="article-list"><li>Results use JavaScript double-precision arithmetic.</li><li>Extremely large or small values outside the supported numeric range are rejected.</li><li>The exponent must be a whole number.</li><li>Displayed coefficients support between 1 and 12 significant figures.</li><li>Precision selection should reflect the uncertainty of measured inputs.</li></ul>
           </section>
 
-          <RelatedCalculators currentSlug="scientific-notation-calculator" heading="Continue your data analysis" />
+          <section aria-labelledby="sci-notation-guide-heading">
+              <p className="eyebrow">
+                Formula, exponents and worked example
+              </p>
+
+              <h2 id="sci-notation-guide-heading">
+                How to convert and calculate in scientific notation
+              </h2>
+
+              <p>
+                Scientific notation writes very large or small lab values as a × 10^n (1 ≤ |a| &lt; 10) while keeping units intact:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>Standard form rule:</strong>{" "}
+                  <span>Move the decimal point until the coefficient has one non-zero digit; count moves for the exponent n.</span>
+                </li>
+                <li>
+                  <strong>Sign of exponent:</strong>{" "}
+                  <span>Moving the decimal left gives a positive exponent; moving right gives a negative exponent.</span>
+                </li>
+              </ul>
+
+              <h3>Worked example: converting lab values</h3>
+              <p>
+                Convert 0.00042 m and 6,500 Pa into scientific notation:
+              </p>
+
+              <ul className="article-list">
+                <li>
+                  <strong>0.00042 m:</strong> Move decimal 4 places right → 4.2 × 10^-4 m.
+                </li>
+                <li>
+                  <strong>6,500 Pa:</strong> Move decimal 3 places left → 6.5 × 10^3 Pa.
+                </li>
+              </ul>
+            </section>
+
+            <RelatedCalculators currentSlug="scientific-notation-calculator" heading="Continue your data analysis" />
 
           <section aria-labelledby="faq-heading"><p className="eyebrow">Questions and answers</p><h2 id="faq-heading">Scientific notation FAQ</h2><div className="faq-list">{faqItems.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></section>
         </article>

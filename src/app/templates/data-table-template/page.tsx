@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { PrintWorksheetButton } from "@/components/templates/print-worksheet-button";
 import { siteConfig } from "@/config/site";
+import { createBreadcrumbSchema, serializeJsonLd } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
 const pageTitle =
@@ -77,6 +78,13 @@ const articleSchema = {
   },
 };
 
+const breadcrumbSchema = createBreadcrumbSchema({
+  pageName: pageTitle,
+  pagePath: "/templates/data-table-template",
+  parentName: "Templates",
+  parentPath: "/templates",
+});
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -105,6 +113,13 @@ export default function ScientificDataTableTemplatePage() {
             /</g,
             "\\u003c",
           ),
+        }}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbSchema),
         }}
       />
 

@@ -34,7 +34,11 @@ export async function generateMetadata({
   );
 
   if (!tool) {
-    return {};
+    return {
+      title: "AI Tool Not Found",
+      description: "Requested science AI tool page could not be found. Browse verified science calculators, formulas, templates, and lab guides on Science Lab Tools.",
+      robots: { index: false, follow: true },
+    };
   }
 
   return {
