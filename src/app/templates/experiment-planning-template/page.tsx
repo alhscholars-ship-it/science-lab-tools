@@ -7,10 +7,10 @@ import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo/url";
 
 const pageTitle =
-  "Experiment Planning Template";
+  "Experiment Planning Template (Lab Sheet)";
 
 const pageDescription =
-  "Use an experiment planning template for science labs. Plan questions, hypotheses, variables, controls, materials, procedures, measurements, and results.";
+  "Printable Experiment Planning Template for science labs: organize your research question, hypothesis, variables, controls, materials, safety, and data table.";
 
 export const metadata: Metadata = {
   title: pageTitle,

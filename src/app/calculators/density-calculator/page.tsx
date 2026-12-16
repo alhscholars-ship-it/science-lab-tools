@@ -14,9 +14,9 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Density Calculator";
+const pageTitle = "Density Calculator (ρ = m/V)";
 const pageDescription =
-  "Calculate density, mass, or volume using ρ = m ÷ V. Supports common laboratory units with worked examples, formula guidance, and common mistakes.";
+  "Calculate density (ρ = m/V), mass, or volume in kg/m³, g/cm³, and g/mL with instant formula breakdowns and worked physics & chemistry steps.";
 
 const pagePath = "/calculators/density-calculator";
 

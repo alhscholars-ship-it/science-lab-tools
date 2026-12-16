@@ -13,3 +13,31 @@ export function createCanonicalHostRedirect() {
     permanent: true,
   };
 }
+
+export function createAllCanonicalHostRedirects() {
+  return [
+    createCanonicalHostRedirect(),
+    {
+      source: "/:path*",
+      has: [
+        {
+          type: "host" as const,
+          value: "sciencecalchub.org",
+        },
+      ],
+      destination: `https://${CANONICAL_HOST}/:path*`,
+      permanent: true,
+    },
+    {
+      source: "/:path*",
+      has: [
+        {
+          type: "host" as const,
+          value: "www.sciencecalchub.org",
+        },
+      ],
+      destination: `https://${CANONICAL_HOST}/:path*`,
+      permanent: true,
+    },
+  ];
+}

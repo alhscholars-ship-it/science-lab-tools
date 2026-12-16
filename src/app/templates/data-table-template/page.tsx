@@ -10,7 +10,7 @@ const pageTitle =
   "Scientific Data Table Template";
 
 const pageDescription =
-  "Use a scientific data table template for lab experiments. Record variables, units, trials, measurements, observations, and results in a clean format.";
+  "Printable Scientific Data Table Template for lab experiments: record independent/dependent variables, SI units, repeated trials, averages, and uncertainty cleanly.";
 
 export const metadata: Metadata = {
   title: pageTitle,

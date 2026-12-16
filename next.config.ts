@@ -1,13 +1,13 @@
 import type { NextConfig } from "next";
 
-import { createCanonicalHostRedirect } from "./src/config/canonical-host";
+import { createAllCanonicalHostRedirects } from "./src/config/canonical-host";
 import { createSecurityHeaders } from "./src/config/security-headers";
 
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   async redirects() {
-    return [createCanonicalHostRedirect()];
+    return createAllCanonicalHostRedirects();
   },
   async headers() {
     return [

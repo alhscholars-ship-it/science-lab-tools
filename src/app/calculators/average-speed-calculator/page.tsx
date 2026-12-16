@@ -16,10 +16,10 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Average Speed Calculator";
+const pageTitle = "Average Speed Calculator (v = d/t)";
 
 const pageDescription =
-  "Calculate average speed, total distance, or elapsed time using average speed = distance ÷ time, with unit conversions and step-by-step results.";
+  "Calculate average speed, total distance, or travel time using v = d/t. Supports m/s, km/h, and mph conversions with clear step-by-step physics solutions.";
 
 const pagePath =
   "/calculators/average-speed-calculator";

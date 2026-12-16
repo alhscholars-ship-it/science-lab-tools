@@ -16,9 +16,9 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Kinetic Energy Calculator";
+const pageTitle = "Kinetic Energy Calculator (KE = ½mv²)";
 const pageDescription =
-  "Calculate kinetic energy, mass, or velocity using KE = ½mv², with SI units, formula explanations, input validation, and worked calculation steps.";
+  "Calculate kinetic energy (J), mass (kg), or velocity (m/s) using KE = ½mv² with SI unit conversions, rearranged formulas, and worked step-by-step solutions.";
 
 const pagePath =
   "/calculators/kinetic-energy-calculator";

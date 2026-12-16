@@ -20,7 +20,7 @@ const pageTitle =
   "Force Calculator | F = ma Formula";
 
 const pageDescription =
-  "Use this Force Calculator to calculate force, mass, or acceleration with Newton's Second Law F = ma. Get results in Newtons with formula and examples.";
+  "Calculate net force (N), mass (kg), or acceleration (m/s²) using Newton’s second law F = ma. Fast physics solver with SI units and worked step-by-step calculations.";
 
 const pagePath =
   "/calculators/force-calculator";

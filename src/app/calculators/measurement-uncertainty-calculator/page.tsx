@@ -17,9 +17,9 @@ import {
 import { absoluteUrl } from "@/lib/seo/url";
 
 const pageTitle =
-  "Measurement Uncertainty Calculator";
+  "Measurement Uncertainty Calculator (± & %)";
 const pageDescription =
-  "Calculate relative uncertainty, percentage uncertainty, measurement range, and plus-or-minus notation from a measured value and absolute uncertainty.";
+  "Calculate relative uncertainty, percentage uncertainty (%), ± notation, and min–max range instantly with SI units and step-by-step lab formulas.";
 
 const pagePath =
   "/calculators/measurement-uncertainty-calculator";
@@ -107,7 +107,7 @@ export default function MeasurementUncertaintyCalculatorPage() {
         <Container>
           <CalculatorBreadcrumb
             category="Laboratory"
-            title="measurement-uncertainty-calculator"
+            title="Measurement Uncertainty Calculator"
           />
 
           <div className="tool-page-hero__content">
