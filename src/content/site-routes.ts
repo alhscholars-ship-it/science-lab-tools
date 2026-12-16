@@ -34,6 +34,7 @@ export const sitemapRoutes: readonly SitemapRoute[] = [
   { path: "/chemistry-calculators", changeFrequency: "weekly", priority: 0.9 },
   { path: "/laboratory-calculators", changeFrequency: "weekly", priority: 0.9 },
   { path: "/experiment-lab", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/studio", changeFrequency: "weekly", priority: 0.9 },
   { path: "/lab-reports", changeFrequency: "weekly", priority: 0.9 },
   {
     path: "/lab-reports/how-to-write-a-lab-report",

@@ -32,6 +32,7 @@ export default function HomePage() {
         <Link href="/formulas">Formulas</Link>
         <Link href="/lab-reports">Lab Reports</Link>
         <Link href="/experiment-lab">Experiment Lab</Link>
+        <Link href="/studio">Solver Studio</Link>
         <Link href="/templates">Templates</Link>
         <Link href="/ai-tools">AI Tools</Link>
       </section>

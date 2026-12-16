@@ -18,6 +18,7 @@ export function SiteFooter() {
             <li><Link href="/calculators" className="hover:text-cyan-300">All Calculators</Link></li>
             <li><Link href="/formulas" className="hover:text-cyan-300">Formula Reference</Link></li>
             <li><Link href="/experiment-lab" className="hover:text-cyan-300">Experiment Lab</Link></li>
+            <li><Link href="/studio" className="hover:text-cyan-300">Solver Studio</Link></li>
             <li><Link href="/ai-tools" className="hover:text-cyan-300">AI Science Tools</Link></li>
           </ul>
         </div>

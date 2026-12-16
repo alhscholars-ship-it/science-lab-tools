@@ -53,6 +53,12 @@ export const siteConfig = {
       href: "/experiment-lab",
     },
     {
+      name: "Solver Studio",
+      description:
+        "Run 63 deterministic physics, chemistry, thermodynamics, optics, and engineering solvers.",
+      href: "/studio",
+    },
+    {
       name: "Download Resources",
       description:
         "Use classroom-ready worksheets, data tables, and practical templates.",
