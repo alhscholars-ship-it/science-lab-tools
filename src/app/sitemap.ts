@@ -25,9 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
-  const calculatorEntries = calculators.map(({ href }) => ({
-    url: productionUrl(href),
-  }));
+  const calculatorEntries = calculators.map(({ href, slug }) => ({ url: productionUrl(href ?? `/calculators/${slug}`) }));
 
   const formulaEntries = scienceFormulas.map(({ slug }) => ({
     url: productionUrl(`/formulas/${slug}`),
