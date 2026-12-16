@@ -365,35 +365,14 @@ export default function RlTimeConstantCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model limitations
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Assumptions and limitations
               </h2>
-
-              <ul>
-                <li>
-                  The resistor and inductor are treated
-                  as ideal linear components.
-                </li>
-                <li>
-                  Inductance is assumed constant.
-                </li>
-                <li>
-                  Core saturation and hysteresis are
-                  not included.
-                </li>
-                <li>
-                  Parasitic capacitance is ignored.
-                </li>
-                <li>
-                  All calculations use positive
-                  magnitudes.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="rl-time-constant-calculator"

@@ -344,37 +344,14 @@ export default function CapacitiveReactanceCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model limitations
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Assumptions and limitations
               </h2>
-
-              <ul>
-                <li>
-                  The capacitor is treated as ideal.
-                </li>
-                <li>
-                  Equivalent series resistance is
-                  ignored.
-                </li>
-                <li>
-                  Leakage current is not included.
-                </li>
-                <li>
-                  Parasitic inductance is ignored.
-                </li>
-                <li>
-                  Capacitance is assumed constant.
-                </li>
-                <li>
-                  All values must use compatible SI
-                  units.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="capacitive-reactance-calculator"

@@ -370,39 +370,14 @@ export default function AcImpedanceCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model limitations
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Assumptions and limitations
               </h2>
-
-              <ul>
-                <li>
-                  The circuit is treated as a series
-                  RLC circuit.
-                </li>
-                <li>
-                  Components are assumed ideal.
-                </li>
-                <li>
-                  Parasitic effects are ignored.
-                </li>
-                <li>
-                  Component values are assumed
-                  constant.
-                </li>
-                <li>
-                  Frequency-dependent losses are not
-                  included.
-                </li>
-                <li>
-                  Phase angle and complex impedance
-                  are not calculated directly.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="ac-impedance-calculator"

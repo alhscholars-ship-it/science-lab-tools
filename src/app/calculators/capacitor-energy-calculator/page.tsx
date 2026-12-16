@@ -338,35 +338,14 @@ export default function CapacitorEnergyCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model limitations
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Assumptions and limitations
               </h2>
-
-              <ul>
-                <li>
-                  The capacitor is treated as ideal.
-                </li>
-                <li>
-                  Leakage current is not included.
-                </li>
-                <li>
-                  Equivalent series resistance is not
-                  included.
-                </li>
-                <li>
-                  Dielectric heating and losses are
-                  ignored.
-                </li>
-                <li>
-                  All inputs are treated as positive
-                  magnitudes.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="capacitor-energy-calculator"

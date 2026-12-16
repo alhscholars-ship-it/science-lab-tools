@@ -328,40 +328,14 @@ export default function InductorEnergyCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model limitations
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Assumptions and limitations
               </h2>
-
-              <ul>
-                <li>
-                  The inductor is treated as an ideal
-                  linear component.
-                </li>
-
-                <li>
-                  Coil resistance is not included.
-                </li>
-
-                <li>
-                  Magnetic core saturation is
-                  ignored.
-                </li>
-
-                <li>
-                  Hysteresis and eddy-current losses
-                  are not modelled.
-                </li>
-
-                <li>
-                  Inductance is assumed constant at
-                  the specified current.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="inductor-energy-calculator"

@@ -355,34 +355,14 @@ export default function MagneticFieldCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model limitations
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Assumptions and limitations
               </h2>
-
-              <ul>
-                <li>
-                  Calculations use positive
-                  magnitudes rather than vector
-                  directions.
-                </li>
-                <li>
-                  The moving-charge formula assumes
-                  classical particle motion.
-                </li>
-                <li>
-                  The straight-wire model assumes a
-                  long, thin, straight conductor.
-                </li>
-                <li>
-                  Nearby magnetic materials and other
-                  field sources are not included.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="magnetic-field-calculator"

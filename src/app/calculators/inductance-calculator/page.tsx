@@ -321,37 +321,14 @@ export default function InductanceCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model limitations
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Assumptions and limitations
               </h2>
-
-              <ul>
-                <li>
-                  The solenoid model assumes an ideal
-                  air core.
-                </li>
-                <li>
-                  Fringing magnetic fields are
-                  ignored.
-                </li>
-                <li>
-                  Winding resistance and parasitic
-                  capacitance are not included.
-                </li>
-                <li>
-                  Core saturation and hysteresis are
-                  not modelled.
-                </li>
-                <li>
-                  All values are treated as positive
-                  magnitudes.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="inductance-calculator"

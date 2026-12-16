@@ -316,38 +316,14 @@ export default function CapacitanceCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model limitations
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Assumptions and limitations
               </h2>
-
-              <ul>
-                <li>
-                  Values are treated as positive
-                  magnitudes.
-                </li>
-                <li>
-                  Capacitance is assumed to remain
-                  constant during the calculation.
-                </li>
-                <li>
-                  Leakage current and dielectric loss
-                  are not included.
-                </li>
-                <li>
-                  Frequency-dependent capacitance is
-                  not modelled.
-                </li>
-                <li>
-                  This calculator does not calculate
-                  capacitor energy or RC time
-                  constants.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="capacitance-calculator"

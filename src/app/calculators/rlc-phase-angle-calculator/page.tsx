@@ -443,36 +443,15 @@ export default function RlcPhaseAngleCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model assumptions
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Calculator assumptions and
                 limitations
               </h2>
-
-              <ul>
-                <li>
-                  The equations model a series
-                  RLC circuit.
-                </li>
-                <li>
-                  Resistance and reactance values
-                  are treated as ideal,
-                  steady-state quantities.
-                </li>
-                <li>
-                  Phase angles must remain
-                  between −90° and 90°.
-                </li>
-                <li>
-                  Real components may include
-                  parasitic resistance,
-                  capacitance, and inductance.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="rlc-phase-angle-calculator"

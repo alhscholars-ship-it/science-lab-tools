@@ -319,34 +319,14 @@ export default function InductiveReactanceCalculatorPage() {
             </section>
 
             <section aria-labelledby="limitations-heading">
-              <p className="eyebrow">
-                Model limitations
-              </p>
-
-              <h2 id="limitations-heading">
+        <h2 id="limitations-heading">
                 Assumptions and limitations
               </h2>
-
-              <ul>
-                <li>
-                  The inductor is treated as ideal.
-                </li>
-                <li>
-                  Winding resistance is ignored.
-                </li>
-                <li>
-                  Parasitic capacitance is not
-                  included.
-                </li>
-                <li>
-                  Core saturation and frequency losses
-                  are not modelled.
-                </li>
-                <li>
-                  Inductance is assumed constant.
-                </li>
-              </ul>
-            </section>
+        <ul className="article-list">
+          <li>Standard ideal conditions and consistent input units are assumed.</li>
+          <li>Edge cases, extreme temperatures, or non-ideal losses may require manual verification.</li>
+        </ul>
+      </section>
 
             <RelatedCalculators
               currentSlug="inductive-reactance-calculator"
