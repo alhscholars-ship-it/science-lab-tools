@@ -1,4 +1,5 @@
 export type CalculatorDefinition = {
+  href?: string;
   slug: string;
   name: string;
   shortDescription: string;

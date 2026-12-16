@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { ScienceDiscipline } from "@/lib/science-validation/registry";
 
 export interface StudioSolverSummary {
@@ -70,6 +70,15 @@ export default function ScienceSolverStudio({
   const [output, setOutput] = useState<string>("");
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const paramSlug = new URLSearchParams(window.location.search).get("solver");
+    if (paramSlug && solvers.some((s) => s.slug === paramSlug)) {
+      setSelectedSlug(paramSlug);
+      setJsonInput(JSON.stringify(SAMPLE_INPUTS[paramSlug] ?? {}, null, 2));
+    }
+  }, [solvers]);
+
   const filteredSolvers = useMemo(() => {
     const q = search.trim().toLowerCase();
     return solvers.filter((s) => {
@@ -120,109 +129,118 @@ export default function ScienceSolverStudio({
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <div className="mb-6">
-        <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800">
-          Deterministic Validation Engine ({solvers.length} Solvers)
-        </span>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
-          ScienceCalcHub Computation Studio
-        </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Execute verified SI-unit physics, chemistry, thermodynamics, optics, engineering, and biology models with explicit physical bounds and equations.
-        </p>
-      </div>
+    <div className="min-h-screen bg-[#050816] text-slate-100">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="mb-7 rounded-2xl border border-cyan-400/20 bg-[#0b1124]/95 p-6 shadow-xl shadow-black/50">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-xs font-bold text-cyan-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            Deterministic Validation Engine ({solvers.length} Solvers)
+          </span>
+          <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
+            ScienceCalcHub Computation Studio
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm text-slate-300">
+            Execute verified SI-unit physics, chemistry, thermodynamics, optics, engineering, and biology models with explicit physical bounds and equations.
+          </p>
 
-      <div className="mb-6 flex flex-wrap items-center gap-2">
-        {DISCIPLINES.map((d) => (
-          <button
-            key={d.id}
-            type="button"
-            onClick={() => setSelectedDiscipline(d.id)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-              selectedDiscipline === d.id
-                ? "bg-slate-900 text-white"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
-          >
-            {d.label}
-          </button>
-        ))}
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Filter solvers by name or slug..."
-          className="ml-auto w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm sm:w-64"
-        />
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="max-h-[540px] overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 lg:col-span-4">
-          <div className="mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Solvers ({filteredSolvers.length})
-          </div>
-          <div className="space-y-1">
-            {filteredSolvers.map((s) => (
-              <button
-                key={s.slug}
-                type="button"
-                onClick={() => handleSelectSolver(s.slug)}
-                className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${
-                  activeSolver?.slug === s.slug
-                    ? "bg-blue-50 font-semibold text-blue-900 ring-1 ring-blue-300"
-                    : "text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                <div>{s.title}</div>
-                <div className="text-xs text-slate-400">
-                  {s.discipline} &bull; {s.slug}
-                </div>
-              </button>
-            ))}
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+            {DISCIPLINES.map((d) => {
+              const active = selectedDiscipline === d.id;
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  onClick={() => setSelectedDiscipline(d.id)}
+                  className={`rounded-xl border px-3.5 py-1.5 text-xs font-bold transition ${
+                    active
+                      ? "border-cyan-400/70 bg-gradient-to-r from-violet-600/40 to-cyan-500/30 text-white shadow-md shadow-cyan-500/15"
+                      : "border-white/10 bg-[#060a15] text-slate-300 hover:border-white/25 hover:text-white"
+                  }`}
+                >
+                  {d.label}
+                </button>
+              );
+            })}
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Filter solvers by name or slug..."
+              className="ml-auto w-full rounded-xl border border-white/15 bg-[#060a15] px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400 sm:w-64"
+            />
           </div>
         </div>
 
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <h2 className="text-lg font-semibold text-slate-900">
-                {activeSolver?.title ?? "Select a Solver"}
-              </h2>
-              <p className="text-xs text-slate-500">
-                Endpoint: <code>POST /api/science-solve</code> &bull; slug:{" "}
-                <code>{activeSolver?.slug}</code>
-              </p>
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="max-h-[560px] overflow-y-auto rounded-2xl border border-cyan-400/20 bg-[#0b1124]/95 p-3 shadow-xl shadow-black/40 lg:col-span-4">
+            <div className="mb-2 px-2 font-mono text-xs font-bold uppercase tracking-wider text-cyan-300">
+              Solvers ({filteredSolvers.length})
             </div>
-            <button
-              type="button"
-              onClick={handleRunSolver}
-              disabled={loading || !activeSolver}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
-            >
-              {loading ? "Computing..." : "Run Verified Solver"}
-            </button>
+            <div className="space-y-1.5">
+              {filteredSolvers.map((s) => {
+                const isSelected = activeSolver?.slug === s.slug;
+                return (
+                  <button
+                    key={s.slug}
+                    type="button"
+                    onClick={() => handleSelectSolver(s.slug)}
+                    className={`w-full rounded-xl border px-3 py-2.5 text-left text-sm transition ${
+                      isSelected
+                        ? "border-cyan-400/60 bg-cyan-400/15 font-bold text-white"
+                        : "border-white/5 bg-[#060a15]/80 text-slate-300 hover:border-white/20 hover:text-white"
+                    }`}
+                  >
+                    <div>{s.title}</div>
+                    <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                      {s.discipline} &bull; {s.slug}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-              Input Parameters (JSON)
-            </label>
-            <textarea
-              rows={8}
-              value={jsonInput}
-              onChange={(e) => setJsonInput(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-xs text-slate-900"
-            />
-          </div>
+          <div className="space-y-4 rounded-2xl border border-cyan-400/20 bg-[#0b1124]/95 p-5 shadow-xl shadow-black/40 lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <h2 className="text-xl font-extrabold text-white">
+                  {activeSolver?.title ?? "Select a Solver"}
+                </h2>
+                <p className="mt-1 font-mono text-xs text-slate-400">
+                  Endpoint: <code className="text-cyan-300">POST /api/science-solve</code> &bull; slug:{" "}
+                  <code className="text-fuchsia-300">{activeSolver?.slug}</code>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleRunSolver}
+                disabled={loading || !activeSolver}
+                className="rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-cyan-500/20 hover:opacity-95 disabled:opacity-50"
+              >
+                {loading ? "Computing..." : "Run Verified Solver"}
+              </button>
+            </div>
 
-          <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-              Deterministic Output &amp; Validation Diagnostics
-            </label>
-            <pre className="max-h-80 overflow-auto rounded-lg bg-slate-900 p-4 font-mono text-xs text-emerald-300">
-              {output || "// Click \"Run Verified Solver\" to inspect computed values, formulas, and bounds."}
-            </pre>
+            <div>
+              <label className="mb-1.5 block font-mono text-xs font-bold uppercase tracking-wider text-cyan-300">
+                Input Parameters (JSON)
+              </label>
+              <textarea
+                rows={8}
+                value={jsonInput}
+                onChange={(e) => setJsonInput(e.target.value)}
+                className="w-full rounded-xl border border-white/15 bg-[#060a15] p-3.5 font-mono text-xs text-slate-100 outline-none focus:border-cyan-400"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block font-mono text-xs font-bold uppercase tracking-wider text-emerald-300">
+                Deterministic Output &amp; Validation Diagnostics
+              </label>
+              <pre className="max-h-80 overflow-auto rounded-xl border border-white/10 bg-[#060a15] p-4 font-mono text-xs text-emerald-300">
+                {output || "// Click "Run Verified Solver" to inspect computed values, formulas, and bounds."}
+              </pre>
+            </div>
           </div>
         </div>
       </div>
