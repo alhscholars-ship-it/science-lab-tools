@@ -230,12 +230,11 @@ export default function CalculatorsPage() {
           const studioCalculators = SCIENCE_SOLVER_CATALOG.map((solver) => ({
             slug: solver.slug,
             name: solver.title,
-            category:
-              solver.discipline === "chemistry"
-                ? "Chemistry"
-                : solver.discipline === "biology"
-                  ? "Laboratory"
-                  : "Physics",
+            category: (solver.discipline === "chemistry"
+    ? "Chemistry"
+    : solver.discipline === "biology"
+      ? "Laboratory"
+      : "Physics") as "Chemistry" | "Laboratory" | "Physics",
             shortDescription: `Deterministic ${solver.discipline} solver (${solver.slug}) with SI validation and formula bounds.`,
             keywords: [solver.discipline, solver.slug, "solver", "studio", "deterministic"],
             href: `/studio?solver=${encodeURIComponent(solver.slug)}`,
