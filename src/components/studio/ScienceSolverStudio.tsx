@@ -238,7 +238,7 @@ export default function ScienceSolverStudio({
                 Deterministic Output &amp; Validation Diagnostics
               </label>
               <pre className="max-h-80 overflow-auto rounded-xl border border-white/10 bg-[#060a15] p-4 font-mono text-xs text-emerald-300">
-                {output || "// Click "Run Verified Solver" to inspect computed values, formulas, and bounds."}
+                {output || "// Click 'Run Verified Solver' to inspect computed values, formulas, and bounds."}
               </pre>
             </div>
           </div>
