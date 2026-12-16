@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { SCIENCE_SOLVER_CATALOG } from "@/lib/science-validation/registry";
 import type { Metadata } from "next";
 import Link from "next/link";
 
