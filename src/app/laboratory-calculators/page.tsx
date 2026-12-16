@@ -89,7 +89,7 @@ export default function LaboratoryCalculatorsPage() {
                 </div>
 
                 <h3>
-                  <Link href={calculator.href}>
+                  <Link href={calculator.href ?? `/calculators/${calculator.slug}`}>
                     {calculator.name}
                   </Link>
                 </h3>

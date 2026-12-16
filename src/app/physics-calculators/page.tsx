@@ -151,7 +151,7 @@ export default function PhysicsCalculatorsPage() {
 
                       return (
                         <li key={calculator.slug}>
-                          <Link href={calculator.href}>
+                          <Link href={calculator.href ?? `/calculators/${calculator.slug}`}>
                             {calculator.name}
                           </Link>
                         </li>
@@ -194,7 +194,7 @@ export default function PhysicsCalculatorsPage() {
                   </div>
 
                   <h3>
-                    <Link href={calculator.href}>
+                    <Link href={calculator.href ?? `/calculators/${calculator.slug}`}>
                       {calculator.name}
                     </Link>
                   </h3>
