@@ -214,7 +214,7 @@ export function CalculatorDirectory({
                   </div>
 
                   <h3 className="mt-4 text-lg font-extrabold tracking-tight text-white transition group-hover:text-cyan-300">
-                    <Link href={href} className="block">
+                    <Link href={calculator.href ?? `/calculators/${calculator.slug}`} className="block">
                       {calculator.name}
                     </Link>
                   </h3>
