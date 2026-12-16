@@ -58,6 +58,15 @@ export function SiteHeader() {
             Search Tools
           </Link>
 
+          <a
+            href="/downloads/ScienceCalcHub.apk"
+            download="ScienceCalcHub.apk"
+            className="inline-flex lg:hidden items-center gap-1 whitespace-nowrap shrink-0 rounded-lg border border-cyan-400/40 bg-gradient-to-r from-violet-600/30 via-fuchsia-500/25 to-cyan-500/30 px-2.5 py-1.5 font-mono text-[11px] font-extrabold text-cyan-200 shadow-sm shadow-cyan-500/20 transition hover:border-cyan-300 hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-emerald-300" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5Z" /><path d="m8.5 5.5-2-2.5M15.5 5.5l2-2.5" /><path d="M12 10v5M9.5 12.5 12 15l2.5-2.5" /></svg>
+            <span>APK</span>
+          </a>
+
           <details className="mobile-navigation" aria-label="Mobile navigation">
             <summary>Menu</summary>
             <div className="fixed inset-x-0 top-16 z-50 border-t border-white/10 bg-[#090e1c] px-4 py-4 lg:hidden">
@@ -71,6 +80,14 @@ export function SiteHeader() {
                     {cat.name}
                   </Link>
                 ))}
+                <a
+                  href="/downloads/ScienceCalcHub.apk"
+                  download="ScienceCalcHub.apk"
+                  className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-400/40 bg-gradient-to-r from-violet-600/30 via-fuchsia-500/25 to-cyan-500/30 px-3 py-2 font-mono text-xs font-extrabold text-cyan-200"
+                >
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-emerald-300" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5Z" /><path d="m8.5 5.5-2-2.5M15.5 5.5l2-2.5" /><path d="M12 10v5M9.5 12.5 12 15l2.5-2.5" /></svg>
+                  <span>Download APK (ScienceCalcHub.apk)</span>
+                </a>
               </div>
             </div>
           </details>

@@ -44,7 +44,7 @@ export function PwaInstallBanner() {
     <div
       role="region"
       aria-label="Install app"
-      className="fixed bottom-4 right-4 z-40 flex items-center gap-3 rounded-xl border border-indigo-400/40 bg-slate-900/95 px-4 py-2.5 text-xs text-slate-100 shadow-lg"
+      className="fixed bottom-20 right-4 z-40 flex items-center gap-3 rounded-xl border border-indigo-400/40 bg-slate-900/95 px-4 py-2.5 text-xs text-slate-100 shadow-lg"
     >
       <span>Install ScienceCalcHub free on device</span>
       <button
