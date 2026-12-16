@@ -53,7 +53,7 @@ const collectionSchema = createCollectionPageSchema({
   path: pagePath,
   items: chemistryCalculators.map((calculator) => ({
     name: calculator.name,
-    href: calculator.href,
+    href: calculator.href ?? `/calculators/${calculator.slug}`,
   })),
 });
 
