@@ -129,54 +129,48 @@ export default function ScienceSolverStudio({
   }
 
   return (
-    <div className="min-h-screen bg-[#050816] text-slate-100">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="mb-7 rounded-2xl border border-cyan-400/20 bg-[#0b1124]/95 p-6 shadow-xl shadow-black/50">
-          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-xs font-bold text-cyan-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Deterministic Validation Engine ({solvers.length} Solvers)
-          </span>
-          <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
-            ScienceCalcHub Computation Studio
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm text-slate-300">
-            Execute verified SI-unit physics, chemistry, thermodynamics, optics, engineering, and biology models with explicit physical bounds and equations.
-          </p>
-
-          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
-            {DISCIPLINES.map((d) => {
-              const active = selectedDiscipline === d.id;
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  onClick={() => setSelectedDiscipline(d.id)}
-                  className={`rounded-xl border px-3.5 py-1.5 text-xs font-bold transition ${
-                    active
-                      ? "border-cyan-400/70 bg-gradient-to-r from-violet-600/40 to-cyan-500/30 text-white shadow-md shadow-cyan-500/15"
-                      : "border-white/10 bg-[#060a15] text-slate-300 hover:border-white/25 hover:text-white"
-                  }`}
-                >
-                  {d.label}
-                </button>
-              );
-            })}
+    <div className="bg-transparent text-slate-100">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <div className="mb-6 rounded-2xl border border-cyan-400/20 bg-[#0b1124]/80 p-4 shadow-lg backdrop-blur-md">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-2">
+              {DISCIPLINES.map((d) => {
+                const active = selectedDiscipline === d.id;
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => setSelectedDiscipline(d.id)}
+                    className={`rounded-xl border px-3.5 py-1.5 text-xs font-bold transition ${
+                      active
+                        ? "border-cyan-300/70 bg-gradient-to-r from-violet-600/50 to-cyan-500/35 text-white shadow-sm shadow-cyan-500/20"
+                        : "border-white/10 bg-[#070c1a]/85 text-slate-300 hover:border-cyan-400/35 hover:text-white"
+                    }`}
+                  >
+                    {d.label}
+                  </button>
+                );
+              })}
+            </div>
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter solvers by name or slug..."
-              className="ml-auto w-full rounded-xl border border-white/15 bg-[#060a15] px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400 sm:w-64"
+              className="w-full rounded-xl border border-cyan-400/20 bg-[#070c1a]/90 px-3.5 py-2 text-sm text-white placeholder-slate-400 outline-none transition focus:border-cyan-300 lg:w-72"
             />
           </div>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="max-h-[560px] overflow-y-auto rounded-2xl border border-cyan-400/20 bg-[#0b1124]/95 p-3 shadow-xl shadow-black/40 lg:col-span-4">
-            <div className="mb-2 px-2 font-mono text-xs font-bold uppercase tracking-wider text-cyan-300">
-              Solvers ({filteredSolvers.length})
+          <div className="max-h-[580px] overflow-y-auto rounded-2xl border border-cyan-400/20 bg-[#0b1124]/80 p-3 shadow-xl backdrop-blur-md lg:col-span-4">
+            <div className="mb-2.5 flex items-center justify-between px-2 pt-1">
+              <span className="font-mono text-xs font-bold tracking-wider text-cyan-300 uppercase">
+                Solvers ({filteredSolvers.length})
+              </span>
+              <span className="text-[11px] text-slate-400">Select model</span>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               {filteredSolvers.map((s) => {
                 const isSelected = activeSolver?.slug === s.slug;
                 return (
@@ -184,15 +178,15 @@ export default function ScienceSolverStudio({
                     key={s.slug}
                     type="button"
                     onClick={() => handleSelectSolver(s.slug)}
-                    className={`w-full rounded-xl border px-3 py-2.5 text-left text-sm transition ${
+                    className={`w-full rounded-xl border px-3.5 py-3 text-left transition ${
                       isSelected
-                        ? "border-cyan-400/60 bg-cyan-400/15 font-bold text-white"
-                        : "border-white/5 bg-[#060a15]/80 text-slate-300 hover:border-white/20 hover:text-white"
+                        ? "border-cyan-300/60 bg-cyan-500/15 text-white shadow-sm"
+                        : "border-white/10 bg-[#070c1a]/75 text-slate-200 hover:border-cyan-400/30 hover:bg-[#0d1630]/85"
                     }`}
                   >
-                    <div>{s.title}</div>
-                    <div className="mt-0.5 font-mono text-[11px] text-slate-400">
-                      {s.discipline} &bull; {s.slug}
+                    <div className="text-sm font-bold leading-snug text-white">{s.title}</div>
+                    <div className="mt-1 font-mono text-[11px] text-cyan-200/80">
+                      {s.discipline} · {s.slug}
                     </div>
                   </button>
                 );
@@ -200,47 +194,60 @@ export default function ScienceSolverStudio({
             </div>
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-cyan-400/20 bg-[#0b1124]/95 p-5 shadow-xl shadow-black/40 lg:col-span-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-              <div>
-                <h2 className="text-xl font-extrabold text-white">
-                  {activeSolver?.title ?? "Select a Solver"}
-                </h2>
-                <p className="mt-1 font-mono text-xs text-slate-400">
-                  Endpoint: <code className="text-cyan-300">POST /api/science-solve</code> &bull; slug:{" "}
-                  <code className="text-fuchsia-300">{activeSolver?.slug}</code>
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleRunSolver}
-                disabled={loading || !activeSolver}
-                className="rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-cyan-500/20 hover:opacity-95 disabled:opacity-50"
-              >
-                {loading ? "Computing..." : "Run Verified Solver"}
-              </button>
-            </div>
+          <div className="rounded-2xl border border-cyan-400/20 bg-[#0b1124]/80 p-5 shadow-xl backdrop-blur-md sm:p-6 lg:col-span-8">
+            {activeSolver ? (
+              <>
+                <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
+                  <div>
+                    <h2 className="text-xl font-extrabold text-white sm:text-2xl">
+                      {activeSolver.title}
+                    </h2>
+                    <p className="mt-1 font-mono text-xs text-slate-300">
+                      Endpoint:{" "}
+                      <code className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-cyan-200">
+                        POST /api/science-solve
+                      </code>{" "}
+                      · slug:{" "}
+                      <code className="rounded bg-violet-500/15 px-1.5 py-0.5 text-violet-200">
+                        {activeSolver.slug}
+                      </code>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleRunSolver}
+                    disabled={loading}
+                    className="rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-400 px-4 py-2.5 text-xs font-extrabold tracking-wide text-slate-950 shadow-md transition hover:brightness-110 disabled:opacity-60"
+                  >
+                    {loading ? "Running..." : "Run Verified Solver"}
+                  </button>
+                </div>
 
-            <div>
-              <label className="mb-1.5 block font-mono text-xs font-bold uppercase tracking-wider text-cyan-300">
-                Input Parameters (JSON)
-              </label>
-              <textarea
-                rows={8}
-                value={jsonInput}
-                onChange={(e) => setJsonInput(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-[#060a15] p-3.5 font-mono text-xs text-slate-100 outline-none focus:border-cyan-400"
-              />
-            </div>
+                <div className="mt-5">
+                  <label className="mb-2 block font-mono text-xs font-bold tracking-wider text-cyan-300 uppercase">
+                    Input Parameters (JSON)
+                  </label>
+                  <textarea
+                    value={jsonInput}
+                    onChange={(e) => setJsonInput(e.target.value)}
+                    rows={8}
+                    spellCheck={false}
+                    className="w-full rounded-xl border border-white/15 bg-[#060a16]/90 p-3.5 font-mono text-xs leading-relaxed text-slate-100 outline-none focus:border-cyan-300"
+                  />
+                </div>
 
-            <div>
-              <label className="mb-1.5 block font-mono text-xs font-bold uppercase tracking-wider text-emerald-300">
-                Deterministic Output &amp; Validation Diagnostics
-              </label>
-              <pre className="max-h-80 overflow-auto rounded-xl border border-white/10 bg-[#060a15] p-4 font-mono text-xs text-emerald-300">
-                {output || "// Click 'Run Verified Solver' to inspect computed values, formulas, and bounds."}
-              </pre>
-            </div>
+                <div className="mt-5">
+                  <div className="mb-2 font-mono text-xs font-bold tracking-wider text-cyan-300 uppercase">
+                    Deterministic Output & Validation Diagnostics
+                  </div>
+                  <pre className="max-h-72 overflow-auto rounded-xl border border-white/15 bg-[#060a16]/90 p-3.5 font-mono text-xs leading-relaxed text-emerald-200">
+                    {output || "// Click 'Run Verified Solver' to inspect computed values, formulas, and bounds."}
+                  </pre>
+                </div>
+              </>
+            ) : (
+              <p className="text-sm text-slate-300">No matching solver found for this filter.</p>
+            )}
           </div>
         </div>
       </div>

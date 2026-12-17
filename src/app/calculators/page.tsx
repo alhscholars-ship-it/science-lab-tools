@@ -143,7 +143,7 @@ export default function CalculatorsPage() {
           <div className="max-w-3xl">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-cyan-200 uppercase">
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-              Interactive Science Tools • {calculators.length} Verified Calculators
+              Command Lab Index • {calculators.length + SCIENCE_SOLVER_CATALOG.length} Calculators & Solvers
             </div>
             <h1 className="text-3xl font-black tracking-tight text-white sm:text-5xl sm:leading-[1.08]">
               Science calculators with{" "}
@@ -154,6 +154,26 @@ export default function CalculatorsPage() {
             <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
               Use reviewed laboratory, chemistry, and physics calculators that explain the formula, variables, units, and step-by-step calculation process.
             </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/search"
+                className="rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 px-4 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-fuchsia-600/25 transition hover:brightness-110"
+              >
+                Search All Calculators →
+              </Link>
+              <Link
+                href="/studio"
+                className="rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-4 py-2.5 text-xs font-bold text-cyan-200 transition hover:bg-cyan-400/20"
+              >
+                Open Solver Studio
+              </Link>
+              <Link
+                href="/formulas"
+                className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-violet-400/40 hover:bg-white/10"
+              >
+                Formula Reference
+              </Link>
+            </div>
           </div>
         </div>
       </section>

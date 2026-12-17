@@ -371,7 +371,6 @@ svg {
   color: var(--brand-dark);
 }
 
-
 .hero-tool-card__footer {
   border-top: 1px solid var(--border);
   padding: 1rem 1.25rem 1.2rem;
@@ -1288,8 +1287,6 @@ svg {
   border-top: 1px solid var(--border);
   background: var(--surface-muted);
 }
-
-
 
 .directory-category-list {
   display: grid;
@@ -2543,7 +2540,6 @@ summary {
   }
 }
 
-
 .site-search-form {
   max-width: 54rem;
   border: 1px solid var(--border);
@@ -2609,7 +2605,6 @@ summary {
     flex-direction: column;
   }
 }
-
 
 /* Floating Science AI Assistant */
 .science-ai-widget {
@@ -3046,17 +3041,6 @@ kbd {
   border: 1px solid rgba(34, 211, 238, 0.2) !important;
 }
 
-
-
-
-
-
-
-
-
-
-
-
 /* === DARK COMMAND CENTER CALCULATOR OVERRIDE === */
 html, body, main, #__next, [data-nextjs-scroll-focus-boundary] {
   background-color: #040711 !important;
@@ -3064,13 +3048,17 @@ html, body, main, #__next, [data-nextjs-scroll-focus-boundary] {
 }
 main > section,
 main > div,
+.container {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
 .calculator-section,
 .tool-section,
 .page-section,
-.container,
 [class*="section"]:not(.tool-page-hero):not(.directory-hero):not(.page-hero) {
-  background: #040711 !important;
-  background-color: #040711 !important;
+  background: rgba(13, 28, 52, 0.22) !important;
+  background-color: rgba(13, 28, 52, 0.22) !important;
 }
 .tool-page-hero,
 .directory-hero,
@@ -3108,9 +3096,10 @@ main > div,
 .calculator-panel, .calculator-result, .article-section, .guide-card, .trust-panel, .faq-list details,
 .related-calculators__card, .calculator-directory-card,
 [class*="formula-card"], [class*="formula-box"], [class*="equation-box"], [class*="checklist"], [class*="side-card"], [class*="summary-box"], [class*="quick-reference"], aside[class*="guide"] > div, aside[class*="article"] > div {
-  background: linear-gradient(180deg, #0c1326 0%, #070c1a 100%) !important;
+  background: rgba(13, 28, 52, 0.34) !important;
   color: #f8fafc !important;
-  border: 1px solid rgba(34, 211, 238, 0.24) !important;
+  border: 1px solid rgba(125, 211, 252, 0.24) !important;
+  backdrop-filter: blur(6px);
 }
 [class*="checklist"] *, [class*="side-card"] *, [class*="quick-reference"] *, aside[class*="guide"] div *, aside[class*="article"] div * {
   background-color: transparent !important;
@@ -3211,7 +3200,6 @@ main > div,
   color: #ffffff !important;
 }
 
-
 /* === DARK SCIENTIFIC METHOD & STEP CARDS OVERRIDE === */
 .report-format-list {
   background: transparent !important;
@@ -3280,8 +3268,104 @@ main > div,
 }
 
 /* === DARK AI TUTOR & AI TOOLS OVERRIDE === */
-.directory-card, .article-section .article-content { background: linear-gradient(180deg, #0c1326 0%, #070c1a 100%) !important; color: #f8fafc !important; border: 1px solid rgba(34, 211, 238, 0.24) !important; }
+.directory-card { background: linear-gradient(180deg, #0c1326 0%, #070c1a 100%) !important; color: #f8fafc !important; border: 1px solid rgba(34, 211, 238, 0.24) !important; }
+.article-section .article-content { background: rgba(13, 28, 52, 0.34) !important; color: #f8fafc !important; border: 1px solid rgba(125, 211, 252, 0.24) !important; backdrop-filter: blur(6px); }
 .directory-card h2, .article-section h2, .article-section h3 { color: #ffffff !important; }
 .directory-card p, .directory-card li, .article-section p, .article-section li, .article-section a { color: #cbd5e1 !important; }
 .directory-card__topline span:first-child { color: #e879f9 !important; }
 .directory-card__topline span:last-child { color: #67e8f9 !important; }
+
+/* === FINAL SUB-CALCULATOR: FULL BACKDROP + NO WHITE CHECKLIST + CLEAN INPUTS === */
+/* 1) Let animated ScienceOrbitBackdrop show cleanly through the middle of calculator pages */
+main,
+main > div,
+main > section,
+main > div > section,
+main article,
+main > div > article {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 2) Kill any white / light checklist or sidebar card across all calculators */
+main aside,
+main aside > div,
+main aside > section,
+main [class*="checklist"],
+main [class*="Checklist"],
+main [class*="bg-white"],
+main [class*="bg-slate-50"],
+main [class*="bg-gray-50"],
+main [class*="bg-zinc-50"] {
+  background: linear-gradient(155deg, rgba(13, 21, 44, 0.88), rgba(7, 12, 26, 0.94)) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(34, 211, 238, 0.24) !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  backdrop-filter: blur(12px);
+}
+
+main aside *,
+main [class*="checklist"] *,
+main [class*="Checklist"] * {
+  color: #e2e8f0 !important;
+}
+
+main aside h2,
+main aside h3,
+main [class*="checklist"] h2,
+main [class*="checklist"] h3 {
+  color: #67e8f9 !important;
+}
+
+/* 3) Clean breathing room for calculator form labels, inputs & helper text */
+main form label,
+main section label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  color: #cbd5e1 !important;
+  font-weight: 600;
+}
+
+main form input[type="number"],
+main form input[type="text"],
+main form select {
+  margin-right: 8px;
+}
+
+main form small,
+main section small {
+  display: block;
+  margin-top: 4px;
+  color: #94a3b8 !important;
+}
+
+/* 4) Subtle dark glass on article/FAQ/result cards so moving waves show behind them */
+main article section,
+main details,
+.calculator-trust-panel {
+  background: linear-gradient(155deg, rgba(10, 17, 36, 0.68), rgba(6, 10, 24, 0.76)) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* === SHOW MOVING BACKGROUND ON /formulas/[slug] & /calculators/[slug] === */
+main,
+main > div,
+main > section,
+main > article,
+main > div > section,
+main > div > div > section,
+main [class*="min-h-screen"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Keep actual cards/panels lightly frosted so moving lines show behind them */
+main [class*="rounded-2xl"],
+main [class*="rounded-3xl"],
+main [class*="rounded-xl"][class*="border"] {
+  background-color: rgba(12, 24, 48, 0.42) !important;
+  border-color: rgba(56, 189, 248, 0.24) !important;
+  backdrop-filter: blur(6px);
+}

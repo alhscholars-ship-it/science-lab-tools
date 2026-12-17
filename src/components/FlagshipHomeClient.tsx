@@ -219,7 +219,7 @@ export default function FlagshipHomeClient({ totalCalculators = 130 }: { totalCa
           <div className="lg:col-span-7">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-fuchsia-400/35 bg-fuchsia-500/10 px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-cyan-200 uppercase">
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-              ALH COMMAND LAB • {totalCalculators} PRECISION CALCULATORS &amp; SOLVERS &amp; LAB WORKSPACE
+              ALH COMMAND LAB • {totalCalculators}{' '}PRECISION CALCULATORS &amp; SOLVERS &amp; LAB WORKSPACE
             </div>
 
             <h1 className="text-4xl font-black tracking-tight text-white sm:text-6xl sm:leading-[1.04]">
