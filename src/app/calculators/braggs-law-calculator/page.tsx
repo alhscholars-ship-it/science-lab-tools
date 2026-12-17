@@ -85,7 +85,7 @@ export default function BraggsLawCalculatorPage() {
           <CalculatorBreadcrumb category="Physics" title="Bragg's Law Calculator" />
           <div className="tool-page-hero__content">
             <p className="eyebrow">Physics calculator</p>
-            <h1>Bragg's Law Calculator</h1>
+            <h1>Bragg&apos;s Law Calculator</h1>
             <p>Calculate crystal lattice plane spacing, Bragg angle, diffraction order, or X-ray wavelength.</p>
           </div>
         </Container>
@@ -102,13 +102,13 @@ export default function BraggsLawCalculatorPage() {
           <article className="article-content">
             <section aria-labelledby="overview-heading">
               <p className="eyebrow">Physics overview</p>
-              <h2 id="overview-heading">About Bragg's Law Calculator</h2>
+              <h2 id="overview-heading">About Bragg&apos;s Law Calculator</h2>
               <p>Calculate crystal lattice plane spacing, Bragg angle, diffraction order, or X-ray wavelength. Always verify physical assumptions, boundary conditions, and SI units when interpreting results.</p>
             </section>
 
             <section aria-labelledby="faq-heading">
               <p className="eyebrow">Questions and answers</p>
-              <h2 id="faq-heading">Bragg's Law Calculator FAQ</h2>
+              <h2 id="faq-heading">Bragg&apos;s Law Calculator FAQ</h2>
               <div className="faq-list">
                 {faqItems.map((item) => (
                   <details key={item.question}>
@@ -120,7 +120,11 @@ export default function BraggsLawCalculatorPage() {
             </section>
 
             <RelatedCalculators currentSlug="braggs-law-calculator" />
-          </article>
+          <section className="formula-card" aria-label="Formula and equation reference">
+                <h2>Formula &amp; Calculation Method</h2>
+                <p>Equation relationship: <strong>Result = f(input parameters)</strong> in standard SI units.</p>
+              </section>
+            </article>
         </Container>
 
         <Container>

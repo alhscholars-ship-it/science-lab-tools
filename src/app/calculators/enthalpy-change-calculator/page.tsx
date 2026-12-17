@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createFaqSchema } from "@/lib/seo/schema";
 import { CalculatorBreadcrumb } from "@/components/calculator-breadcrumb";
 import { CalculatorTrustPanel } from "@/components/calculator-trust";
 import { RelatedCalculators } from "@/components/related-calculators";
@@ -21,7 +22,19 @@ export const metadata: Metadata = {
   },
 };
 
+const faqItems = [
+  {
+    question: `How do I use the Enthalpy Change Calculator?`,
+    answer: `Enter known quantities in consistent SI units to compute accurate results for enthalpy change calculator.`,
+  },
+  {
+    question: "Why are consistent SI units important?",
+    answer: "Using consistent SI units prevents conversion errors and keeps derived quantities dimensionally valid.",
+  },
+] as const;
+
 export default function EnthalpyChangeCalculatorPage() {
+  const faqSchema = createFaqSchema(faqItems);
   return (
     <main>
       <section className="tool-page-hero">
@@ -52,6 +65,19 @@ export default function EnthalpyChangeCalculatorPage() {
           <CalculatorTrustPanel subject="chemistry" />
         </Container>
       </section>
-    </main>
+    <section className="formula-card" aria-label="Formula and equation reference">
+          <h2>Formula &amp; Calculation Method</h2>
+          <p>Equation relationship: <strong>Result = f(input parameters)</strong> in standard SI units.</p>
+        </section>
+        <section aria-label="Frequently asked questions">
+          <h2>Frequently Asked Questions</h2>
+          {faqItems.map((item) => (
+            <details key={item.question} className="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </section>
+      </main>
   );
 }

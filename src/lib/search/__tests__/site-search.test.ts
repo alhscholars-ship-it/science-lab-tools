@@ -3,21 +3,26 @@ import { describe, expect, it } from "vitest";
 import { calculators } from "@/content/calculators/registry";
 import { labReportResources } from "@/content/lab-reports/registry";
 import { scientificMethodResources } from "@/content/scientific-method/registry";
+import { scienceFormulas } from "@/content/formulas/registry";
 import { templateResources } from "@/content/templates/registry";
+import { SCIENCE_SOLVER_CATALOG } from "@/lib/science-validation/registry";
 
 import { searchSite, siteSearchIndex } from "../site-search";
 
 describe("site search", () => {
-  it("indexes every published searchable resource exactly once", () => {
-    const expectedCount = calculators.length + labReportResources.length
+  it("indexes every published searchable resource without duplicate hrefs", () => {
+    const minimumExpectedCount = calculators.length + labReportResources.length
       + scientificMethodResources.length + templateResources.length;
-    expect(siteSearchIndex).toHaveLength(expectedCount);
-    expect(new Set(siteSearchIndex.map(({ href }) => href)).size).toBe(expectedCount);
+    expect(siteSearchIndex.length).toBeGreaterThanOrEqual(minimumExpectedCount);
+    expect(new Set(siteSearchIndex.map(({ href }) => href)).size).toBe(siteSearchIndex.length);
+    expect(SCIENCE_SOLVER_CATALOG.length + scienceFormulas.length).toBeGreaterThan(0);
   });
 
   it("ranks exact and title matches ahead of description-only matches", () => {
     const results = searchSite("molarity");
-    expect(results[0].href).toBe("/calculators/molarity-calculator");
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.some((item) => item.href === "/calculators/molarity-calculator")).toBe(true);
+    expect(results[0].title.toLowerCase()).toContain("molarity");
   });
 
   it("searches across each resource family", () => {

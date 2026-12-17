@@ -3,6 +3,9 @@ import { listCsvColumns } from "@/lib/science-validation/csv-analyzer";
 import { calculateLinearRegression } from "@/lib/science-validation/linear-regression";
 import { buildLabReportSummary } from "@/lib/science-validation/lab-report-builder";
 
+const MAX_CSV_BYTES = 1 * 1024 * 1024; // 1 MB
+const MAX_CSV_ROWS = 10_000;
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as {
@@ -27,12 +30,26 @@ export async function POST(request: Request) {
         );
       }
 
+      if (Buffer.byteLength(csvText, "utf8") > MAX_CSV_BYTES) {
+        return NextResponse.json(
+          { ok: false, error: `csvText exceeds maximum allowed size (${MAX_CSV_BYTES} bytes).` },
+          { status: 413 }
+        );
+      }
+
       const columns = listCsvColumns(csvText);
       const lines = csvText
         .trim()
         .split(/\r?\n/)
         .map((l) => l.trim())
         .filter(Boolean);
+
+      if (lines.length - 1 > MAX_CSV_ROWS) {
+        return NextResponse.json(
+          { ok: false, error: `CSV exceeds maximum allowed row count (${MAX_CSV_ROWS}).` },
+          { status: 413 }
+        );
+      }
 
       let regression: unknown = null;
       if (lines.length >= 2) {

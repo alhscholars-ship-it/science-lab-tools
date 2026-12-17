@@ -28,13 +28,16 @@ describe("AI tool dynamic SEO metadata", () => {
     }
   });
 
-  it("returns empty metadata for an unknown tool", async () => {
+  it("returns noindex not-found metadata for an unknown tool", async () => {
     const metadata = await generateMetadata({
       params: Promise.resolve({
         slug: "unknown-ai-tool",
       }),
     });
 
-    expect(metadata).toEqual({});
+    expect(metadata).toMatchObject({
+      title: "AI Tool Not Found",
+      robots: { index: false, follow: true },
+    });
   });
 });

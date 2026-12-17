@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createFaqSchema } from "@/lib/seo/schema";
 import { CalculatorBreadcrumb } from "@/components/calculator-breadcrumb";
 import { BeerLambertAbsorbanceCalculationCalculator } from "@/components/calculators/beer-lambert-absorbance-calculation-calculator";
 import { CalculatorTrustPanel } from "@/components/calculator-trust";
@@ -22,7 +23,19 @@ export const metadata: Metadata = {
   },
 };
 
+const faqItems = [
+  {
+    question: `How do I use the Beer Lambert Absorbance Calculation Calculator?`,
+    answer: `Enter known quantities in consistent SI units to compute accurate results for beer lambert absorbance calculation calculator.`,
+  },
+  {
+    question: "Why are consistent SI units important?",
+    answer: "Using consistent SI units prevents conversion errors and keeps derived quantities dimensionally valid.",
+  },
+] as const;
+
 export default function BeerLambertAbsorbanceCalculationCalculatorPage() {
+  const faqSchema = createFaqSchema(faqItems);
   return (
     <main>
       <section className="tool-page-hero">
@@ -58,6 +71,19 @@ export default function BeerLambertAbsorbanceCalculationCalculatorPage() {
         <h2 id="worked-example-heading">Worked numerical example</h2>
         <p>Sample beer lambert absorbance calculation calculator calculation: substitute given SI/standard inputs into the formula and evaluate step by step to obtain the target output with units.</p>
       </section>
-</main>
+<section className="formula-card" aria-label="Formula and equation reference">
+          <h2>Formula &amp; Calculation Method</h2>
+          <p>Equation relationship: <strong>Result = f(input parameters)</strong> in standard SI units.</p>
+        </section>
+        <section aria-label="Frequently asked questions">
+          <h2>Frequently Asked Questions</h2>
+          {faqItems.map((item) => (
+            <details key={item.question} className="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </section>
+      </main>
   );
 }

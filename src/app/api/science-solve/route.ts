@@ -19,6 +19,8 @@ export async function GET(request: Request) {
   });
 }
 
+const MAX_INPUT_KEYS = 50;
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as {
@@ -45,6 +47,13 @@ export async function POST(request: Request) {
       body.input && typeof body.input === "object" && !Array.isArray(body.input)
         ? body.input
         : {};
+
+    if (Object.keys(payload).length > MAX_INPUT_KEYS) {
+      return NextResponse.json(
+        { ok: false, error: `Input payload exceeds maximum of ${MAX_INPUT_KEYS} fields.` },
+        { status: 400 }
+      );
+    }
 
     const result = solver.execute(payload);
     return NextResponse.json({

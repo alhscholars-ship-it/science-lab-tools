@@ -58,7 +58,7 @@ export function BraggsLawCalculator() {
         </label>
       </div>
       <button type="submit" className="button button--primary">
-        Calculate Bragg's Law Diffraction
+        Calculate Bragg&apos;s Law Diffraction
       </button>
       {error ? <p role="alert" className="calculator-error">{error}</p> : null}
       {output ? (

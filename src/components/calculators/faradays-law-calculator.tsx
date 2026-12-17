@@ -56,7 +56,7 @@ export function FaradaysLawCalculator() {
         </label>
       </div>
       <button type="submit" className="button button--primary">
-        Calculate Faraday's Law & Induced EMF
+        Calculate Faraday&apos;s Law &amp; Induced EMF
       </button>
       {error ? <p role="alert" className="calculator-error">{error}</p> : null}
       {output ? (

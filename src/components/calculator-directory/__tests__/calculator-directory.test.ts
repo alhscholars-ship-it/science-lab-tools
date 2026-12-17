@@ -111,7 +111,7 @@ describe("calculator directory data behavior", () => {
       "AC Impedance Calculator",
     );
     expect(descending[0]?.name).toBe(
-      "Work Calculator",
+      "Zero Order Reactant Concentration Calculator",
     );
   });
 });

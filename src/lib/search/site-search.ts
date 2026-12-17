@@ -1,10 +1,13 @@
 import { calculators } from "@/content/calculators/registry";
+import { scienceFormulas } from "@/content/formulas/registry";
 import { labReportResources } from "@/content/lab-reports/registry";
 import { scientificMethodResources } from "@/content/scientific-method/registry";
 import { templateResources } from "@/content/templates/registry";
+import { SCIENCE_SOLVER_CATALOG } from "@/lib/science-validation/registry";
 
 export type SearchResourceType =
   | "Calculator"
+  | "Formula"
   | "Lab Report Guide"
   | "Scientific Method Guide"
   | "Template";
@@ -18,6 +21,53 @@ export type SearchResource = {
   keywords: readonly string[];
 };
 
+const existingHrefs = new Set<string>(calculators.map((item) => item.href));
+
+const solverSearchEntries: SearchResource[] = SCIENCE_SOLVER_CATALOG
+  .map((solver) => {
+    const href = `/studio?solver=${encodeURIComponent(solver.slug)}`;
+    const category =
+      solver.discipline === "chemistry"
+        ? "Chemistry"
+        : solver.discipline === "biology"
+          ? "Laboratory"
+          : "Physics";
+
+    return {
+      title: solver.title,
+      description: `Deterministic ${solver.discipline} solver (${solver.slug}) with SI validation and formula bounds.`,
+      href,
+      type: "Calculator" as const,
+      category,
+      keywords: [solver.discipline, solver.slug, "solver", "studio", "deterministic"],
+    };
+  })
+  .filter((entry) => {
+    if (existingHrefs.has(entry.href)) return false;
+    existingHrefs.add(entry.href);
+    return true;
+  });
+
+const formulaSearchEntries: SearchResource[] = scienceFormulas
+  .map((formula) => ({
+    title: formula.name,
+    description: `${formula.equation} — ${formula.description}`,
+    href: `/formulas/${formula.slug}`,
+    type: "Formula" as const,
+    category: formula.category,
+    keywords: [
+      formula.slug,
+      formula.equation,
+      ...(formula.keywords ?? []),
+      ...(formula.variables ?? []),
+    ],
+  }))
+  .filter((entry) => {
+    if (existingHrefs.has(entry.href)) return false;
+    existingHrefs.add(entry.href);
+    return true;
+  });
+
 export const siteSearchIndex: readonly SearchResource[] = [
   ...calculators.map((item) => ({
     title: item.name,
@@ -27,6 +77,8 @@ export const siteSearchIndex: readonly SearchResource[] = [
     category: item.category,
     keywords: item.keywords,
   })),
+  ...solverSearchEntries,
+  ...formulaSearchEntries,
   ...labReportResources.map((item) => ({
     title: item.title,
     description: item.shortDescription,

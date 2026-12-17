@@ -120,7 +120,11 @@ export default function PhotonEnergyCalculatorPage() {
             </section>
 
             <RelatedCalculators currentSlug="photon-energy-calculator" />
-          </article>
+          <section className="formula-card" aria-label="Formula and equation reference">
+                <h2>Formula &amp; Calculation Method</h2>
+                <p>Equation relationship: <strong>Result = f(input parameters)</strong> in standard SI units.</p>
+              </section>
+            </article>
         </Container>
 
         <Container>

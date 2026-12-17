@@ -60,7 +60,7 @@ export function SnellsLawCalculator() {
         </label>
       </div>
       <button type="submit" className="button button--primary">
-        Calculate Snell's Law & Refraction
+        Calculate Snell&apos;s Law &amp; Refraction
       </button>
       {error ? <p role="alert" className="calculator-error">{error}</p> : null}
       {output ? (

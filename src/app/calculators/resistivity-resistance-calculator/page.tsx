@@ -120,7 +120,11 @@ export default function ResistivityResistanceCalculatorPage() {
             </section>
 
             <RelatedCalculators currentSlug="resistivity-resistance-calculator" />
-          </article>
+          <section className="formula-card" aria-label="Formula and equation reference">
+                <h2>Formula &amp; Calculation Method</h2>
+                <p>Equation relationship: <strong>Result = f(input parameters)</strong> in standard SI units.</p>
+              </section>
+            </article>
         </Container>
 
         <Container>

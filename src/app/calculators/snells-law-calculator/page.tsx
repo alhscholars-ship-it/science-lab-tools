@@ -85,7 +85,7 @@ export default function SnellsLawCalculatorPage() {
           <CalculatorBreadcrumb category="Physics" title="Snell's Law & Refraction Calculator" />
           <div className="tool-page-hero__content">
             <p className="eyebrow">Physics calculator</p>
-            <h1>Snell's Law & Refraction Calculator</h1>
+            <h1>Snell&apos;s Law &amp; Refraction Calculator</h1>
             <p>Calculate refracted angle, incident angle, refractive index, or critical angle at a boundary.</p>
           </div>
         </Container>
@@ -102,13 +102,13 @@ export default function SnellsLawCalculatorPage() {
           <article className="article-content">
             <section aria-labelledby="overview-heading">
               <p className="eyebrow">Physics overview</p>
-              <h2 id="overview-heading">About Snell's Law & Refraction Calculator</h2>
+              <h2 id="overview-heading">About Snell&apos;s Law &amp; Refraction Calculator</h2>
               <p>Calculate refracted angle, incident angle, refractive index, or critical angle at a boundary. Always verify physical assumptions, boundary conditions, and SI units when interpreting results.</p>
             </section>
 
             <section aria-labelledby="faq-heading">
               <p className="eyebrow">Questions and answers</p>
-              <h2 id="faq-heading">Snell's Law & Refraction Calculator FAQ</h2>
+              <h2 id="faq-heading">Snell&apos;s Law &amp; Refraction Calculator FAQ</h2>
               <div className="faq-list">
                 {faqItems.map((item) => (
                   <details key={item.question}>
@@ -120,7 +120,11 @@ export default function SnellsLawCalculatorPage() {
             </section>
 
             <RelatedCalculators currentSlug="snells-law-calculator" />
-          </article>
+          <section className="formula-card" aria-label="Formula and equation reference">
+                <h2>Formula &amp; Calculation Method</h2>
+                <p>Equation relationship: <strong>Result = f(input parameters)</strong> in standard SI units.</p>
+              </section>
+            </article>
         </Container>
 
         <Container>

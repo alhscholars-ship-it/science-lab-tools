@@ -41,7 +41,7 @@ export function DopplerShiftCalculator() {
 
   return (
     <form onSubmit={handleSubmit} className="calculator-card" aria-label="Doppler Effect Frequency Calculator">
-      <p className="calculator-formula">Formula: <strong>f' = f · (v + vo) / (v − vs)</strong></p>
+      <p className="calculator-formula">Formula: <strong>f&apos; = f · (v + vo) / (v − vs)</strong></p>
       <div className="calculator-grid">
         <label className="calculator-field">
           <span>Source Frequency f (Hz)</span>

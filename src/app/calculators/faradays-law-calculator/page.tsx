@@ -85,7 +85,7 @@ export default function FaradaysLawCalculatorPage() {
           <CalculatorBreadcrumb category="Physics" title="Faraday's Law & Induced EMF Calculator" />
           <div className="tool-page-hero__content">
             <p className="eyebrow">Physics calculator</p>
-            <h1>Faraday's Law & Induced EMF Calculator</h1>
+            <h1>Faraday&apos;s Law &amp; Induced EMF Calculator</h1>
             <p>Calculate magnetic flux, rate of flux change, or induced electromotive force across a coil.</p>
           </div>
         </Container>
@@ -102,13 +102,13 @@ export default function FaradaysLawCalculatorPage() {
           <article className="article-content">
             <section aria-labelledby="overview-heading">
               <p className="eyebrow">Physics overview</p>
-              <h2 id="overview-heading">About Faraday's Law & Induced EMF Calculator</h2>
+              <h2 id="overview-heading">About Faraday&apos;s Law &amp; Induced EMF Calculator</h2>
               <p>Calculate magnetic flux, rate of flux change, or induced electromotive force across a coil. Always verify physical assumptions, boundary conditions, and SI units when interpreting results.</p>
             </section>
 
             <section aria-labelledby="faq-heading">
               <p className="eyebrow">Questions and answers</p>
-              <h2 id="faq-heading">Faraday's Law & Induced EMF Calculator FAQ</h2>
+              <h2 id="faq-heading">Faraday&apos;s Law &amp; Induced EMF Calculator FAQ</h2>
               <div className="faq-list">
                 {faqItems.map((item) => (
                   <details key={item.question}>
@@ -120,7 +120,11 @@ export default function FaradaysLawCalculatorPage() {
             </section>
 
             <RelatedCalculators currentSlug="faradays-law-calculator" />
-          </article>
+          <section className="formula-card" aria-label="Formula and equation reference">
+                <h2>Formula &amp; Calculation Method</h2>
+                <p>Equation relationship: <strong>Result = f(input parameters)</strong> in standard SI units.</p>
+              </section>
+            </article>
         </Container>
 
         <Container>

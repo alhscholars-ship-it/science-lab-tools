@@ -15,7 +15,7 @@ import {
 import { absoluteUrl } from "@/lib/seo/url";
 
 const pageTitle = "Double-Slit Interference Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate fringe spacing, bright/dark fringe positions, slit separation, or wavelength in Young's experiment.";
+const pageDescription = "Calculate fringe spacing, bright/dark fringe positions, slit separation, or wavelength in Young&apos;s experiment.";
 const pagePath = "/calculators/double-slit-interference-calculator";
 
 export const metadata: Metadata = {
@@ -86,7 +86,7 @@ export default function DoubleSlitInterferenceCalculatorPage() {
           <div className="tool-page-hero__content">
             <p className="eyebrow">Physics calculator</p>
             <h1>Double-Slit Interference Calculator</h1>
-            <p>Calculate fringe spacing, bright/dark fringe positions, slit separation, or wavelength in Young's experiment.</p>
+            <p>Calculate fringe spacing, bright/dark fringe positions, slit separation, or wavelength in Young&apos;s experiment.</p>
           </div>
         </Container>
       </section>
@@ -103,7 +103,7 @@ export default function DoubleSlitInterferenceCalculatorPage() {
             <section aria-labelledby="overview-heading">
               <p className="eyebrow">Physics overview</p>
               <h2 id="overview-heading">About Double-Slit Interference Calculator</h2>
-              <p>Calculate fringe spacing, bright/dark fringe positions, slit separation, or wavelength in Young's experiment. Always verify physical assumptions, boundary conditions, and SI units when interpreting results.</p>
+              <p>Calculate fringe spacing, bright/dark fringe positions, slit separation, or wavelength in Young&apos;s experiment. Always verify physical assumptions, boundary conditions, and SI units when interpreting results.</p>
             </section>
 
             <section aria-labelledby="faq-heading">
@@ -120,7 +120,11 @@ export default function DoubleSlitInterferenceCalculatorPage() {
             </section>
 
             <RelatedCalculators currentSlug="double-slit-interference-calculator" />
-          </article>
+          <section className="formula-card" aria-label="Formula and equation reference">
+                <h2>Formula &amp; Calculation Method</h2>
+                <p>Equation relationship: <strong>Result = f(input parameters)</strong> in standard SI units.</p>
+              </section>
+            </article>
         </Container>
 
         <Container>

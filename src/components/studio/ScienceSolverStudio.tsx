@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import type { ScienceDiscipline } from "@/lib/science-validation/registry";
 
 export interface StudioSolverSummary {
@@ -61,23 +61,23 @@ export default function ScienceSolverStudio({
 }) {
   const [selectedDiscipline, setSelectedDiscipline] = useState<"all" | ScienceDiscipline>("all");
   const [search, setSearch] = useState("");
-  const [selectedSlug, setSelectedSlug] = useState<string>(
-    solvers.find((s) => s.slug === "carnot-thermodynamics")?.slug ?? solvers[0]?.slug ?? ""
-  );
-  const [jsonInput, setJsonInput] = useState<string>(
-    JSON.stringify(SAMPLE_INPUTS["carnot-thermodynamics"] ?? {}, null, 2)
-  );
+  const getInitialSlug = () => {
+    if (typeof window !== "undefined") {
+      const paramSlug = new URLSearchParams(window.location.search).get("solver");
+      if (paramSlug && solvers.some((s) => s.slug === paramSlug)) {
+        return paramSlug;
+      }
+    }
+    return solvers.find((s) => s.slug === "carnot-thermodynamics")?.slug ?? solvers[0]?.slug ?? "";
+  };
+
+  const [selectedSlug, setSelectedSlug] = useState<string>(getInitialSlug);
+  const [jsonInput, setJsonInput] = useState<string>(() => {
+    const initialSlug = getInitialSlug();
+    return JSON.stringify(SAMPLE_INPUTS[initialSlug] ?? {}, null, 2);
+  });
   const [output, setOutput] = useState<string>("");
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const paramSlug = new URLSearchParams(window.location.search).get("solver");
-    if (paramSlug && solvers.some((s) => s.slug === paramSlug)) {
-      setSelectedSlug(paramSlug);
-      setJsonInput(JSON.stringify(SAMPLE_INPUTS[paramSlug] ?? {}, null, 2));
-    }
-  }, [solvers]);
 
   const filteredSolvers = useMemo(() => {
     const q = search.trim().toLowerCase();

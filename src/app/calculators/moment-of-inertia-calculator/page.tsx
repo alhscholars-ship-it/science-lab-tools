@@ -179,7 +179,11 @@ export default function MomentOfInertiaCalculatorPage() {
                     Point mass
                   </p>
                   <h3>I = mr²</h3>
-                </article>
+                <section className="formula-card" aria-label="Formula and equation reference">
+                <h2>Formula &amp; Calculation Method</h2>
+                <p>Equation relationship: <strong>Result = f(input parameters)</strong> in standard SI units.</p>
+              </section>
+            </article>
 
                 <article className="comparison-card">
                   <p className="comparison-card__label">
