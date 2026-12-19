@@ -246,6 +246,7 @@ export default function FlagshipHomeClient({ totalCalculators = 130 }: { totalCa
               >
                 Build Experiment Plan
               </Link>
+              <Link href="/biology" className="rounded-xl border border-emerald-400/50 bg-emerald-600/20 px-5 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/30">Biology System</Link>
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}

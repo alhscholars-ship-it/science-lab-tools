@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BIOLOGY_ARTICLES, getBiologyArticleBySlug } from "@/content/articles/biology/registry";
+import { getBiologyCalculatorBySlug } from "@/content/biology/calculators";
 
 export function generateStaticParams() {
   return BIOLOGY_ARTICLES.map((a) => ({ slug: a.slug }));
@@ -31,6 +32,8 @@ export default async function BiologyArticleDetailPage({
   const article = getBiologyArticleBySlug(slug);
   if (!article) notFound();
 
+  const calc = getBiologyCalculatorBySlug(article.calculatorSlug);
+
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -47,32 +50,59 @@ export default async function BiologyArticleDetailPage({
       />
 
       <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <Link href="/" className="hover:underline">Home</Link>
+        <span>/</span>
         <Link href="/articles" className="hover:underline">Articles</Link>
         <span>/</span>
         <Link href="/articles/biology" className="hover:underline">Biology</Link>
         <span>/</span>
-        <span className="text-slate-800 dark:text-slate-200">{article.level}</span>
+        <span className="text-slate-800 dark:text-slate-200">{article.categoryLabel}</span>
       </nav>
 
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{article.title}</h1>
-        <p className="text-xs text-slate-500">
-          {article.authorNote} • {article.readingMinutes} min read
+      <header className="space-y-3 border-b border-slate-200/80 pb-6 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+          <span>{article.categoryLabel}</span>
+          <span>•</span>
+          <span>{article.level}</span>
+          <span>•</span>
+          <span>{article.readingMinutes} min read</span>
+        </div>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          {article.title}
+        </h1>
+        <p className="text-xs text-slate-500">{article.authorNote}</p>
+        <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          {article.summary}
         </p>
-        <p className="text-base text-slate-600 dark:text-slate-300">{article.summary}</p>
       </header>
 
       <section className="rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-6 dark:border-emerald-900 dark:bg-emerald-950/30">
         <h2 className="text-sm font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
-          Key Takeaways
+          Quick Takeaways &amp; Formula Reference
         </h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700 dark:text-slate-200">
           {article.keyTakeaways.map((t) => <li key={t}>{t}</li>)}
         </ul>
       </section>
 
+      <div className="space-y-6">
+        {article.sections.map((sec, i) => (
+          <section
+            key={sec.heading}
+            className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 dark:border-slate-800 dark:bg-slate-900/70"
+          >
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              {i + 1}. {sec.heading}
+            </h2>
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              {sec.paragraphs.map((p) => <p key={p}>{p}</p>)}
+            </div>
+          </section>
+        ))}
+      </div>
+
       <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 dark:border-slate-800 dark:bg-slate-900/70">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Worked Example</h2>
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Worked Example Protocol</h2>
         <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">{article.workedExample.scenario}</p>
         <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
           {article.workedExample.steps.map((s) => <li key={s}>{s}</li>)}
@@ -82,7 +112,7 @@ export default async function BiologyArticleDetailPage({
       <section className="grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 dark:border-slate-800 dark:bg-slate-900/70">
           <h2 className="text-sm font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
-            Common Student Mistakes
+            Common Mistakes to Avoid
           </h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
             {article.commonMistakes.map((m) => <li key={m}>{m}</li>)}
@@ -90,7 +120,7 @@ export default async function BiologyArticleDetailPage({
         </div>
         <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 dark:border-slate-800 dark:bg-slate-900/70">
           <h2 className="text-sm font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-            Exam & Lab Tips
+            Exam &amp; Lab Checklist
           </h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
             {article.examTips.map((tip) => <li key={tip}>{tip}</li>)}
@@ -103,13 +133,19 @@ export default async function BiologyArticleDetailPage({
           href={`/biology-calculators/${article.calculatorSlug}`}
           className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
         >
-          Open Interactive Calculator
+          Open {calc?.shortName ?? "Biology"} Calculator
+        </Link>
+        <Link
+          href="/biology-calculators"
+          className="rounded-xl border border-emerald-500/50 px-5 py-2.5 text-sm font-semibold text-emerald-800 dark:text-emerald-200"
+        >
+          All 108 Bio Calculators
         </Link>
         <Link
           href="/biology"
           className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-800 dark:border-slate-700 dark:text-slate-100"
         >
-          Back to Biology Hub
+          Biology Hub
         </Link>
       </div>
     </article>

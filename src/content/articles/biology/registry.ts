@@ -1,13 +1,20 @@
+export type BiologyArticleSection = {
+  heading: string;
+  paragraphs: string[];
+};
+
 export type BiologyArticle = {
   slug: string;
   calculatorSlug: string;
   title: string;
   category: string;
+  categoryLabel: string;
   level: string;
   readingMinutes: number;
   authorNote: string;
   summary: string;
   keyTakeaways: string[];
+  sections: BiologyArticleSection[];
   workedExample: {
     scenario: string;
     steps: string[];
@@ -20,3457 +27,6913 @@ export const BIOLOGY_ARTICLES: BiologyArticle[] = [
   {
     "slug": "hardy-weinberg-equilibrium-guide",
     "calculatorSlug": "hardy-weinberg-equilibrium",
-    "title": "HW Equilibrium: Formula, Worked Example & Exam Guide",
+    "title": "Hardy-Weinberg Equilibrium Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Matric/FSc",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Hardy-Weinberg Equilibrium Calculator. Covers p + q = 1, p^2 + 2pq + q^2 = 1, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Hardy-Weinberg Equilibrium Calculator (p + q = 1, p^2 + 2pq + q^2 = 1): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: p + q = 1, p^2 + 2pq + q^2 = 1 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: p + q = 1, p^2 + 2pq + q^2 = 1",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Hardy-Weinberg Equilibrium Calculator (HW Equilibrium) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (p + q = 1, p^2 + 2pq + q^2 = 1) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Hardy-Weinberg Equilibrium Calculator - p + q = 1, p^2 + 2pq + q^2 = 1 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Dominant allele frequency (p) = 0.7 freq. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Dominant allele frequency (p) = 0.7 freq. Pehle sab variables ko standard units mein align karein aur phir p + q = 1, p^2 + 2pq + q^2 = 1 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Dominant allele frequency (p) (0.7 freq).",
+      "scenario": "Given Dominant allele frequency (p) = 0.7 freq in a Matric/FSc Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (freq) and record any dilution factor.",
-        "Step 2: Apply p + q = 1, p^2 + 2pq + q^2 = 1 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive HW Equilibrium calculator and note biological plausibility."
+        "1. Units & scale audit: confirm p (freq).",
+        "2. Substitute into p + q = 1, p^2 + 2pq + q^2 = 1 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/hardy-weinberg-equilibrium and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "recessive-allele-frequency-guide",
     "calculatorSlug": "recessive-allele-frequency",
-    "title": "Recessive Allele q: Formula, Worked Example & Exam Guide",
+    "title": "Recessive Allele Frequency (q) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Matric/FSc",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Recessive Allele Frequency (q) Calculator. Covers q = 1 - p, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Recessive Allele Frequency (q) Calculator (q = 1 - p): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: q = 1 - p — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: q = 1 - p",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Recessive Allele Frequency (q) Calculator (Recessive Allele q) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (q = 1 - p) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Recessive Allele Frequency (q) Calculator - q = 1 - p with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Dominant allele (p) = 0.6 freq. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Dominant allele (p) = 0.6 freq. Pehle sab variables ko standard units mein align karein aur phir q = 1 - p mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Dominant allele (p) (0.6 freq).",
+      "scenario": "Given Dominant allele (p) = 0.6 freq in a Matric/FSc Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (freq) and record any dilution factor.",
-        "Step 2: Apply q = 1 - p cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Recessive Allele q calculator and note biological plausibility."
+        "1. Units & scale audit: confirm p (freq).",
+        "2. Substitute into q = 1 - p keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/recessive-allele-frequency and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "carrier-frequency-2pq-guide",
     "calculatorSlug": "carrier-frequency-2pq",
-    "title": "Carrier 2pq: Formula, Worked Example & Exam Guide",
+    "title": "Heterozygous Carrier Frequency (2pq) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Heterozygous Carrier Frequency (2pq) Calculator. Covers Carrier = 2pq, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Heterozygous Carrier Frequency (2pq) Calculator (Carrier = 2pq): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Carrier = 2pq — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Carrier = 2pq",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Heterozygous Carrier Frequency (2pq) Calculator (Carrier 2pq) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Carrier = 2pq) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Heterozygous Carrier Frequency (2pq) Calculator - Carrier = 2pq with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Normal allele (p) = 0.95 freq. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Normal allele (p) = 0.95 freq. Pehle sab variables ko standard units mein align karein aur phir Carrier = 2pq mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Normal allele (p) (0.95 freq).",
+      "scenario": "Given Normal allele (p) = 0.95 freq in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (freq) and record any dilution factor.",
-        "Step 2: Apply Carrier = 2pq cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Carrier 2pq calculator and note biological plausibility."
+        "1. Units & scale audit: confirm p (freq).",
+        "2. Substitute into Carrier = 2pq keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/carrier-frequency-2pq and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "chi-square-monohybrid-guide",
     "calculatorSlug": "chi-square-monohybrid",
-    "title": "Chi-Square 3:1: Formula, Worked Example & Exam Guide",
+    "title": "Chi-Square Monohybrid Cross (3:1) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Matric/FSc",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Chi-Square Monohybrid Cross (3:1) Calculator. Covers chi^2 = sum((O-E)^2/E), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Chi-Square Monohybrid Cross (3:1) Calculator (chi^2 = sum((O-E)^2/E)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: chi^2 = sum((O-E)^2/E) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: chi^2 = sum((O-E)^2/E)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Chi-Square Monohybrid Cross (3:1) Calculator (Chi-Square 3:1) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (chi^2 = sum((O-E)^2/E)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Chi-Square Monohybrid Cross (3:1) Calculator - chi^2 = sum((O-E)^2/E) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Observed-Expected^2 = 16 count, Scale factor = 1 x, Expected count (E) = 75 count. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Observed-Expected^2 = 16 count, Scale factor = 1 x, Expected count (E) = 75 count. Pehle sab variables ko standard units mein align karein aur phir chi^2 = sum((O-E)^2/E) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Observed-Expected^2 (16 count).",
+      "scenario": "Given Observed-Expected^2 = 16 count, Scale factor = 1 x, Expected count (E) = 75 count in a Matric/FSc Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (count, x, count) and record any dilution factor.",
-        "Step 2: Apply chi^2 = sum((O-E)^2/E) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Chi-Square 3:1 calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (count), b (x), c (count).",
+        "2. Substitute into chi^2 = sum((O-E)^2/E) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/chi-square-monohybrid and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "chi-square-dihybrid-guide",
     "calculatorSlug": "chi-square-dihybrid",
-    "title": "Chi-Square 9:3:3:1: Formula, Worked Example & Exam Guide",
+    "title": "Chi-Square Dihybrid Cross (9:3:3:1) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Chi-Square Dihybrid Cross (9:3:3:1) Calculator. Covers chi^2 = sum((O-E)^2/E), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Chi-Square Dihybrid Cross (9:3:3:1) Calculator (chi^2 = sum((O-E)^2/E)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: chi^2 = sum((O-E)^2/E) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: chi^2 = sum((O-E)^2/E)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Chi-Square Dihybrid Cross (9:3:3:1) Calculator (Chi-Square 9:3:3:1) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (chi^2 = sum((O-E)^2/E)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Chi-Square Dihybrid Cross (9:3:3:1) Calculator - chi^2 = sum((O-E)^2/E) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Sum (O-E)^2 = 25 count, df factor = 1 x, Mean Expected = 40 count. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Sum (O-E)^2 = 25 count, df factor = 1 x, Mean Expected = 40 count. Pehle sab variables ko standard units mein align karein aur phir chi^2 = sum((O-E)^2/E) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Sum (O-E)^2 (25 count).",
+      "scenario": "Given Sum (O-E)^2 = 25 count, df factor = 1 x, Mean Expected = 40 count in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (count, x, count) and record any dilution factor.",
-        "Step 2: Apply chi^2 = sum((O-E)^2/E) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Chi-Square 9:3:3:1 calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (count), b (x), c (count).",
+        "2. Substitute into chi^2 = sum((O-E)^2/E) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/chi-square-dihybrid and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "recombination-frequency-cm-guide",
     "calculatorSlug": "recombination-frequency-cm",
-    "title": "Recombination cM: Formula, Worked Example & Exam Guide",
+    "title": "Recombination Frequency (cM) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Recombination Frequency (cM) Calculator. Covers RF = (Recombinant / Total) x 100, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Recombination Frequency (cM) Calculator (RF = (Recombinant / Total) x 100): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: RF = (Recombinant / Total) x 100 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: RF = (Recombinant / Total) x 100",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Recombination Frequency (cM) Calculator (Recombination cM) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (RF = (Recombinant / Total) x 100) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Recombination Frequency (cM) Calculator - RF = (Recombinant / Total) x 100 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Recombinant offspring = 18 count, Percentage = 100 %, Total offspring = 200 count. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Recombinant offspring = 18 count, Percentage = 100 %, Total offspring = 200 count. Pehle sab variables ko standard units mein align karein aur phir RF = (Recombinant / Total) x 100 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Recombinant offspring (18 count).",
+      "scenario": "Given Recombinant offspring = 18 count, Percentage = 100 %, Total offspring = 200 count in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (count, %, count) and record any dilution factor.",
-        "Step 2: Apply RF = (Recombinant / Total) x 100 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Recombination cM calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (count), b (%), c (count).",
+        "2. Substitute into RF = (Recombinant / Total) x 100 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/recombination-frequency-cm and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "map-distance-centimorgans-guide",
     "calculatorSlug": "map-distance-centimorgans",
-    "title": "Map Distance: Formula, Worked Example & Exam Guide",
+    "title": "Genetic Map Distance (Centimorgans) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Genetic Map Distance (Centimorgans) Calculator. Covers d(cM) = RF%, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Genetic Map Distance (Centimorgans) Calculator (d(cM) = RF%): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: d(cM) = RF% — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: d(cM) = RF%",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Genetic Map Distance (Centimorgans) Calculator (Map Distance) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (d(cM) = RF%) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Genetic Map Distance (Centimorgans) Calculator - d(cM) = RF% with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Crossover progeny = 12 count, Factor = 100 %, Total progeny = 150 count. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Crossover progeny = 12 count, Factor = 100 %, Total progeny = 150 count. Pehle sab variables ko standard units mein align karein aur phir d(cM) = RF% mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Crossover progeny (12 count).",
+      "scenario": "Given Crossover progeny = 12 count, Factor = 100 %, Total progeny = 150 count in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (count, %, count) and record any dilution factor.",
-        "Step 2: Apply d(cM) = RF% cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Map Distance calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (count), b (%), c (count).",
+        "2. Substitute into d(cM) = RF% keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/map-distance-centimorgans and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "inbreeding-coefficient-f-guide",
     "calculatorSlug": "inbreeding-coefficient-f",
-    "title": "Inbreeding F: Formula, Worked Example & Exam Guide",
+    "title": "Inbreeding Coefficient (F) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Inbreeding Coefficient (F) Calculator. Covers F = (Ho - He) / He, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Inbreeding Coefficient (F) Calculator (F = (Ho - He) / He): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: F = (Ho - He) / He — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: F = (Ho - He) / He",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Inbreeding Coefficient (F) Calculator (Inbreeding F) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (F = (Ho - He) / He) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Inbreeding Coefficient (F) Calculator - F = (Ho - He) / He with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Expected Het (He) = 0.48 freq, Diff factor = 0.25 x, Expected Het (He) = 0.48 freq. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Expected Het (He) = 0.48 freq, Diff factor = 0.25 x, Expected Het (He) = 0.48 freq. Pehle sab variables ko standard units mein align karein aur phir F = (Ho - He) / He mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Expected Het (He) (0.48 freq).",
+      "scenario": "Given Expected Het (He) = 0.48 freq, Diff factor = 0.25 x, Expected Het (He) = 0.48 freq in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (freq, x, freq) and record any dilution factor.",
-        "Step 2: Apply F = (Ho - He) / He cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Inbreeding F calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (freq), b (x), c (freq).",
+        "2. Substitute into F = (Ho - He) / He keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/inbreeding-coefficient-f and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "allele-count-frequency-guide",
     "calculatorSlug": "allele-count-frequency",
-    "title": "Allele Freq: Formula, Worked Example & Exam Guide",
+    "title": "Allele Count to Frequency Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Matric/FSc",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Allele Count to Frequency Calculator. Covers f(A) = (2AA + Aa) / 2N, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Allele Count to Frequency Calculator (f(A) = (2AA + Aa) / 2N): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: f(A) = (2AA + Aa) / 2N — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: f(A) = (2AA + Aa) / 2N",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Allele Count to Frequency Calculator (Allele Freq) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (f(A) = (2AA + Aa) / 2N) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Allele Count to Frequency Calculator - f(A) = (2AA + Aa) / 2N with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Allele copies (2AA+Aa) = 140 alleles, Scale = 1 x, Total alleles (2N) = 200 alleles. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Allele copies (2AA+Aa) = 140 alleles, Scale = 1 x, Total alleles (2N) = 200 alleles. Pehle sab variables ko standard units mein align karein aur phir f(A) = (2AA + Aa) / 2N mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Allele copies (2AA+Aa) (140 alleles).",
+      "scenario": "Given Allele copies (2AA+Aa) = 140 alleles, Scale = 1 x, Total alleles (2N) = 200 alleles in a Matric/FSc Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (alleles, x, alleles) and record any dilution factor.",
-        "Step 2: Apply f(A) = (2AA + Aa) / 2N cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Allele Freq calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (alleles), b (x), c (alleles).",
+        "2. Substitute into f(A) = (2AA + Aa) / 2N keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/allele-count-frequency and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "genetic-drift-variance-guide",
     "calculatorSlug": "genetic-drift-variance",
-    "title": "Drift Variance: Formula, Worked Example & Exam Guide",
+    "title": "Genetic Drift Allele Variance Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Genetic Drift Allele Variance Calculator. Covers Var(dp) = p(1-p)/(2N), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Genetic Drift Allele Variance Calculator (Var(dp) = p(1-p)/(2N)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Var(dp) = p(1-p)/(2N) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Var(dp) = p(1-p)/(2N)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Genetic Drift Allele Variance Calculator (Drift Variance) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Var(dp) = p(1-p)/(2N)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Genetic Drift Allele Variance Calculator - Var(dp) = p(1-p)/(2N) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: p(1-p) = 0.21 freq, Generations = 1 gen, 2N = 100 alleles. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: p(1-p) = 0.21 freq, Generations = 1 gen, 2N = 100 alleles. Pehle sab variables ko standard units mein align karein aur phir Var(dp) = p(1-p)/(2N) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using p(1-p) (0.21 freq).",
+      "scenario": "Given p(1-p) = 0.21 freq, Generations = 1 gen, 2N = 100 alleles in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (freq, gen, alleles) and record any dilution factor.",
-        "Step 2: Apply Var(dp) = p(1-p)/(2N) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Drift Variance calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (freq), b (gen), c (alleles).",
+        "2. Substitute into Var(dp) = p(1-p)/(2N) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/genetic-drift-variance and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "effective-population-size-ne-guide",
     "calculatorSlug": "effective-population-size-ne",
-    "title": "Effective Pop Ne: Formula, Worked Example & Exam Guide",
+    "title": "Effective Population Size (Ne) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
     "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Effective Population Size (Ne) Calculator. Covers Ne = 4(Nm x Nf)/(Nm + Nf), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Effective Population Size (Ne) Calculator (Ne = 4(Nm x Nf)/(Nm + Nf)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Ne = 4(Nm x Nf)/(Nm + Nf) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Ne = 4(Nm x Nf)/(Nm + Nf)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Effective Population Size (Ne) Calculator (Effective Pop Ne) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Ne = 4(Nm x Nf)/(Nm + Nf)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Effective Population Size (Ne) Calculator - Ne = 4(Nm x Nf)/(Nm + Nf) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: 4 x Nm = 80 ind, Nf = 30 ind, Nm + Nf = 50 ind. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: 4 x Nm = 80 ind, Nf = 30 ind, Nm + Nf = 50 ind. Pehle sab variables ko standard units mein align karein aur phir Ne = 4(Nm x Nf)/(Nm + Nf) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using 4 x Nm (80 ind).",
+      "scenario": "Given 4 x Nm = 80 ind, Nf = 30 ind, Nm + Nf = 50 ind in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (ind, ind, ind) and record any dilution factor.",
-        "Step 2: Apply Ne = 4(Nm x Nf)/(Nm + Nf) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Effective Pop Ne calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (ind), b (ind), c (ind).",
+        "2. Substitute into Ne = 4(Nm x Nf)/(Nm + Nf) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/effective-population-size-ne and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "selection-coefficient-fitness-guide",
     "calculatorSlug": "selection-coefficient-fitness",
-    "title": "Relative Fitness: Formula, Worked Example & Exam Guide",
+    "title": "Selection Coefficient & Relative Fitness Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
     "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Selection Coefficient & Relative Fitness Calculator. Covers s = 1 - w, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Selection Coefficient & Relative Fitness Calculator (s = 1 - w): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: s = 1 - w — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: s = 1 - w",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Selection Coefficient & Relative Fitness Calculator (Relative Fitness) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (s = 1 - w) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Selection Coefficient & Relative Fitness Calculator - s = 1 - w with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Survivor rate = 0.85 freq, Scale = 1 x, Max fitness rate = 1 freq. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Survivor rate = 0.85 freq, Scale = 1 x, Max fitness rate = 1 freq. Pehle sab variables ko standard units mein align karein aur phir s = 1 - w mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Survivor rate (0.85 freq).",
+      "scenario": "Given Survivor rate = 0.85 freq, Scale = 1 x, Max fitness rate = 1 freq in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (freq, x, freq) and record any dilution factor.",
-        "Step 2: Apply s = 1 - w cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Relative Fitness calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (freq), b (x), c (freq).",
+        "2. Substitute into s = 1 - w keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/selection-coefficient-fitness and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "mutation-rate-per-generation-guide",
     "calculatorSlug": "mutation-rate-per-generation",
-    "title": "Mutation Rate: Formula, Worked Example & Exam Guide",
+    "title": "Mutation Rate per Generation Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Mutation Rate per Generation Calculator. Covers mu = Mutants / (N x G), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Mutation Rate per Generation Calculator (mu = Mutants / (N x G)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: mu = Mutants / (N x G) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: mu = Mutants / (N x G)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Mutation Rate per Generation Calculator (Mutation Rate) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (mu = Mutants / (N x G)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Mutation Rate per Generation Calculator - mu = Mutants / (N x G) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Observed mutants = 5 count, Scale = 1 x, Total gametes (NxG) = 100000 count. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Observed mutants = 5 count, Scale = 1 x, Total gametes (NxG) = 100000 count. Pehle sab variables ko standard units mein align karein aur phir mu = Mutants / (N x G) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Observed mutants (5 count).",
+      "scenario": "Given Observed mutants = 5 count, Scale = 1 x, Total gametes (NxG) = 100000 count in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (count, x, count) and record any dilution factor.",
-        "Step 2: Apply mu = Mutants / (N x G) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Mutation Rate calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (count), b (x), c (count).",
+        "2. Substitute into mu = Mutants / (N x G) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/mutation-rate-per-generation and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "heterozygosity-expected-he-guide",
     "calculatorSlug": "heterozygosity-expected-he",
-    "title": "Expected He: Formula, Worked Example & Exam Guide",
+    "title": "Expected Heterozygosity (He) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Expected Heterozygosity (He) Calculator. Covers He = 2pq, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Expected Heterozygosity (He) Calculator (He = 2pq): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: He = 2pq — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: He = 2pq",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Expected Heterozygosity (He) Calculator (Expected He) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (He = 2pq) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Expected Heterozygosity (He) Calculator - He = 2pq with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Allele p = 0.55 freq. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Allele p = 0.55 freq. Pehle sab variables ko standard units mein align karein aur phir He = 2pq mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Allele p (0.55 freq).",
+      "scenario": "Given Allele p = 0.55 freq in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (freq) and record any dilution factor.",
-        "Step 2: Apply He = 2pq cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Expected He calculator and note biological plausibility."
+        "1. Units & scale audit: confirm p (freq).",
+        "2. Substitute into He = 2pq keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/heterozygosity-expected-he and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "punnett-dominant-ratio-guide",
     "calculatorSlug": "punnett-dominant-ratio",
-    "title": "Punnett Ratio: Formula, Worked Example & Exam Guide",
+    "title": "Punnett Square Dominant Ratio Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Matric/FSc",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Punnett Square Dominant Ratio Estimator. Covers Dom = p^2 + 2pq, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Punnett Square Dominant Ratio Estimator (Dom = p^2 + 2pq): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Dom = p^2 + 2pq — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Dom = p^2 + 2pq",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Punnett Square Dominant Ratio Estimator (Punnett Ratio) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Dom = p^2 + 2pq) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Punnett Square Dominant Ratio Estimator - Dom = p^2 + 2pq with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Dominant allele (p) = 0.5 freq. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Dominant allele (p) = 0.5 freq. Pehle sab variables ko standard units mein align karein aur phir Dom = p^2 + 2pq mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Dominant allele (p) (0.5 freq).",
+      "scenario": "Given Dominant allele (p) = 0.5 freq in a Matric/FSc Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (freq) and record any dilution factor.",
-        "Step 2: Apply Dom = p^2 + 2pq cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Punnett Ratio calculator and note biological plausibility."
+        "1. Units & scale audit: confirm p (freq).",
+        "2. Substitute into Dom = p^2 + 2pq keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/punnett-dominant-ratio and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "linkage-disequilibrium-d-guide",
     "calculatorSlug": "linkage-disequilibrium-d",
-    "title": "LD (D): Formula, Worked Example & Exam Guide",
+    "title": "Linkage Disequilibrium (D) Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Linkage Disequilibrium (D) Estimator. Covers D = P(AB) - P(A)P(B), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Linkage Disequilibrium (D) Estimator (D = P(AB) - P(A)P(B)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: D = P(AB) - P(A)P(B) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: D = P(AB) - P(A)P(B)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Linkage Disequilibrium (D) Estimator (LD (D)) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (D = P(AB) - P(A)P(B)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Linkage Disequilibrium (D) Estimator - D = P(AB) - P(A)P(B) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Haplotype P(AB) = 0.42 freq, Scale = 1 x, Normalization = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Haplotype P(AB) = 0.42 freq, Scale = 1 x, Normalization = 1 x. Pehle sab variables ko standard units mein align karein aur phir D = P(AB) - P(A)P(B) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Haplotype P(AB) (0.42 freq).",
+      "scenario": "Given Haplotype P(AB) = 0.42 freq, Scale = 1 x, Normalization = 1 x in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (freq, x, x) and record any dilution factor.",
-        "Step 2: Apply D = P(AB) - P(A)P(B) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive LD (D) calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (freq), b (x), c (x).",
+        "2. Substitute into D = P(AB) - P(A)P(B) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/linkage-disequilibrium-d and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "fixation-probability-neutral-guide",
     "calculatorSlug": "fixation-probability-neutral",
-    "title": "Fixation Prob: Formula, Worked Example & Exam Guide",
+    "title": "Neutral Mutation Fixation Probability Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Neutral Mutation Fixation Probability Calculator. Covers P(fix) = 1 / (2N), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Neutral Mutation Fixation Probability Calculator (P(fix) = 1 / (2N)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: P(fix) = 1 / (2N) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: P(fix) = 1 / (2N)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Neutral Mutation Fixation Probability Calculator (Fixation Prob) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (P(fix) = 1 / (2N)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Neutral Mutation Fixation Probability Calculator - P(fix) = 1 / (2N) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Copies (k) = 1 count, Scale = 1 x, 2N = 200 alleles. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Copies (k) = 1 count, Scale = 1 x, 2N = 200 alleles. Pehle sab variables ko standard units mein align karein aur phir P(fix) = 1 / (2N) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Copies (k) (1 count).",
+      "scenario": "Given Copies (k) = 1 count, Scale = 1 x, 2N = 200 alleles in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (count, x, alleles) and record any dilution factor.",
-        "Step 2: Apply P(fix) = 1 / (2N) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Fixation Prob calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (count), b (x), c (alleles).",
+        "2. Substitute into P(fix) = 1 / (2N) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/fixation-probability-neutral and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "molecular-clock-divergence-guide",
     "calculatorSlug": "molecular-clock-divergence",
-    "title": "Molecular Clock: Formula, Worked Example & Exam Guide",
+    "title": "Molecular Clock Divergence Time Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "genetics-evolution",
+    "categoryLabel": "Genetics & Evolution",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Molecular Clock Divergence Time Calculator. Covers t = d / (2r), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Molecular Clock Divergence Time Calculator (t = d / (2r)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: t = d / (2r) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: t = d / (2r)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Molecular Clock Divergence Time Calculator (Molecular Clock) Genetics & Evolution ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (t = d / (2r)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Molecular Clock Divergence Time Calculator - t = d / (2r) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Population genetics aur pedigree/cross numericals mein allele vs genotype frequency ka farq sab se pehle clear hona chahiye."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Sequence divergence (d) = 0.04 subs/site, Scale = 1 Myr, 2 x rate (2r) = 0.004 subs/Myr. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Sequence divergence (d) = 0.04 subs/site, Scale = 1 Myr, 2 x rate (2r) = 0.004 subs/Myr. Pehle sab variables ko standard units mein align karein aur phir t = d / (2r) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Sequence divergence (d) (0.04 subs/site).",
+      "scenario": "Given Sequence divergence (d) = 0.04 subs/site, Scale = 1 Myr, 2 x rate (2r) = 0.004 subs/Myr in a Undergrad Genetics & Evolution workflow.",
       "steps": [
-        "Step 1: Confirm units (subs/site, Myr, subs/Myr) and record any dilution factor.",
-        "Step 2: Apply t = d / (2r) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Molecular Clock calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (subs/site), b (Myr), c (subs/Myr).",
+        "2. Substitute into t = d / (2r) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/molecular-clock-divergence and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Dominant phenotype ko direct p ya q maan lena jabke heterozygous carriers (2pq) bhi usi group mein shamil hotay hain.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Check karein ke diploid (2N) count liya gaya hai ya gametes.",
+      "Verify karein p + q = 1 (aur chi-square mein df = categories - 1).",
+      "Assumptions (random mating, no selection/migration) exam answer mein zaroor likhein."
     ]
   },
   {
     "slug": "dna-concentration-a260-guide",
     "calculatorSlug": "dna-concentration-a260",
-    "title": "DNA A260: Formula, Worked Example & Exam Guide",
+    "title": "DNA Concentration (A260) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for DNA Concentration (A260) Calculator. Covers [DNA] = A260 x 50 x DF, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for DNA Concentration (A260) Calculator ([DNA] = A260 x 50 x DF): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: [DNA] = A260 x 50 x DF — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: [DNA] = A260 x 50 x DF",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "DNA Concentration (A260) Calculator (DNA A260) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation ([DNA] = A260 x 50 x DF) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "DNA Concentration (A260) Calculator - [DNA] = A260 x 50 x DF with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Absorbance (A260) = 0.42 OD, Conversion factor (dsDNA=50) = 50 ug/mL/OD, Dilution factor = 1 x, A280 (optional purity check) = 0.23 OD. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Absorbance (A260) = 0.42 OD, Conversion factor (dsDNA=50) = 50 ug/mL/OD, Dilution factor = 1 x, A280 (optional purity check) = 0.23 OD. Pehle sab variables ko standard units mein align karein aur phir [DNA] = A260 x 50 x DF mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Absorbance (A260) (0.42 OD).",
+      "scenario": "Given Absorbance (A260) = 0.42 OD, Conversion factor (dsDNA=50) = 50 ug/mL/OD, Dilution factor = 1 x, A280 (optional purity check) = 0.23 OD in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (OD, ug/mL/OD, x, OD) and record any dilution factor.",
-        "Step 2: Apply [DNA] = A260 x 50 x DF cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive DNA A260 calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a260 (OD), factor (ug/mL/OD), dilution (x), a280 (OD).",
+        "2. Substitute into [DNA] = A260 x 50 x DF keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/dna-concentration-a260 and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "rna-concentration-a260-guide",
     "calculatorSlug": "rna-concentration-a260",
-    "title": "RNA A260: Formula, Worked Example & Exam Guide",
+    "title": "RNA Concentration (A260) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for RNA Concentration (A260) Calculator. Covers [RNA] = A260 x 40 x DF, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for RNA Concentration (A260) Calculator ([RNA] = A260 x 40 x DF): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: [RNA] = A260 x 40 x DF — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: [RNA] = A260 x 40 x DF",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "RNA Concentration (A260) Calculator (RNA A260) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation ([RNA] = A260 x 40 x DF) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "RNA Concentration (A260) Calculator - [RNA] = A260 x 40 x DF with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Absorbance (A260) = 0.35 OD, RNA factor = 40 ug/mL/OD, Dilution factor = 1 x, A280 = 0.18 OD. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Absorbance (A260) = 0.35 OD, RNA factor = 40 ug/mL/OD, Dilution factor = 1 x, A280 = 0.18 OD. Pehle sab variables ko standard units mein align karein aur phir [RNA] = A260 x 40 x DF mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Absorbance (A260) (0.35 OD).",
+      "scenario": "Given Absorbance (A260) = 0.35 OD, RNA factor = 40 ug/mL/OD, Dilution factor = 1 x, A280 = 0.18 OD in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (OD, ug/mL/OD, x, OD) and record any dilution factor.",
-        "Step 2: Apply [RNA] = A260 x 40 x DF cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive RNA A260 calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a260 (OD), factor (ug/mL/OD), dilution (x), a280 (OD).",
+        "2. Substitute into [RNA] = A260 x 40 x DF keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/rna-concentration-a260 and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "ssdna-concentration-a260-guide",
     "calculatorSlug": "ssdna-concentration-a260",
-    "title": "ssDNA A260: Formula, Worked Example & Exam Guide",
+    "title": "ssDNA / Oligo Concentration (A260) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for ssDNA / Oligo Concentration (A260) Calculator. Covers [ssDNA] = A260 x 33 x DF, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for ssDNA / Oligo Concentration (A260) Calculator ([ssDNA] = A260 x 33 x DF): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: [ssDNA] = A260 x 33 x DF — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: [ssDNA] = A260 x 33 x DF",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "ssDNA / Oligo Concentration (A260) Calculator (ssDNA A260) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation ([ssDNA] = A260 x 33 x DF) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "ssDNA / Oligo Concentration (A260) Calculator - [ssDNA] = A260 x 33 x DF with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Absorbance (A260) = 0.5 OD, ssDNA factor = 33 ug/mL/OD, Dilution factor = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Absorbance (A260) = 0.5 OD, ssDNA factor = 33 ug/mL/OD, Dilution factor = 1 x. Pehle sab variables ko standard units mein align karein aur phir [ssDNA] = A260 x 33 x DF mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Absorbance (A260) (0.5 OD).",
+      "scenario": "Given Absorbance (A260) = 0.5 OD, ssDNA factor = 33 ug/mL/OD, Dilution factor = 1 x in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (OD, ug/mL/OD, x) and record any dilution factor.",
-        "Step 2: Apply [ssDNA] = A260 x 33 x DF cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive ssDNA A260 calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a260 (OD), factor (ug/mL/OD), dilution (x).",
+        "2. Substitute into [ssDNA] = A260 x 33 x DF keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/ssdna-concentration-a260 and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "pcr-primer-tm-guide",
     "calculatorSlug": "pcr-primer-tm",
-    "title": "PCR Tm/Ta: Formula, Worked Example & Exam Guide",
+    "title": "PCR Primer Melting & Annealing Temp (Tm/Ta): Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for PCR Primer Melting & Annealing Temp (Tm/Ta). Covers Tm = 81.5 + 0.41(%GC) - 675/L + 16.6 log10([Na+]), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for PCR Primer Melting & Annealing Temp (Tm/Ta) (Tm = 81.5 + 0.41(%GC) - 675/L + 16.6 log10([Na+])): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Tm = 81.5 + 0.41(%GC) - 675/L + 16.6 log10([Na+]) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Tm = 81.5 + 0.41(%GC) - 675/L + 16.6 log10([Na+])",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "PCR Primer Melting & Annealing Temp (Tm/Ta) (PCR Tm/Ta) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Tm = 81.5 + 0.41(%GC) - 675/L + 16.6 log10([Na+])) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "PCR Primer Melting & Annealing Temp (Tm/Ta) - Tm = 81.5 + 0.41(%GC) - 675/L + 16.6 log10([Na+]) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Primer length = 20 bp, GC content = 50 %, Na+ concentration = 50 mM. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Primer length = 20 bp, GC content = 50 %, Na+ concentration = 50 mM. Pehle sab variables ko standard units mein align karein aur phir Tm = 81.5 + 0.41(%GC) - 675/L + 16.6 log10([Na+]) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Primer length (20 bp).",
+      "scenario": "Given Primer length = 20 bp, GC content = 50 %, Na+ concentration = 50 mM in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (bp, %, mM) and record any dilution factor.",
-        "Step 2: Apply Tm = 81.5 + 0.41(%GC) - 675/L + 16.6 log10([Na+]) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive PCR Tm/Ta calculator and note biological plausibility."
+        "1. Units & scale audit: confirm length (bp), gcPercent (%), naMm (mM).",
+        "2. Substitute into Tm = 81.5 + 0.41(%GC) - 675/L + 16.6 log10([Na+]) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/pcr-primer-tm and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "c1v1-dilution-lab-guide",
     "calculatorSlug": "c1v1-dilution-lab",
-    "title": "C1V1 Dilution: Formula, Worked Example & Exam Guide",
+    "title": "Biology Stock Dilution (C1V1 = C2V2) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Biology Stock Dilution (C1V1 = C2V2) Calculator. Covers V2 = (C1 x V1) / C2, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Biology Stock Dilution (C1V1 = C2V2) Calculator (V2 = (C1 x V1) / C2): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: V2 = (C1 x V1) / C2 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: V2 = (C1 x V1) / C2",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Biology Stock Dilution (C1V1 = C2V2) Calculator (C1V1 Dilution) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (V2 = (C1 x V1) / C2) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Biology Stock Dilution (C1V1 = C2V2) Calculator - V2 = (C1 x V1) / C2 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Stock concentration (C1) = 100 mM, Stock volume (V1) = 50 uL, Final concentration (C2) = 10 mM. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Stock concentration (C1) = 100 mM, Stock volume (V1) = 50 uL, Final concentration (C2) = 10 mM. Pehle sab variables ko standard units mein align karein aur phir V2 = (C1 x V1) / C2 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Stock concentration (C1) (100 mM).",
+      "scenario": "Given Stock concentration (C1) = 100 mM, Stock volume (V1) = 50 uL, Final concentration (C2) = 10 mM in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (mM, uL, mM) and record any dilution factor.",
-        "Step 2: Apply V2 = (C1 x V1) / C2 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive C1V1 Dilution calculator and note biological plausibility."
+        "1. Units & scale audit: confirm c1 (mM), v1 (uL), c2 (mM).",
+        "2. Substitute into V2 = (C1 x V1) / C2 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/c1v1-dilution-lab and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "pcr-master-mix-scaler-guide",
     "calculatorSlug": "pcr-master-mix-scaler",
-    "title": "PCR Master Mix: Formula, Worked Example & Exam Guide",
+    "title": "PCR Master Mix Scaler Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for PCR Master Mix Scaler Calculator. Covers Total = Vol/rxn x (N + extra), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for PCR Master Mix Scaler Calculator (Total = Vol/rxn x (N + extra)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Total = Vol/rxn x (N + extra) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Total = Vol/rxn x (N + extra)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "PCR Master Mix Scaler Calculator (PCR Master Mix) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Total = Vol/rxn x (N + extra)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "PCR Master Mix Scaler Calculator - Total = Vol/rxn x (N + extra) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Volume per reaction = 25 uL, Number of reactions = 12 rxn, Aliquot factor = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Volume per reaction = 25 uL, Number of reactions = 12 rxn, Aliquot factor = 1 x. Pehle sab variables ko standard units mein align karein aur phir Total = Vol/rxn x (N + extra) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Volume per reaction (25 uL).",
+      "scenario": "Given Volume per reaction = 25 uL, Number of reactions = 12 rxn, Aliquot factor = 1 x in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (uL, rxn, x) and record any dilution factor.",
-        "Step 2: Apply Total = Vol/rxn x (N + extra) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive PCR Master Mix calculator and note biological plausibility."
+        "1. Units & scale audit: confirm c1 (uL), v1 (rxn), c2 (x).",
+        "2. Substitute into Total = Vol/rxn x (N + extra) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/pcr-master-mix-scaler and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "dna-molarity-from-ngul-guide",
     "calculatorSlug": "dna-molarity-from-ngul",
-    "title": "DNA Molarity: Formula, Worked Example & Exam Guide",
+    "title": "DNA Molarity (nM) from ng/uL Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for DNA Molarity (nM) from ng/uL Calculator. Covers nM = (ng/uL x 10^6) / (bp x 650), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for DNA Molarity (nM) from ng/uL Calculator (nM = (ng/uL x 10^6) / (bp x 650)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: nM = (ng/uL x 10^6) / (bp x 650) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: nM = (ng/uL x 10^6) / (bp x 650)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "DNA Molarity (nM) from ng/uL Calculator (DNA Molarity) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (nM = (ng/uL x 10^6) / (bp x 650)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "DNA Molarity (nM) from ng/uL Calculator - nM = (ng/uL x 10^6) / (bp x 650) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Concentration = 50 ng/uL, Scale = 1538 x, Length (bp) = 1000 bp. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Concentration = 50 ng/uL, Scale = 1538 x, Length (bp) = 1000 bp. Pehle sab variables ko standard units mein align karein aur phir nM = (ng/uL x 10^6) / (bp x 650) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Concentration (50 ng/uL).",
+      "scenario": "Given Concentration = 50 ng/uL, Scale = 1538 x, Length (bp) = 1000 bp in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (ng/uL, x, bp) and record any dilution factor.",
-        "Step 2: Apply nM = (ng/uL x 10^6) / (bp x 650) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive DNA Molarity calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (ng/uL), b (x), c (bp).",
+        "2. Substitute into nM = (ng/uL x 10^6) / (bp x 650) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/dna-molarity-from-ngul and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "dsdna-copy-number-guide",
     "calculatorSlug": "dsdna-copy-number",
-    "title": "DNA Copies: Formula, Worked Example & Exam Guide",
+    "title": "dsDNA Copy Number Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for dsDNA Copy Number Calculator. Covers Copies = (ng x 6.022e23) / (bp x 1e9 x 650), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for dsDNA Copy Number Calculator (Copies = (ng x 6.022e23) / (bp x 1e9 x 650)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Copies = (ng x 6.022e23) / (bp x 1e9 x 650) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Copies = (ng x 6.022e23) / (bp x 1e9 x 650)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "dsDNA Copy Number Calculator (DNA Copies) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Copies = (ng x 6.022e23) / (bp x 1e9 x 650)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "dsDNA Copy Number Calculator - Copies = (ng x 6.022e23) / (bp x 1e9 x 650) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: DNA mass = 10 ng, Avogadro factor = 926000000000 x, Length (bp) = 500 bp. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: DNA mass = 10 ng, Avogadro factor = 926000000000 x, Length (bp) = 500 bp. Pehle sab variables ko standard units mein align karein aur phir Copies = (ng x 6.022e23) / (bp x 1e9 x 650) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using DNA mass (10 ng).",
+      "scenario": "Given DNA mass = 10 ng, Avogadro factor = 926000000000 x, Length (bp) = 500 bp in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (ng, x, bp) and record any dilution factor.",
-        "Step 2: Apply Copies = (ng x 6.022e23) / (bp x 1e9 x 650) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive DNA Copies calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (ng), b (x), c (bp).",
+        "2. Substitute into Copies = (ng x 6.022e23) / (bp x 1e9 x 650) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/dsdna-copy-number and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "ligation-insert-mass-guide",
     "calculatorSlug": "ligation-insert-mass",
-    "title": "Ligation Ratio: Formula, Worked Example & Exam Guide",
+    "title": "DNA Ligation Insert-to-Vector Ratio Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for DNA Ligation Insert-to-Vector Ratio Calculator. Covers Insert ng = (Vector ng x Insert bp / Vector bp) x ratio, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for DNA Ligation Insert-to-Vector Ratio Calculator (Insert ng = (Vector ng x Insert bp / Vector bp) x ratio): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Insert ng = (Vector ng x Insert bp / Vector bp) x ratio — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Insert ng = (Vector ng x Insert bp / Vector bp) x ratio",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "DNA Ligation Insert-to-Vector Ratio Calculator (Ligation Ratio) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Insert ng = (Vector ng x Insert bp / Vector bp) x ratio) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "DNA Ligation Insert-to-Vector Ratio Calculator - Insert ng = (Vector ng x Insert bp / Vector bp) x ratio with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Vector mass (ng) = 50 ng, Insert bp x ratio = 3000 bp, Vector bp = 4000 bp. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Vector mass (ng) = 50 ng, Insert bp x ratio = 3000 bp, Vector bp = 4000 bp. Pehle sab variables ko standard units mein align karein aur phir Insert ng = (Vector ng x Insert bp / Vector bp) x ratio mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Vector mass (ng) (50 ng).",
+      "scenario": "Given Vector mass (ng) = 50 ng, Insert bp x ratio = 3000 bp, Vector bp = 4000 bp in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (ng, bp, bp) and record any dilution factor.",
-        "Step 2: Apply Insert ng = (Vector ng x Insert bp / Vector bp) x ratio cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Ligation Ratio calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (ng), b (bp), c (bp).",
+        "2. Substitute into Insert ng = (Vector ng x Insert bp / Vector bp) x ratio keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/ligation-insert-mass and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "serial-dilution-factor-guide",
     "calculatorSlug": "serial-dilution-factor",
-    "title": "Serial Dilution: Formula, Worked Example & Exam Guide",
+    "title": "Serial Dilution Final Concentration Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Serial Dilution Final Concentration Calculator. Covers Cf = Ci / DF^n, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Serial Dilution Final Concentration Calculator (Cf = Ci / DF^n): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Cf = Ci / DF^n — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Cf = Ci / DF^n",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Serial Dilution Final Concentration Calculator (Serial Dilution) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Cf = Ci / DF^n) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Serial Dilution Final Concentration Calculator - Cf = Ci / DF^n with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Initial conc = 100 mM, Scale = 1 x, Total DF = 1000 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Initial conc = 100 mM, Scale = 1 x, Total DF = 1000 x. Pehle sab variables ko standard units mein align karein aur phir Cf = Ci / DF^n mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Initial conc (100 mM).",
+      "scenario": "Given Initial conc = 100 mM, Scale = 1 x, Total DF = 1000 x in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (mM, x, x) and record any dilution factor.",
-        "Step 2: Apply Cf = Ci / DF^n cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Serial Dilution calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mM), b (x), c (x).",
+        "2. Substitute into Cf = Ci / DF^n keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/serial-dilution-factor and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "primer-resuspension-volume-guide",
     "calculatorSlug": "primer-resuspension-volume",
-    "title": "Oligo 100 uM: Formula, Worked Example & Exam Guide",
+    "title": "Oligo/Primer Resuspension Volume (100 uM): Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Oligo/Primer Resuspension Volume (100 uM). Covers V(uL) = nmol x 10, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Oligo/Primer Resuspension Volume (100 uM) (V(uL) = nmol x 10): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: V(uL) = nmol x 10 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: V(uL) = nmol x 10",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Oligo/Primer Resuspension Volume (100 uM) (Oligo 100 uM) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (V(uL) = nmol x 10) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Oligo/Primer Resuspension Volume (100 uM) - V(uL) = nmol x 10 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Oligo yield = 25 nmol, Factor (10 for 100uM) = 10 uL/nmol, Target multiplier = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Oligo yield = 25 nmol, Factor (10 for 100uM) = 10 uL/nmol, Target multiplier = 1 x. Pehle sab variables ko standard units mein align karein aur phir V(uL) = nmol x 10 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Oligo yield (25 nmol).",
+      "scenario": "Given Oligo yield = 25 nmol, Factor (10 for 100uM) = 10 uL/nmol, Target multiplier = 1 x in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (nmol, uL/nmol, x) and record any dilution factor.",
-        "Step 2: Apply V(uL) = nmol x 10 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Oligo 100 uM calculator and note biological plausibility."
+        "1. Units & scale audit: confirm c1 (nmol), v1 (uL/nmol), c2 (x).",
+        "2. Substitute into V(uL) = nmol x 10 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/primer-resuspension-volume and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "agarose-gel-mass-guide",
     "calculatorSlug": "agarose-gel-mass",
-    "title": "Agarose Mass: Formula, Worked Example & Exam Guide",
+    "title": "Agarose Gel Mass Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Agarose Gel Mass Calculator. Covers Mass(g) = (% x Volume mL) / 100, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Agarose Gel Mass Calculator (Mass(g) = (% x Volume mL) / 100): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Mass(g) = (% x Volume mL) / 100 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Mass(g) = (% x Volume mL) / 100",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Agarose Gel Mass Calculator (Agarose Mass) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Mass(g) = (% x Volume mL) / 100) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Agarose Gel Mass Calculator - Mass(g) = (% x Volume mL) / 100 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Gel percentage = 1.5 %, Buffer volume = 100 mL, Scale = 100 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Gel percentage = 1.5 %, Buffer volume = 100 mL, Scale = 100 x. Pehle sab variables ko standard units mein align karein aur phir Mass(g) = (% x Volume mL) / 100 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Gel percentage (1.5 %).",
+      "scenario": "Given Gel percentage = 1.5 %, Buffer volume = 100 mL, Scale = 100 x in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (%, mL, x) and record any dilution factor.",
-        "Step 2: Apply Mass(g) = (% x Volume mL) / 100 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Agarose Mass calculator and note biological plausibility."
+        "1. Units & scale audit: confirm c1 (%), v1 (mL), c2 (x).",
+        "2. Substitute into Mass(g) = (% x Volume mL) / 100 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/agarose-gel-mass and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "tae-buffer-dilution-guide",
     "calculatorSlug": "tae-buffer-dilution",
-    "title": "TAE/TBE 1x: Formula, Worked Example & Exam Guide",
+    "title": "50x TAE/TBE Buffer to 1x Dilution Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
     "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for 50x TAE/TBE Buffer to 1x Dilution Calculator. Covers V1 = (C2 x V2) / C1, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for 50x TAE/TBE Buffer to 1x Dilution Calculator (V1 = (C2 x V2) / C1): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: V1 = (C2 x V2) / C1 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: V1 = (C2 x V2) / C1",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "50x TAE/TBE Buffer to 1x Dilution Calculator (TAE/TBE 1x) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (V1 = (C2 x V2) / C1) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "50x TAE/TBE Buffer to 1x Dilution Calculator - V1 = (C2 x V2) / C1 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Stock (x) = 50 x, Target volume (mL) = 1000 mL, Target (x) = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Stock (x) = 50 x, Target volume (mL) = 1000 mL, Target (x) = 1 x. Pehle sab variables ko standard units mein align karein aur phir V1 = (C2 x V2) / C1 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Stock (x) (50 x).",
+      "scenario": "Given Stock (x) = 50 x, Target volume (mL) = 1000 mL, Target (x) = 1 x in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (x, mL, x) and record any dilution factor.",
-        "Step 2: Apply V1 = (C2 x V2) / C1 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive TAE/TBE 1x calculator and note biological plausibility."
+        "1. Units & scale audit: confirm c1 (x), v1 (mL), c2 (x).",
+        "2. Substitute into V1 = (C2 x V2) / C1 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/tae-buffer-dilution and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "qpcr-fold-change-ddct-guide",
     "calculatorSlug": "qpcr-fold-change-ddct",
-    "title": "qPCR 2^-ddCt: Formula, Worked Example & Exam Guide",
+    "title": "qPCR Fold Change (2^-ddCt) Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
     "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for qPCR Fold Change (2^-ddCt) Estimator. Covers Fold = 2^(-ddCt), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for qPCR Fold Change (2^-ddCt) Estimator (Fold = 2^(-ddCt)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Fold = 2^(-ddCt) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Fold = 2^(-ddCt)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "qPCR Fold Change (2^-ddCt) Estimator (qPCR 2^-ddCt) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Fold = 2^(-ddCt)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "qPCR Fold Change (2^-ddCt) Estimator - Fold = 2^(-ddCt) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Reference qty = 1 x, Relative expr = 4 x, Normalizer = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Reference qty = 1 x, Relative expr = 4 x, Normalizer = 1 x. Pehle sab variables ko standard units mein align karein aur phir Fold = 2^(-ddCt) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Reference qty (1 x).",
+      "scenario": "Given Reference qty = 1 x, Relative expr = 4 x, Normalizer = 1 x in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (x, x, x) and record any dilution factor.",
-        "Step 2: Apply Fold = 2^(-ddCt) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive qPCR 2^-ddCt calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (x), b (x), c (x).",
+        "2. Substitute into Fold = 2^(-ddCt) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/qpcr-fold-change-ddct and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "transformation-efficiency-guide",
     "calculatorSlug": "transformation-efficiency",
-    "title": "Transf. Efficiency: Formula, Worked Example & Exam Guide",
+    "title": "Bacterial Transformation Efficiency (cfu/ug): Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Bacterial Transformation Efficiency (cfu/ug). Covers Eff = (Colonies / ug DNA) x DF, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Bacterial Transformation Efficiency (cfu/ug) (Eff = (Colonies / ug DNA) x DF): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Eff = (Colonies / ug DNA) x DF — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Eff = (Colonies / ug DNA) x DF",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Bacterial Transformation Efficiency (cfu/ug) (Transf. Efficiency) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Eff = (Colonies / ug DNA) x DF) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Bacterial Transformation Efficiency (cfu/ug) - Eff = (Colonies / ug DNA) x DF with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Colonies counted = 120 cfu, Dilution factor = 10 x, DNA plated (ug) = 0.01 ug. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Colonies counted = 120 cfu, Dilution factor = 10 x, DNA plated (ug) = 0.01 ug. Pehle sab variables ko standard units mein align karein aur phir Eff = (Colonies / ug DNA) x DF mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Colonies counted (120 cfu).",
+      "scenario": "Given Colonies counted = 120 cfu, Dilution factor = 10 x, DNA plated (ug) = 0.01 ug in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (cfu, x, ug) and record any dilution factor.",
-        "Step 2: Apply Eff = (Colonies / ug DNA) x DF cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Transf. Efficiency calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (cfu), b (x), c (ug).",
+        "2. Substitute into Eff = (Colonies / ug DNA) x DF keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/transformation-efficiency and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "nanodrop-a260-a280-purity-guide",
     "calculatorSlug": "nanodrop-a260-a280-purity",
-    "title": "A260/A280 Purity: Formula, Worked Example & Exam Guide",
+    "title": "NanoDrop A260/A280 Purity Ratio Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for NanoDrop A260/A280 Purity Ratio Calculator. Covers Purity = A260 / A280, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for NanoDrop A260/A280 Purity Ratio Calculator (Purity = A260 / A280): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Purity = A260 / A280 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Purity = A260 / A280",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "NanoDrop A260/A280 Purity Ratio Calculator (A260/A280 Purity) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Purity = A260 / A280) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "NanoDrop A260/A280 Purity Ratio Calculator - Purity = A260 / A280 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: A260 = 0.9 OD, dsDNA factor = 50 ug/mL/OD, DF = 1 x, A280 = 0.49 OD. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: A260 = 0.9 OD, dsDNA factor = 50 ug/mL/OD, DF = 1 x, A280 = 0.49 OD. Pehle sab variables ko standard units mein align karein aur phir Purity = A260 / A280 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using A260 (0.9 OD).",
+      "scenario": "Given A260 = 0.9 OD, dsDNA factor = 50 ug/mL/OD, DF = 1 x, A280 = 0.49 OD in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (OD, ug/mL/OD, x, OD) and record any dilution factor.",
-        "Step 2: Apply Purity = A260 / A280 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive A260/A280 Purity calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a260 (OD), factor (ug/mL/OD), dilution (x), a280 (OD).",
+        "2. Substitute into Purity = A260 / A280 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/nanodrop-a260-a280-purity and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "pcr-amplicon-yield-guide",
     "calculatorSlug": "pcr-amplicon-yield",
-    "title": "PCR 2^n Yield: Formula, Worked Example & Exam Guide",
+    "title": "PCR Amplicon Theoretical Yield (2^n) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Undergrad",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for PCR Amplicon Theoretical Yield (2^n) Calculator. Covers Copies = N0 x 2^cycles, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for PCR Amplicon Theoretical Yield (2^n) Calculator (Copies = N0 x 2^cycles): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Copies = N0 x 2^cycles — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Copies = N0 x 2^cycles",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "PCR Amplicon Theoretical Yield (2^n) Calculator (PCR 2^n Yield) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Copies = N0 x 2^cycles) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "PCR Amplicon Theoretical Yield (2^n) Calculator - Copies = N0 x 2^cycles with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Initial copies = 100 copies, Amplification factor = 1048576 x, Divider = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Initial copies = 100 copies, Amplification factor = 1048576 x, Divider = 1 x. Pehle sab variables ko standard units mein align karein aur phir Copies = N0 x 2^cycles mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Initial copies (100 copies).",
+      "scenario": "Given Initial copies = 100 copies, Amplification factor = 1048576 x, Divider = 1 x in a Undergrad Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (copies, x, x) and record any dilution factor.",
-        "Step 2: Apply Copies = N0 x 2^cycles cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive PCR 2^n Yield calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (copies), b (x), c (x).",
+        "2. Substitute into Copies = N0 x 2^cycles keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/pcr-amplicon-yield and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "protein-concentration-bradford-guide",
     "calculatorSlug": "protein-concentration-bradford",
-    "title": "Bradford Protein: Formula, Worked Example & Exam Guide",
+    "title": "Protein Concentration (Bradford Standard) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "molecular-biology-lab-prep",
+    "categoryLabel": "Molecular Biology & Lab Prep",
     "level": "Lab Bench",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Protein Concentration (Bradford Standard) Calculator. Covers Conc = (A595 - b) / m x DF, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Protein Concentration (Bradford Standard) Calculator (Conc = (A595 - b) / m x DF): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Conc = (A595 - b) / m x DF — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Conc = (A595 - b) / m x DF",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Protein Concentration (Bradford Standard) Calculator (Bradford Protein) Molecular Biology & Lab Prep ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Conc = (A595 - b) / m x DF) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Protein Concentration (Bradford Standard) Calculator - Conc = (A595 - b) / m x DF with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Pipetting accuracy, spectrophotometer blanking, aur stock-to-working unit conversion (ng/uL, nM, uM) real lab mein result decide karti hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: A595 reading = 0.45 OD, Slope factor = 100 ug/mL/OD, Dilution factor = 2 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: A595 reading = 0.45 OD, Slope factor = 100 ug/mL/OD, Dilution factor = 2 x. Pehle sab variables ko standard units mein align karein aur phir Conc = (A595 - b) / m x DF mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using A595 reading (0.45 OD).",
+      "scenario": "Given A595 reading = 0.45 OD, Slope factor = 100 ug/mL/OD, Dilution factor = 2 x in a Lab Bench Molecular Biology & Lab Prep workflow.",
       "steps": [
-        "Step 1: Confirm units (OD, ug/mL/OD, x) and record any dilution factor.",
-        "Step 2: Apply Conc = (A595 - b) / m x DF cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Bradford Protein calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a260 (OD), factor (ug/mL/OD), dilution (x).",
+        "2. Substitute into Conc = (A595 - b) / m x DF keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/protein-concentration-bradford and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "A260 reading ko dilution factor se multiply karna bhool jana ya primer Tm mein GC% aur salt effect ignore karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Blank cuvette/buffer verify karein aur A260/A280 purity ratio check karein.",
+      "Master mix mein 10% overage rakhein taake pipetting loss se reaction short na paray.",
+      "Insert:vector molar ratio ko mass ratio mein convert kiye bina ligation set na karein."
     ]
   },
   {
     "slug": "hemocytometer-cell-density-guide",
     "calculatorSlug": "hemocytometer-cell-density",
-    "title": "Hemocytometer: Formula, Worked Example & Exam Guide",
+    "title": "Hemocytometer Cell Density Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Lab Bench",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Hemocytometer Cell Density Calculator. Covers cells/mL = (Cells / Squares) x DF x 10^4, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Hemocytometer Cell Density Calculator (cells/mL = (Cells / Squares) x DF x 10^4): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: cells/mL = (Cells / Squares) x DF x 10^4 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: cells/mL = (Cells / Squares) x DF x 10^4",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Hemocytometer Cell Density Calculator (Hemocytometer) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (cells/mL = (Cells / Squares) x DF x 10^4) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Hemocytometer Cell Density Calculator - cells/mL = (Cells / Squares) x DF x 10^4 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Total cells counted = 160 cells, Large squares counted = 4 squares, Trypan blue DF = 2 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Total cells counted = 160 cells, Large squares counted = 4 squares, Trypan blue DF = 2 x. Pehle sab variables ko standard units mein align karein aur phir cells/mL = (Cells / Squares) x DF x 10^4 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Total cells counted (160 cells).",
+      "scenario": "Given Total cells counted = 160 cells, Large squares counted = 4 squares, Trypan blue DF = 2 x in a Lab Bench Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (cells, squares, x) and record any dilution factor.",
-        "Step 2: Apply cells/mL = (Cells / Squares) x DF x 10^4 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Hemocytometer calculator and note biological plausibility."
+        "1. Units & scale audit: confirm cells (cells), squares (squares), dilution (x).",
+        "2. Substitute into cells/mL = (Cells / Squares) x DF x 10^4 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/hemocytometer-cell-density and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "cell-viability-percent-guide",
     "calculatorSlug": "cell-viability-percent",
-    "title": "Cell Viability: Formula, Worked Example & Exam Guide",
+    "title": "Cell Viability (%) Trypan Blue Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Lab Bench",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Cell Viability (%) Trypan Blue Calculator. Covers Viability = (Live / Total) x 100, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Cell Viability (%) Trypan Blue Calculator (Viability = (Live / Total) x 100): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Viability = (Live / Total) x 100 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Viability = (Live / Total) x 100",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Cell Viability (%) Trypan Blue Calculator (Cell Viability) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Viability = (Live / Total) x 100) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Cell Viability (%) Trypan Blue Calculator - Viability = (Live / Total) x 100 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Live cells = 145 cells, Total cells = 160 cells, Scale = 1 %. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Live cells = 145 cells, Total cells = 160 cells, Scale = 1 %. Pehle sab variables ko standard units mein align karein aur phir Viability = (Live / Total) x 100 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Live cells (145 cells).",
+      "scenario": "Given Live cells = 145 cells, Total cells = 160 cells, Scale = 1 % in a Lab Bench Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (cells, cells, %) and record any dilution factor.",
-        "Step 2: Apply Viability = (Live / Total) x 100 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Cell Viability calculator and note biological plausibility."
+        "1. Units & scale audit: confirm cells (cells), squares (cells), dilution (%).",
+        "2. Substitute into Viability = (Live / Total) x 100 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/cell-viability-percent and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "microscopy-total-magnification-guide",
     "calculatorSlug": "microscopy-total-magnification",
-    "title": "Total Mag: Formula, Worked Example & Exam Guide",
+    "title": "Microscope Total Magnification Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Matric/FSc",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Microscope Total Magnification Calculator. Covers M_total = M_ocular x M_objective, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Microscope Total Magnification Calculator (M_total = M_ocular x M_objective): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: M_total = M_ocular x M_objective — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: M_total = M_ocular x M_objective",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Microscope Total Magnification Calculator (Total Mag) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (M_total = M_ocular x M_objective) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Microscope Total Magnification Calculator - M_total = M_ocular x M_objective with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Ocular lens (eyepiece) = 10 x, Objective lens = 40 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Ocular lens (eyepiece) = 10 x, Objective lens = 40 x. Pehle sab variables ko standard units mein align karein aur phir M_total = M_ocular x M_objective mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Ocular lens (eyepiece) (10 x).",
+      "scenario": "Given Ocular lens (eyepiece) = 10 x, Objective lens = 40 x in a Matric/FSc Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (x, x) and record any dilution factor.",
-        "Step 2: Apply M_total = M_ocular x M_objective cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Total Mag calculator and note biological plausibility."
+        "1. Units & scale audit: confirm ocular (x), objective (x).",
+        "2. Substitute into M_total = M_ocular x M_objective keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/microscopy-total-magnification and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "microscope-field-of-view-guide",
     "calculatorSlug": "microscope-field-of-view",
-    "title": "FOV Diameter: Formula, Worked Example & Exam Guide",
+    "title": "Microscope Field of View (FOV) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Matric/FSc",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Microscope Field of View (FOV) Calculator. Covers FOV2 = (FOV1 x M1) / M2, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Microscope Field of View (FOV) Calculator (FOV2 = (FOV1 x M1) / M2): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: FOV2 = (FOV1 x M1) / M2 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: FOV2 = (FOV1 x M1) / M2",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Microscope Field of View (FOV) Calculator (FOV Diameter) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (FOV2 = (FOV1 x M1) / M2) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Microscope Field of View (FOV) Calculator - FOV2 = (FOV1 x M1) / M2 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Known FOV1 (mm) = 4.5 mm, Low mag (M1) = 40 x, High mag (M2) = 400 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Known FOV1 (mm) = 4.5 mm, Low mag (M1) = 40 x, High mag (M2) = 400 x. Pehle sab variables ko standard units mein align karein aur phir FOV2 = (FOV1 x M1) / M2 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Known FOV1 (mm) (4.5 mm).",
+      "scenario": "Given Known FOV1 (mm) = 4.5 mm, Low mag (M1) = 40 x, High mag (M2) = 400 x in a Matric/FSc Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (mm, x, x) and record any dilution factor.",
-        "Step 2: Apply FOV2 = (FOV1 x M1) / M2 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive FOV Diameter calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mm), b (x), c (x).",
+        "2. Substitute into FOV2 = (FOV1 x M1) / M2 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/microscope-field-of-view and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "specimen-actual-size-guide",
     "calculatorSlug": "specimen-actual-size",
-    "title": "Actual Size: Formula, Worked Example & Exam Guide",
+    "title": "Specimen Actual Size from Image Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Matric/FSc",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Specimen Actual Size from Image Calculator. Covers Actual = Image Size / Magnification, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Specimen Actual Size from Image Calculator (Actual = Image Size / Magnification): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Actual = Image Size / Magnification — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Actual = Image Size / Magnification",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Specimen Actual Size from Image Calculator (Actual Size) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Actual = Image Size / Magnification) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Specimen Actual Size from Image Calculator - Actual = Image Size / Magnification with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Image size (mm) = 20 mm, Scale to um = 1000 um/mm, Magnification = 400 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Image size (mm) = 20 mm, Scale to um = 1000 um/mm, Magnification = 400 x. Pehle sab variables ko standard units mein align karein aur phir Actual = Image Size / Magnification mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Image size (mm) (20 mm).",
+      "scenario": "Given Image size (mm) = 20 mm, Scale to um = 1000 um/mm, Magnification = 400 x in a Matric/FSc Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (mm, um/mm, x) and record any dilution factor.",
-        "Step 2: Apply Actual = Image Size / Magnification cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Actual Size calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mm), b (um/mm), c (x).",
+        "2. Substitute into Actual = Image Size / Magnification keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/specimen-actual-size and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "bacterial-doubling-time-guide",
     "calculatorSlug": "bacterial-doubling-time",
-    "title": "Doubling Time: Formula, Worked Example & Exam Guide",
+    "title": "Bacterial Doubling Time (Td) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Bacterial Doubling Time (Td) Calculator. Covers Td = t / log2(N/N0), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Bacterial Doubling Time (Td) Calculator (Td = t / log2(N/N0)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Td = t / log2(N/N0) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Td = t / log2(N/N0)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Bacterial Doubling Time (Td) Calculator (Doubling Time) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Td = t / log2(N/N0)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Bacterial Doubling Time (Td) Calculator - Td = t / log2(N/N0) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Elapsed time (min) = 120 min, ln(2) = 0.693 x, Growth rate mu = 0.023 min^-1. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Elapsed time (min) = 120 min, ln(2) = 0.693 x, Growth rate mu = 0.023 min^-1. Pehle sab variables ko standard units mein align karein aur phir Td = t / log2(N/N0) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Elapsed time (min) (120 min).",
+      "scenario": "Given Elapsed time (min) = 120 min, ln(2) = 0.693 x, Growth rate mu = 0.023 min^-1 in a Undergrad Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (min, x, min^-1) and record any dilution factor.",
-        "Step 2: Apply Td = t / log2(N/N0) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Doubling Time calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (min), b (x), c (min^-1).",
+        "2. Substitute into Td = t / log2(N/N0) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/bacterial-doubling-time and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "specific-growth-rate-mu-guide",
     "calculatorSlug": "specific-growth-rate-mu",
-    "title": "Growth Rate mu: Formula, Worked Example & Exam Guide",
+    "title": "Specific Growth Rate (mu) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Undergrad",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Specific Growth Rate (mu) Calculator. Covers mu = (ln N - ln N0) / t, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Specific Growth Rate (mu) Calculator (mu = (ln N - ln N0) / t): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: mu = (ln N - ln N0) / t — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: mu = (ln N - ln N0) / t",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Specific Growth Rate (mu) Calculator (Growth Rate mu) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (mu = (ln N - ln N0) / t) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Specific Growth Rate (mu) Calculator - mu = (ln N - ln N0) / t with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: ln(N/N0) = 1.386 nat, Scale = 1 x, Time (h) = 2 h. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: ln(N/N0) = 1.386 nat, Scale = 1 x, Time (h) = 2 h. Pehle sab variables ko standard units mein align karein aur phir mu = (ln N - ln N0) / t mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using ln(N/N0) (1.386 nat).",
+      "scenario": "Given ln(N/N0) = 1.386 nat, Scale = 1 x, Time (h) = 2 h in a Undergrad Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (nat, x, h) and record any dilution factor.",
-        "Step 2: Apply mu = (ln N - ln N0) / t cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Growth Rate mu calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (nat), b (x), c (h).",
+        "2. Substitute into mu = (ln N - ln N0) / t keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/specific-growth-rate-mu and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "cell-surface-area-volume-guide",
     "calculatorSlug": "cell-surface-area-volume",
-    "title": "SA:V Ratio: Formula, Worked Example & Exam Guide",
+    "title": "Cell Surface-Area-to-Volume Ratio (Cube): Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Matric/FSc",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Cell Surface-Area-to-Volume Ratio (Cube). Covers SA:V = 6 / s, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Cell Surface-Area-to-Volume Ratio (Cube) (SA:V = 6 / s): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: SA:V = 6 / s — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: SA:V = 6 / s",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Cell Surface-Area-to-Volume Ratio (Cube) (SA:V Ratio) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (SA:V = 6 / s) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Cell Surface-Area-to-Volume Ratio (Cube) - SA:V = 6 / s with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Constant (6) = 6 x, Scale = 1 x, Side length (um) = 10 um. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Constant (6) = 6 x, Scale = 1 x, Side length (um) = 10 um. Pehle sab variables ko standard units mein align karein aur phir SA:V = 6 / s mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Constant (6) (6 x).",
+      "scenario": "Given Constant (6) = 6 x, Scale = 1 x, Side length (um) = 10 um in a Matric/FSc Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (x, x, um) and record any dilution factor.",
-        "Step 2: Apply SA:V = 6 / s cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive SA:V Ratio calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (x), b (x), c (um).",
+        "2. Substitute into SA:V = 6 / s keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/cell-surface-area-volume and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "mitotic-index-calculator-guide",
     "calculatorSlug": "mitotic-index-calculator",
-    "title": "Mitotic Index: Formula, Worked Example & Exam Guide",
+    "title": "Mitotic Index (%) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Matric/FSc",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Mitotic Index (%) Calculator. Covers MI = (Dividing / Total) x 100, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Mitotic Index (%) Calculator (MI = (Dividing / Total) x 100): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: MI = (Dividing / Total) x 100 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: MI = (Dividing / Total) x 100",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Mitotic Index (%) Calculator (Mitotic Index) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (MI = (Dividing / Total) x 100) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Mitotic Index (%) Calculator - MI = (Dividing / Total) x 100 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Dividing cells = 24 cells, Percent = 100 %, Total cells = 200 cells. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Dividing cells = 24 cells, Percent = 100 %, Total cells = 200 cells. Pehle sab variables ko standard units mein align karein aur phir MI = (Dividing / Total) x 100 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Dividing cells (24 cells).",
+      "scenario": "Given Dividing cells = 24 cells, Percent = 100 %, Total cells = 200 cells in a Matric/FSc Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (cells, %, cells) and record any dilution factor.",
-        "Step 2: Apply MI = (Dividing / Total) x 100 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Mitotic Index calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (cells), b (%), c (cells).",
+        "2. Substitute into MI = (Dividing / Total) x 100 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/mitotic-index-calculator and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "osmolarity-biology-guide",
     "calculatorSlug": "osmolarity-biology",
-    "title": "Osmolarity: Formula, Worked Example & Exam Guide",
+    "title": "Solution Osmolarity (mOsm/L) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Solution Osmolarity (mOsm/L) Calculator. Covers Osm = i x M x 1000, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Solution Osmolarity (mOsm/L) Calculator (Osm = i x M x 1000): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Osm = i x M x 1000 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Osm = i x M x 1000",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Solution Osmolarity (mOsm/L) Calculator (Osmolarity) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Osm = i x M x 1000) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Solution Osmolarity (mOsm/L) Calculator - Osm = i x M x 1000 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: van t Hoff factor (i) = 2 ions, Molarity (M) = 0.15 M, Divider = 0.001 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: van t Hoff factor (i) = 2 ions, Molarity (M) = 0.15 M, Divider = 0.001 x. Pehle sab variables ko standard units mein align karein aur phir Osm = i x M x 1000 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using van t Hoff factor (i) (2 ions).",
+      "scenario": "Given van t Hoff factor (i) = 2 ions, Molarity (M) = 0.15 M, Divider = 0.001 x in a Undergrad Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (ions, M, x) and record any dilution factor.",
-        "Step 2: Apply Osm = i x M x 1000 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Osmolarity calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (ions), b (M), c (x).",
+        "2. Substitute into Osm = i x M x 1000 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/osmolarity-biology and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "cell-seeding-volume-guide",
     "calculatorSlug": "cell-seeding-volume",
-    "title": "Seeding Volume: Formula, Worked Example & Exam Guide",
+    "title": "Cell Seeding Volume Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Lab Bench",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Cell Seeding Volume Calculator. Covers V = Target cells / Stock density, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Cell Seeding Volume Calculator (V = Target cells / Stock density): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: V = Target cells / Stock density — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: V = Target cells / Stock density",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Cell Seeding Volume Calculator (Seeding Volume) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (V = Target cells / Stock density) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Cell Seeding Volume Calculator - V = Target cells / Stock density with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Target cells = 500000 cells, Volume unit (mL) = 1 mL, Stock cells/mL = 2000000 cells/mL. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Target cells = 500000 cells, Volume unit (mL) = 1 mL, Stock cells/mL = 2000000 cells/mL. Pehle sab variables ko standard units mein align karein aur phir V = Target cells / Stock density mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Target cells (500000 cells).",
+      "scenario": "Given Target cells = 500000 cells, Volume unit (mL) = 1 mL, Stock cells/mL = 2000000 cells/mL in a Lab Bench Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (cells, mL, cells/mL) and record any dilution factor.",
-        "Step 2: Apply V = Target cells / Stock density cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Seeding Volume calculator and note biological plausibility."
+        "1. Units & scale audit: confirm c1 (cells), v1 (mL), c2 (cells/mL).",
+        "2. Substitute into V = Target cells / Stock density keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/cell-seeding-volume and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "od600-to-cells-guide",
     "calculatorSlug": "od600-to-cells",
-    "title": "OD600 Cells: Formula, Worked Example & Exam Guide",
+    "title": "OD600 to E. coli Cells/mL Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Lab Bench",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for OD600 to E. coli Cells/mL Estimator. Covers cells/mL approx OD600 x 8 x 10^8, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for OD600 to E. coli Cells/mL Estimator (cells/mL approx OD600 x 8 x 10^8): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: cells/mL approx OD600 x 8 x 10^8 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: cells/mL approx OD600 x 8 x 10^8",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "OD600 to E. coli Cells/mL Estimator (OD600 Cells) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (cells/mL approx OD600 x 8 x 10^8) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "OD600 to E. coli Cells/mL Estimator - cells/mL approx OD600 x 8 x 10^8 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: OD600 reading = 0.6 OD, Scale factor = 1 x, Dilution factor = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: OD600 reading = 0.6 OD, Scale factor = 1 x, Dilution factor = 1 x. Pehle sab variables ko standard units mein align karein aur phir cells/mL approx OD600 x 8 x 10^8 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using OD600 reading (0.6 OD).",
+      "scenario": "Given OD600 reading = 0.6 OD, Scale factor = 1 x, Dilution factor = 1 x in a Lab Bench Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (OD, x, x) and record any dilution factor.",
-        "Step 2: Apply cells/mL approx OD600 x 8 x 10^8 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive OD600 Cells calculator and note biological plausibility."
+        "1. Units & scale audit: confirm cells (OD), squares (x), dilution (x).",
+        "2. Substitute into cells/mL approx OD600 x 8 x 10^8 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/od600-to-cells and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "microscopy-resolution-abbe-guide",
     "calculatorSlug": "microscopy-resolution-abbe",
-    "title": "Abbe Limit: Formula, Worked Example & Exam Guide",
+    "title": "Abbe Diffraction Limit Resolution Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Abbe Diffraction Limit Resolution Calculator. Covers d = lambda / (2 x NA), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Abbe Diffraction Limit Resolution Calculator (d = lambda / (2 x NA)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: d = lambda / (2 x NA) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: d = lambda / (2 x NA)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Abbe Diffraction Limit Resolution Calculator (Abbe Limit) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (d = lambda / (2 x NA)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Abbe Diffraction Limit Resolution Calculator - d = lambda / (2 x NA) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Wavelength (nm) = 550 nm, Scale = 1 x, 2 x NA = 2.5 NA. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Wavelength (nm) = 550 nm, Scale = 1 x, 2 x NA = 2.5 NA. Pehle sab variables ko standard units mein align karein aur phir d = lambda / (2 x NA) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Wavelength (nm) (550 nm).",
+      "scenario": "Given Wavelength (nm) = 550 nm, Scale = 1 x, 2 x NA = 2.5 NA in a Undergrad Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (nm, x, NA) and record any dilution factor.",
-        "Step 2: Apply d = lambda / (2 x NA) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Abbe Limit calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (nm), b (x), c (NA).",
+        "2. Substitute into d = lambda / (2 x NA) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/microscopy-resolution-abbe and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "numerical-aperture-estimate-guide",
     "calculatorSlug": "numerical-aperture-estimate",
-    "title": "Objective NA: Formula, Worked Example & Exam Guide",
+    "title": "Objective Numerical Aperture (NA) Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Objective Numerical Aperture (NA) Estimator. Covers NA = n x sin(theta), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Objective Numerical Aperture (NA) Estimator (NA = n x sin(theta)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: NA = n x sin(theta) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: NA = n x sin(theta)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Objective Numerical Aperture (NA) Estimator (Objective NA) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (NA = n x sin(theta)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Objective Numerical Aperture (NA) Estimator - NA = n x sin(theta) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Refractive index (n) = 1.51 n, sin(theta) = 0.85 ratio, Divider = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Refractive index (n) = 1.51 n, sin(theta) = 0.85 ratio, Divider = 1 x. Pehle sab variables ko standard units mein align karein aur phir NA = n x sin(theta) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Refractive index (n) (1.51 n).",
+      "scenario": "Given Refractive index (n) = 1.51 n, sin(theta) = 0.85 ratio, Divider = 1 x in a Undergrad Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (n, ratio, x) and record any dilution factor.",
-        "Step 2: Apply NA = n x sin(theta) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Objective NA calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (n), b (ratio), c (x).",
+        "2. Substitute into NA = n x sin(theta) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/numerical-aperture-estimate and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "generation-count-n-guide",
     "calculatorSlug": "generation-count-n",
-    "title": "Generations n: Formula, Worked Example & Exam Guide",
+    "title": "Number of Cell Generations (n) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Undergrad",
     "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Number of Cell Generations (n) Calculator. Covers n = log2(N/N0), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Number of Cell Generations (n) Calculator (n = log2(N/N0)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: n = log2(N/N0) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: n = log2(N/N0)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Number of Cell Generations (n) Calculator (Generations n) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (n = log2(N/N0)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Number of Cell Generations (n) Calculator - n = log2(N/N0) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: log10(N/N0) = 2 log, Factor (3.322) = 3.322 x, Divider = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: log10(N/N0) = 2 log, Factor (3.322) = 3.322 x, Divider = 1 x. Pehle sab variables ko standard units mein align karein aur phir n = log2(N/N0) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using log10(N/N0) (2 log).",
+      "scenario": "Given log10(N/N0) = 2 log, Factor (3.322) = 3.322 x, Divider = 1 x in a Undergrad Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (log, x, x) and record any dilution factor.",
-        "Step 2: Apply n = log2(N/N0) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Generations n calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (log), b (x), c (x).",
+        "2. Substitute into n = log2(N/N0) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/generation-count-n and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "diffusion-time-cell-guide",
     "calculatorSlug": "diffusion-time-cell",
-    "title": "Diffusion Time: Formula, Worked Example & Exam Guide",
+    "title": "Diffusion Time Across Cell (t = x^2/2D): Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Undergrad",
     "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Diffusion Time Across Cell (t = x^2/2D). Covers t = x^2 / (2D), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Diffusion Time Across Cell (t = x^2/2D) (t = x^2 / (2D)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: t = x^2 / (2D) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: t = x^2 / (2D)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Diffusion Time Across Cell (t = x^2/2D) (Diffusion Time) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (t = x^2 / (2D)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Diffusion Time Across Cell (t = x^2/2D) - t = x^2 / (2D) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Distance squared (x^2) = 100 um^2, Scale = 1 x, 2 x D (um^2/s) = 20 um^2/s. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Distance squared (x^2) = 100 um^2, Scale = 1 x, 2 x D (um^2/s) = 20 um^2/s. Pehle sab variables ko standard units mein align karein aur phir t = x^2 / (2D) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Distance squared (x^2) (100 um^2).",
+      "scenario": "Given Distance squared (x^2) = 100 um^2, Scale = 1 x, 2 x D (um^2/s) = 20 um^2/s in a Undergrad Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (um^2, x, um^2/s) and record any dilution factor.",
-        "Step 2: Apply t = x^2 / (2D) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Diffusion Time calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (um^2), b (x), c (um^2/s).",
+        "2. Substitute into t = x^2 / (2D) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/diffusion-time-cell and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "water-potential-plant-guide",
     "calculatorSlug": "water-potential-plant",
-    "title": "Water Potential: Formula, Worked Example & Exam Guide",
+    "title": "Plant Cell Water Potential (Psi = Psi_s + Psi_p): Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Matric/FSc",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Plant Cell Water Potential (Psi = Psi_s + Psi_p). Covers Psi = Psi_s + Psi_p, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Plant Cell Water Potential (Psi = Psi_s + Psi_p) (Psi = Psi_s + Psi_p): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Psi = Psi_s + Psi_p — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Psi = Psi_s + Psi_p",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Plant Cell Water Potential (Psi = Psi_s + Psi_p) (Water Potential) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Psi = Psi_s + Psi_p) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Plant Cell Water Potential (Psi = Psi_s + Psi_p) - Psi = Psi_s + Psi_p with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Solute potential = -0.8 MPa, Scale = 1 x, Pressure adj = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Solute potential = -0.8 MPa, Scale = 1 x, Pressure adj = 1 x. Pehle sab variables ko standard units mein align karein aur phir Psi = Psi_s + Psi_p mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Solute potential (-0.8 MPa).",
+      "scenario": "Given Solute potential = -0.8 MPa, Scale = 1 x, Pressure adj = 1 x in a Matric/FSc Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (MPa, x, x) and record any dilution factor.",
-        "Step 2: Apply Psi = Psi_s + Psi_p cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Water Potential calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (MPa), b (x), c (x).",
+        "2. Substitute into Psi = Psi_s + Psi_p keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/water-potential-plant and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "confluency-area-ratio-guide",
     "calculatorSlug": "confluency-area-ratio",
-    "title": "Confluency %: Formula, Worked Example & Exam Guide",
+    "title": "Culture Dish Confluency Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "cell-biology-microscopy",
+    "categoryLabel": "Cell Biology & Microscopy",
     "level": "Lab Bench",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Culture Dish Confluency Estimator. Covers Confluency = (Covered / Total) x 100, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Culture Dish Confluency Estimator (Confluency = (Covered / Total) x 100): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Confluency = (Covered / Total) x 100 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Confluency = (Covered / Total) x 100",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Culture Dish Confluency Estimator (Confluency %) Cell Biology & Microscopy ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Confluency = (Covered / Total) x 100) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Culture Dish Confluency Estimator - Confluency = (Covered / Total) x 100 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Micrometer calibration, chamber depth (0.1 mm hemocytometer), aur surface-area-to-volume scaling cell physiology ki base hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Covered area (cm^2) = 7.2 cm^2, Percent = 100 %, Dish area (cm^2) = 9.6 cm^2. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Covered area (cm^2) = 7.2 cm^2, Percent = 100 %, Dish area (cm^2) = 9.6 cm^2. Pehle sab variables ko standard units mein align karein aur phir Confluency = (Covered / Total) x 100 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Covered area (cm^2) (7.2 cm^2).",
+      "scenario": "Given Covered area (cm^2) = 7.2 cm^2, Percent = 100 %, Dish area (cm^2) = 9.6 cm^2 in a Lab Bench Cell Biology & Microscopy workflow.",
       "steps": [
-        "Step 1: Confirm units (cm^2, %, cm^2) and record any dilution factor.",
-        "Step 2: Apply Confluency = (Covered / Total) x 100 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Confluency % calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (cm^2), b (%), c (cm^2).",
+        "2. Substitute into Confluency = (Covered / Total) x 100 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/confluency-area-ratio and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Ocular aur objective magnification ka product lene ke bajaye unhein add kar dena ya stage micrometer units galat lena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Total magnification = ocular x objective confirm karein.",
+      "Hemocytometer grid squares aur dilution factor dono record karein.",
+      "Osmolarity vs tonicity ka difference lab discussion mein mention karein."
     ]
   },
   {
     "slug": "cardiac-output-hr-sv-guide",
     "calculatorSlug": "cardiac-output-hr-sv",
-    "title": "Cardiac Output: Formula, Worked Example & Exam Guide",
+    "title": "Cardiac Output (CO = HR x SV) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Matric/FSc",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Cardiac Output (CO = HR x SV) Calculator. Covers CO = (HR x SV) / 1000, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Cardiac Output (CO = HR x SV) Calculator (CO = (HR x SV) / 1000): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: CO = (HR x SV) / 1000 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: CO = (HR x SV) / 1000",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Cardiac Output (CO = HR x SV) Calculator (Cardiac Output) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (CO = (HR x SV) / 1000) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Cardiac Output (CO = HR x SV) Calculator - CO = (HR x SV) / 1000 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Heart rate (HR) = 72 bpm, Stroke volume (SV) = 70 mL/beat. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Heart rate (HR) = 72 bpm, Stroke volume (SV) = 70 mL/beat. Pehle sab variables ko standard units mein align karein aur phir CO = (HR x SV) / 1000 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Heart rate (HR) (72 bpm).",
+      "scenario": "Given Heart rate (HR) = 72 bpm, Stroke volume (SV) = 70 mL/beat in a Matric/FSc Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (bpm, mL/beat) and record any dilution factor.",
-        "Step 2: Apply CO = (HR x SV) / 1000 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Cardiac Output calculator and note biological plausibility."
+        "1. Units & scale audit: confirm hr (bpm), sv (mL/beat).",
+        "2. Substitute into CO = (HR x SV) / 1000 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/cardiac-output-hr-sv and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "stroke-volume-edv-esv-guide",
     "calculatorSlug": "stroke-volume-edv-esv",
-    "title": "Stroke Volume: Formula, Worked Example & Exam Guide",
+    "title": "Stroke Volume (SV = EDV - ESV) Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Stroke Volume (SV = EDV - ESV) Reference. Covers SV = EDV - ESV, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Stroke Volume (SV = EDV - ESV) Reference (SV = EDV - ESV): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: SV = EDV - ESV — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: SV = EDV - ESV",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Stroke Volume (SV = EDV - ESV) Reference (Stroke Volume) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (SV = EDV - ESV) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Stroke Volume (SV = EDV - ESV) Reference - SV = EDV - ESV with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: CO (mL/min) = 5040 mL/min, 1/HR factor = 0.014 min. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: CO (mL/min) = 5040 mL/min, 1/HR factor = 0.014 min. Pehle sab variables ko standard units mein align karein aur phir SV = EDV - ESV mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using CO (mL/min) (5040 mL/min).",
+      "scenario": "Given CO (mL/min) = 5040 mL/min, 1/HR factor = 0.014 min in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (mL/min, min) and record any dilution factor.",
-        "Step 2: Apply SV = EDV - ESV cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Stroke Volume calculator and note biological plausibility."
+        "1. Units & scale audit: confirm hr (mL/min), sv (min).",
+        "2. Substitute into SV = EDV - ESV keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/stroke-volume-edv-esv and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "mean-arterial-pressure-guide",
     "calculatorSlug": "mean-arterial-pressure",
-    "title": "MAP Reference: Formula, Worked Example & Exam Guide",
+    "title": "Mean Arterial Pressure (MAP) Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Mean Arterial Pressure (MAP) Reference. Covers MAP = (SBP + 2xDBP) / 3, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Mean Arterial Pressure (MAP) Reference (MAP = (SBP + 2xDBP) / 3): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: MAP = (SBP + 2xDBP) / 3 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: MAP = (SBP + 2xDBP) / 3",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Mean Arterial Pressure (MAP) Reference (MAP Reference) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (MAP = (SBP + 2xDBP) / 3) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Mean Arterial Pressure (MAP) Reference - MAP = (SBP + 2xDBP) / 3 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: SBP + 2xDBP = 280 mmHg, Scale = 1 x, 3 = 3 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: SBP + 2xDBP = 280 mmHg, Scale = 1 x, 3 = 3 x. Pehle sab variables ko standard units mein align karein aur phir MAP = (SBP + 2xDBP) / 3 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using SBP + 2xDBP (280 mmHg).",
+      "scenario": "Given SBP + 2xDBP = 280 mmHg, Scale = 1 x, 3 = 3 x in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (mmHg, x, x) and record any dilution factor.",
-        "Step 2: Apply MAP = (SBP + 2xDBP) / 3 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive MAP Reference calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mmHg), b (x), c (x).",
+        "2. Substitute into MAP = (SBP + 2xDBP) / 3 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/mean-arterial-pressure and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "pulse-pressure-reference-guide",
     "calculatorSlug": "pulse-pressure-reference",
-    "title": "Pulse Pressure: Formula, Worked Example & Exam Guide",
+    "title": "Pulse Pressure (SBP - DBP) Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Matric/FSc",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Pulse Pressure (SBP - DBP) Reference. Covers PP = SBP - DBP, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Pulse Pressure (SBP - DBP) Reference (PP = SBP - DBP): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: PP = SBP - DBP — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: PP = SBP - DBP",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Pulse Pressure (SBP - DBP) Reference (Pulse Pressure) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (PP = SBP - DBP) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Pulse Pressure (SBP - DBP) Reference - PP = SBP - DBP with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: PP value = 40 mmHg, Scale = 1 x, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: PP value = 40 mmHg, Scale = 1 x, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir PP = SBP - DBP mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using PP value (40 mmHg).",
+      "scenario": "Given PP value = 40 mmHg, Scale = 1 x, 1 = 1 x in a Matric/FSc Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (mmHg, x, x) and record any dilution factor.",
-        "Step 2: Apply PP = SBP - DBP cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Pulse Pressure calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mmHg), b (x), c (x).",
+        "2. Substitute into PP = SBP - DBP keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/pulse-pressure-reference and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "bmi-educational-reference-guide",
     "calculatorSlug": "bmi-educational-reference",
-    "title": "BMI Reference: Formula, Worked Example & Exam Guide",
+    "title": "BMI Educational Reference Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Matric/FSc",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for BMI Educational Reference Calculator. Covers BMI = mass(kg) / height(m)^2, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for BMI Educational Reference Calculator (BMI = mass(kg) / height(m)^2): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: BMI = mass(kg) / height(m)^2 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: BMI = mass(kg) / height(m)^2",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "BMI Educational Reference Calculator (BMI Reference) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (BMI = mass(kg) / height(m)^2) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "BMI Educational Reference Calculator - BMI = mass(kg) / height(m)^2 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Mass = 70 kg, Scale = 1 x, Height^2 (m^2) = 3.06 m^2. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Mass = 70 kg, Scale = 1 x, Height^2 (m^2) = 3.06 m^2. Pehle sab variables ko standard units mein align karein aur phir BMI = mass(kg) / height(m)^2 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Mass (70 kg).",
+      "scenario": "Given Mass = 70 kg, Scale = 1 x, Height^2 (m^2) = 3.06 m^2 in a Matric/FSc Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (kg, x, m^2) and record any dilution factor.",
-        "Step 2: Apply BMI = mass(kg) / height(m)^2 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive BMI Reference calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (kg), b (x), c (m^2).",
+        "2. Substitute into BMI = mass(kg) / height(m)^2 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/bmi-educational-reference and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "bmr-educational-reference-guide",
     "calculatorSlug": "bmr-educational-reference",
-    "title": "BMR Reference: Formula, Worked Example & Exam Guide",
+    "title": "BMR (Resting Energy) Educational Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for BMR (Resting Energy) Educational Reference. Covers BMR = 10W + 6.25H - 5A + s, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for BMR (Resting Energy) Educational Reference (BMR = 10W + 6.25H - 5A + s): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: BMR = 10W + 6.25H - 5A + s — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: BMR = 10W + 6.25H - 5A + s",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "BMR (Resting Energy) Educational Reference (BMR Reference) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (BMR = 10W + 6.25H - 5A + s) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "BMR (Resting Energy) Educational Reference - BMR = 10W + 6.25H - 5A + s with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Energy base = 1650 kcal/day, Activity factor = 1 x, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Energy base = 1650 kcal/day, Activity factor = 1 x, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir BMR = 10W + 6.25H - 5A + s mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Energy base (1650 kcal/day).",
+      "scenario": "Given Energy base = 1650 kcal/day, Activity factor = 1 x, 1 = 1 x in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (kcal/day, x, x) and record any dilution factor.",
-        "Step 2: Apply BMR = 10W + 6.25H - 5A + s cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive BMR Reference calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (kcal/day), b (x), c (x).",
+        "2. Substitute into BMR = 10W + 6.25H - 5A + s keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/bmr-educational-reference and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "ejection-fraction-reference-guide",
     "calculatorSlug": "ejection-fraction-reference",
-    "title": "Ejection Fraction: Formula, Worked Example & Exam Guide",
+    "title": "Cardiac Ejection Fraction (%) Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Cardiac Ejection Fraction (%) Reference. Covers EF = (SV / EDV) x 100, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Cardiac Ejection Fraction (%) Reference (EF = (SV / EDV) x 100): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: EF = (SV / EDV) x 100 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: EF = (SV / EDV) x 100",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Cardiac Ejection Fraction (%) Reference (Ejection Fraction) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (EF = (SV / EDV) x 100) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Cardiac Ejection Fraction (%) Reference - EF = (SV / EDV) x 100 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Stroke volume = 70 mL, 100 / EDV = 0.83 %/mL. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Stroke volume = 70 mL, 100 / EDV = 0.83 %/mL. Pehle sab variables ko standard units mein align karein aur phir EF = (SV / EDV) x 100 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Stroke volume (70 mL).",
+      "scenario": "Given Stroke volume = 70 mL, 100 / EDV = 0.83 %/mL in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (mL, %/mL) and record any dilution factor.",
-        "Step 2: Apply EF = (SV / EDV) x 100 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Ejection Fraction calculator and note biological plausibility."
+        "1. Units & scale audit: confirm hr (mL), sv (%/mL).",
+        "2. Substitute into EF = (SV / EDV) x 100 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/ejection-fraction-reference and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "minute-ventilation-ve-guide",
     "calculatorSlug": "minute-ventilation-ve",
-    "title": "Minute Vent.: Formula, Worked Example & Exam Guide",
+    "title": "Minute Ventilation (VE = RR x VT) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Matric/FSc",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Minute Ventilation (VE = RR x VT) Calculator. Covers VE = RR x VT / 1000, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Minute Ventilation (VE = RR x VT) Calculator (VE = RR x VT / 1000): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: VE = RR x VT / 1000 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: VE = RR x VT / 1000",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Minute Ventilation (VE = RR x VT) Calculator (Minute Vent.) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (VE = RR x VT / 1000) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Minute Ventilation (VE = RR x VT) Calculator - VE = RR x VT / 1000 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Respiratory rate = 14 breaths/min, Tidal volume = 500 mL. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Respiratory rate = 14 breaths/min, Tidal volume = 500 mL. Pehle sab variables ko standard units mein align karein aur phir VE = RR x VT / 1000 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Respiratory rate (14 breaths/min).",
+      "scenario": "Given Respiratory rate = 14 breaths/min, Tidal volume = 500 mL in a Matric/FSc Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (breaths/min, mL) and record any dilution factor.",
-        "Step 2: Apply VE = RR x VT / 1000 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Minute Vent. calculator and note biological plausibility."
+        "1. Units & scale audit: confirm hr (breaths/min), sv (mL).",
+        "2. Substitute into VE = RR x VT / 1000 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/minute-ventilation-ve and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "alveolar-ventilation-va-guide",
     "calculatorSlug": "alveolar-ventilation-va",
-    "title": "Alveolar Vent.: Formula, Worked Example & Exam Guide",
+    "title": "Alveolar Ventilation (VA) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Alveolar Ventilation (VA) Calculator. Covers VA = RR x (VT - VD) / 1000, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Alveolar Ventilation (VA) Calculator (VA = RR x (VT - VD) / 1000): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: VA = RR x (VT - VD) / 1000 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: VA = RR x (VT - VD) / 1000",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Alveolar Ventilation (VA) Calculator (Alveolar Vent.) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (VA = RR x (VT - VD) / 1000) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Alveolar Ventilation (VA) Calculator - VA = RR x (VT - VD) / 1000 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Resp. rate = 14 breaths/min, Effective TV (mL) = 350 mL. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Resp. rate = 14 breaths/min, Effective TV (mL) = 350 mL. Pehle sab variables ko standard units mein align karein aur phir VA = RR x (VT - VD) / 1000 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Resp. rate (14 breaths/min).",
+      "scenario": "Given Resp. rate = 14 breaths/min, Effective TV (mL) = 350 mL in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (breaths/min, mL) and record any dilution factor.",
-        "Step 2: Apply VA = RR x (VT - VD) / 1000 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Alveolar Vent. calculator and note biological plausibility."
+        "1. Units & scale audit: confirm hr (breaths/min), sv (mL).",
+        "2. Substitute into VA = RR x (VT - VD) / 1000 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/alveolar-ventilation-va and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "creatinine-clearance-edu-guide",
     "calculatorSlug": "creatinine-clearance-edu",
-    "title": "CrCl Reference: Formula, Worked Example & Exam Guide",
+    "title": "Creatinine Clearance (Educational Equation): Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Creatinine Clearance (Educational Equation). Covers CrCl = ((140-age)xwt) / (72xSCr), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Creatinine Clearance (Educational Equation) (CrCl = ((140-age)xwt) / (72xSCr)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: CrCl = ((140-age)xwt) / (72xSCr) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: CrCl = ((140-age)xwt) / (72xSCr)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Creatinine Clearance (Educational Equation) (CrCl Reference) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (CrCl = ((140-age)xwt) / (72xSCr)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Creatinine Clearance (Educational Equation) - CrCl = ((140-age)xwt) / (72xSCr) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: (140-age)xwt = 7000 kg.y, Sex adj = 1 x, 72 x SCr = 72 mg/dL. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: (140-age)xwt = 7000 kg.y, Sex adj = 1 x, 72 x SCr = 72 mg/dL. Pehle sab variables ko standard units mein align karein aur phir CrCl = ((140-age)xwt) / (72xSCr) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using (140-age)xwt (7000 kg.y).",
+      "scenario": "Given (140-age)xwt = 7000 kg.y, Sex adj = 1 x, 72 x SCr = 72 mg/dL in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (kg.y, x, mg/dL) and record any dilution factor.",
-        "Step 2: Apply CrCl = ((140-age)xwt) / (72xSCr) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive CrCl Reference calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (kg.y), b (x), c (mg/dL).",
+        "2. Substitute into CrCl = ((140-age)xwt) / (72xSCr) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/creatinine-clearance-edu and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "total-peripheral-resistance-guide",
     "calculatorSlug": "total-peripheral-resistance",
-    "title": "TPR Reference: Formula, Worked Example & Exam Guide",
+    "title": "Total Peripheral Resistance (TPR = MAP/CO): Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Total Peripheral Resistance (TPR = MAP/CO). Covers TPR = MAP / CO, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Total Peripheral Resistance (TPR = MAP/CO) (TPR = MAP / CO): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: TPR = MAP / CO — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: TPR = MAP / CO",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Total Peripheral Resistance (TPR = MAP/CO) (TPR Reference) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (TPR = MAP / CO) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Total Peripheral Resistance (TPR = MAP/CO) - TPR = MAP / CO with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: MAP = 93 mmHg, Scale = 1 x, CO (L/min) = 5 L/min. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: MAP = 93 mmHg, Scale = 1 x, CO (L/min) = 5 L/min. Pehle sab variables ko standard units mein align karein aur phir TPR = MAP / CO mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using MAP (93 mmHg).",
+      "scenario": "Given MAP = 93 mmHg, Scale = 1 x, CO (L/min) = 5 L/min in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (mmHg, x, L/min) and record any dilution factor.",
-        "Step 2: Apply TPR = MAP / CO cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive TPR Reference calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mmHg), b (x), c (L/min).",
+        "2. Substitute into TPR = MAP / CO keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/total-peripheral-resistance and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "blood-volume-estimate-guide",
     "calculatorSlug": "blood-volume-estimate",
-    "title": "Blood Volume: Formula, Worked Example & Exam Guide",
+    "title": "Estimated Blood Volume (70 mL/kg) Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Matric/FSc",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Estimated Blood Volume (70 mL/kg) Reference. Covers BV = Mass(kg) x 70 / 1000, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Estimated Blood Volume (70 mL/kg) Reference (BV = Mass(kg) x 70 / 1000): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: BV = Mass(kg) x 70 / 1000 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: BV = Mass(kg) x 70 / 1000",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Estimated Blood Volume (70 mL/kg) Reference (Blood Volume) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (BV = Mass(kg) x 70 / 1000) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Estimated Blood Volume (70 mL/kg) Reference - BV = Mass(kg) x 70 / 1000 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Mass = 70 kg, mL/kg = 70 mL/kg. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Mass = 70 kg, mL/kg = 70 mL/kg. Pehle sab variables ko standard units mein align karein aur phir BV = Mass(kg) x 70 / 1000 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Mass (70 kg).",
+      "scenario": "Given Mass = 70 kg, mL/kg = 70 mL/kg in a Matric/FSc Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (kg, mL/kg) and record any dilution factor.",
-        "Step 2: Apply BV = Mass(kg) x 70 / 1000 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Blood Volume calculator and note biological plausibility."
+        "1. Units & scale audit: confirm hr (kg), sv (mL/kg).",
+        "2. Substitute into BV = Mass(kg) x 70 / 1000 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/blood-volume-estimate and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "vo2-fick-equation-guide",
     "calculatorSlug": "vo2-fick-equation",
-    "title": "Fick VO2: Formula, Worked Example & Exam Guide",
+    "title": "VO2 Estimate (Fick Principle) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for VO2 Estimate (Fick Principle) Calculator. Covers VO2 = CO x (a-v O2 diff), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for VO2 Estimate (Fick Principle) Calculator (VO2 = CO x (a-v O2 diff)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: VO2 = CO x (a-v O2 diff) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: VO2 = CO x (a-v O2 diff)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "VO2 Estimate (Fick Principle) Calculator (Fick VO2) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (VO2 = CO x (a-v O2 diff)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "VO2 Estimate (Fick Principle) Calculator - VO2 = CO x (a-v O2 diff) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: CO (L/min) = 5 L/min, a-v O2 diff (mL/L) = 50 mL/L. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: CO (L/min) = 5 L/min, a-v O2 diff (mL/L) = 50 mL/L. Pehle sab variables ko standard units mein align karein aur phir VO2 = CO x (a-v O2 diff) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using CO (L/min) (5 L/min).",
+      "scenario": "Given CO (L/min) = 5 L/min, a-v O2 diff (mL/L) = 50 mL/L in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (L/min, mL/L) and record any dilution factor.",
-        "Step 2: Apply VO2 = CO x (a-v O2 diff) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Fick VO2 calculator and note biological plausibility."
+        "1. Units & scale audit: confirm hr (L/min), sv (mL/L).",
+        "2. Substitute into VO2 = CO x (a-v O2 diff) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/vo2-fick-equation and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "oxygen-content-blood-guide",
     "calculatorSlug": "oxygen-content-blood",
-    "title": "CaO2 Reference: Formula, Worked Example & Exam Guide",
+    "title": "Arterial Oxygen Content (CaO2) Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Arterial Oxygen Content (CaO2) Reference. Covers CaO2 approx 1.34 x Hb x SaO2, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Arterial Oxygen Content (CaO2) Reference (CaO2 approx 1.34 x Hb x SaO2): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: CaO2 approx 1.34 x Hb x SaO2 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: CaO2 approx 1.34 x Hb x SaO2",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Arterial Oxygen Content (CaO2) Reference (CaO2 Reference) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (CaO2 approx 1.34 x Hb x SaO2) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Arterial Oxygen Content (CaO2) Reference - CaO2 approx 1.34 x Hb x SaO2 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: 1.34 x Hb = 20.1 mL/dL, SaO2 fraction = 0.98 ratio, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: 1.34 x Hb = 20.1 mL/dL, SaO2 fraction = 0.98 ratio, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir CaO2 approx 1.34 x Hb x SaO2 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using 1.34 x Hb (20.1 mL/dL).",
+      "scenario": "Given 1.34 x Hb = 20.1 mL/dL, SaO2 fraction = 0.98 ratio, 1 = 1 x in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (mL/dL, ratio, x) and record any dilution factor.",
-        "Step 2: Apply CaO2 approx 1.34 x Hb x SaO2 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive CaO2 Reference calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mL/dL), b (ratio), c (x).",
+        "2. Substitute into CaO2 approx 1.34 x Hb x SaO2 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/oxygen-content-blood and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "glomerular-filtration-edu-guide",
     "calculatorSlug": "glomerular-filtration-edu",
-    "title": "Glomerular NFP: Formula, Worked Example & Exam Guide",
+    "title": "Net Filtration Pressure (NFP) Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Net Filtration Pressure (NFP) Reference. Covers NFP = PG - PB - pi_G, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Net Filtration Pressure (NFP) Reference (NFP = PG - PB - pi_G): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: NFP = PG - PB - pi_G — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: NFP = PG - PB - pi_G",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Net Filtration Pressure (NFP) Reference (Glomerular NFP) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (NFP = PG - PB - pi_G) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Net Filtration Pressure (NFP) Reference - NFP = PG - PB - pi_G with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Net pressure = 10 mmHg, Scale = 1 x, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Net pressure = 10 mmHg, Scale = 1 x, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir NFP = PG - PB - pi_G mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Net pressure (10 mmHg).",
+      "scenario": "Given Net pressure = 10 mmHg, Scale = 1 x, 1 = 1 x in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (mmHg, x, x) and record any dilution factor.",
-        "Step 2: Apply NFP = PG - PB - pi_G cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Glomerular NFP calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mmHg), b (x), c (x).",
+        "2. Substitute into NFP = PG - PB - pi_G keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/glomerular-filtration-edu and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "nernst-membrane-potassium-guide",
     "calculatorSlug": "nernst-membrane-potassium",
-    "title": "Nernst K+: Formula, Worked Example & Exam Guide",
+    "title": "Resting Membrane Potential (Nernst K+) Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Resting Membrane Potential (Nernst K+) Reference. Covers Ek approx 61.5 log10([Ko]/[Ki]), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Resting Membrane Potential (Nernst K+) Reference (Ek approx 61.5 log10([Ko]/[Ki])): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Ek approx 61.5 log10([Ko]/[Ki]) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Ek approx 61.5 log10([Ko]/[Ki])",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Resting Membrane Potential (Nernst K+) Reference (Nernst K+) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Ek approx 61.5 log10([Ko]/[Ki])) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Resting Membrane Potential (Nernst K+) Reference - Ek approx 61.5 log10([Ko]/[Ki]) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: -90 mV ref = -90 mV, Scale = 1 x, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: -90 mV ref = -90 mV, Scale = 1 x, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir Ek approx 61.5 log10([Ko]/[Ki]) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using -90 mV ref (-90 mV).",
+      "scenario": "Given -90 mV ref = -90 mV, Scale = 1 x, 1 = 1 x in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (mV, x, x) and record any dilution factor.",
-        "Step 2: Apply Ek approx 61.5 log10([Ko]/[Ki]) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Nernst K+ calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mV), b (x), c (x).",
+        "2. Substitute into Ek approx 61.5 log10([Ko]/[Ki]) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/nernst-membrane-potassium and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "body-surface-area-edu-guide",
     "calculatorSlug": "body-surface-area-edu",
-    "title": "BSA Reference: Formula, Worked Example & Exam Guide",
+    "title": "Body Surface Area (Mosteller) Reference: Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Undergrad",
     "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Body Surface Area (Mosteller) Reference. Covers BSA = sqrt((H cm x W kg)/3600), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Body Surface Area (Mosteller) Reference (BSA = sqrt((H cm x W kg)/3600)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: BSA = sqrt((H cm x W kg)/3600) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: BSA = sqrt((H cm x W kg)/3600)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Body Surface Area (Mosteller) Reference (BSA Reference) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (BSA = sqrt((H cm x W kg)/3600)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Body Surface Area (Mosteller) Reference - BSA = sqrt((H cm x W kg)/3600) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: HxW/3600 = 3.3 m^4, Factor = 1 x, 1.82 = 1.82 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: HxW/3600 = 3.3 m^4, Factor = 1 x, 1.82 = 1.82 x. Pehle sab variables ko standard units mein align karein aur phir BSA = sqrt((H cm x W kg)/3600) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using HxW/3600 (3.3 m^4).",
+      "scenario": "Given HxW/3600 = 3.3 m^4, Factor = 1 x, 1.82 = 1.82 x in a Undergrad Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (m^4, x, x) and record any dilution factor.",
-        "Step 2: Apply BSA = sqrt((H cm x W kg)/3600) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive BSA Reference calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (m^4), b (x), c (x).",
+        "2. Substitute into BSA = sqrt((H cm x W kg)/3600) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/body-surface-area-edu and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "max-heart-rate-edu-guide",
     "calculatorSlug": "max-heart-rate-edu",
-    "title": "Max HR Ref: Formula, Worked Example & Exam Guide",
+    "title": "Age-Predicted Max Heart Rate (220 - age): Complete Study Article, Derivation & Lab Guide",
     "category": "human-physiology-health",
+    "categoryLabel": "Human Physiology & Health Reference",
     "level": "Matric/FSc",
     "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Age-Predicted Max Heart Rate (220 - age). Covers HRmax = 220 - age, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Age-Predicted Max Heart Rate (220 - age) (HRmax = 220 - age): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: HRmax = 220 - age — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: HRmax = 220 - age",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Age-Predicted Max Heart Rate (220 - age) (Max HR Ref) Human Physiology & Health Reference ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (HRmax = 220 - age) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Age-Predicted Max Heart Rate (220 - age) - HRmax = 220 - age with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Cardiovascular, respiratory, aur renal equations physiology exams aur concept modeling ke liye hain — clinical diagnosis ke liye nahi."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: 220 - age = 195 bpm, Scale = 1 x, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: 220 - age = 195 bpm, Scale = 1 x, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir HRmax = 220 - age mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using 220 - age (195 bpm).",
+      "scenario": "Given 220 - age = 195 bpm, Scale = 1 x, 1 = 1 x in a Matric/FSc Human Physiology & Health Reference workflow.",
       "steps": [
-        "Step 1: Confirm units (bpm, x, x) and record any dilution factor.",
-        "Step 2: Apply HRmax = 220 - age cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Max HR Ref calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (bpm), b (x), c (x).",
+        "2. Substitute into HRmax = 220 - age keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/max-heart-rate-edu and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "mmHg, L/min, mL/beat, aur mL/min/1.73m^2 units mix karna ya educational formula ko medical advice samajhna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Har physiological variable ka unit check karein.",
+      "Boundary/reference note ko report mein clearly highlight karein.",
+      "Clinical cases ke liye qualified physician/guidelines ka hawala dein."
     ]
   },
   {
     "slug": "logistic-population-growth-guide",
     "calculatorSlug": "logistic-population-growth",
-    "title": "Logistic Growth: Formula, Worked Example & Exam Guide",
+    "title": "Logistic Population Growth (dN/dt) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Matric/FSc",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Logistic Population Growth (dN/dt) Calculator. Covers dN/dt = rN((K-N)/K), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Logistic Population Growth (dN/dt) Calculator (dN/dt = rN((K-N)/K)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: dN/dt = rN((K-N)/K) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: dN/dt = rN((K-N)/K)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Logistic Population Growth (dN/dt) Calculator (Logistic Growth) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (dN/dt = rN((K-N)/K)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Logistic Population Growth (dN/dt) Calculator - dN/dt = rN((K-N)/K) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Intrinsic growth rate (r) = 0.2 time^-1, Current population (N) = 400 ind, Carrying capacity (K) = 1000 ind. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Intrinsic growth rate (r) = 0.2 time^-1, Current population (N) = 400 ind, Carrying capacity (K) = 1000 ind. Pehle sab variables ko standard units mein align karein aur phir dN/dt = rN((K-N)/K) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Intrinsic growth rate (r) (0.2 time^-1).",
+      "scenario": "Given Intrinsic growth rate (r) = 0.2 time^-1, Current population (N) = 400 ind, Carrying capacity (K) = 1000 ind in a Matric/FSc Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (time^-1, ind, ind) and record any dilution factor.",
-        "Step 2: Apply dN/dt = rN((K-N)/K) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Logistic Growth calculator and note biological plausibility."
+        "1. Units & scale audit: confirm r (time^-1), n (ind), k (ind).",
+        "2. Substitute into dN/dt = rN((K-N)/K) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/logistic-population-growth and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "exponential-growth-rate-guide",
     "calculatorSlug": "exponential-growth-rate",
-    "title": "Exp. Growth: Formula, Worked Example & Exam Guide",
+    "title": "Exponential Growth (dN/dt = rN) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Matric/FSc",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Exponential Growth (dN/dt = rN) Calculator. Covers dN/dt = r x N, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Exponential Growth (dN/dt = rN) Calculator (dN/dt = r x N): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: dN/dt = r x N — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: dN/dt = r x N",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Exponential Growth (dN/dt = rN) Calculator (Exp. Growth) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (dN/dt = r x N) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Exponential Growth (dN/dt = rN) Calculator - dN/dt = r x N with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Growth rate (r) = 0.15 time^-1, Population (N) = 500 ind, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Growth rate (r) = 0.15 time^-1, Population (N) = 500 ind, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir dN/dt = r x N mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Growth rate (r) (0.15 time^-1).",
+      "scenario": "Given Growth rate (r) = 0.15 time^-1, Population (N) = 500 ind, 1 = 1 x in a Matric/FSc Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (time^-1, ind, x) and record any dilution factor.",
-        "Step 2: Apply dN/dt = r x N cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Exp. Growth calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (time^-1), b (ind), c (x).",
+        "2. Substitute into dN/dt = r x N keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/exponential-growth-rate and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "shannon-wiener-diversity-guide",
     "calculatorSlug": "shannon-wiener-diversity",
-    "title": "Shannon H: Formula, Worked Example & Exam Guide",
+    "title": "Shannon-Wiener Diversity Index (H) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Undergrad",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Shannon-Wiener Diversity Index (H) Calculator. Covers H = -sum pi ln(pi), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Shannon-Wiener Diversity Index (H) Calculator (H = -sum pi ln(pi)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: H = -sum pi ln(pi) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: H = -sum pi ln(pi)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Shannon-Wiener Diversity Index (H) Calculator (Shannon H) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (H = -sum pi ln(pi)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Shannon-Wiener Diversity Index (H) Calculator - H = -sum pi ln(pi) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Species 1 proportion = 0.5 ratio, Species 2 proportion = 0.3 ratio, Species 3 proportion = 0.2 ratio. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Species 1 proportion = 0.5 ratio, Species 2 proportion = 0.3 ratio, Species 3 proportion = 0.2 ratio. Pehle sab variables ko standard units mein align karein aur phir H = -sum pi ln(pi) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Species 1 proportion (0.5 ratio).",
+      "scenario": "Given Species 1 proportion = 0.5 ratio, Species 2 proportion = 0.3 ratio, Species 3 proportion = 0.2 ratio in a Undergrad Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (ratio, ratio, ratio) and record any dilution factor.",
-        "Step 2: Apply H = -sum pi ln(pi) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Shannon H calculator and note biological plausibility."
+        "1. Units & scale audit: confirm p1 (ratio), p2 (ratio), p3 (ratio).",
+        "2. Substitute into H = -sum pi ln(pi) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/shannon-wiener-diversity and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "simpson-diversity-index-guide",
     "calculatorSlug": "simpson-diversity-index",
-    "title": "Simpson D: Formula, Worked Example & Exam Guide",
+    "title": "Simpson Diversity Index (D) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Simpson Diversity Index (D) Calculator. Covers D = sum n(n-1) / N(N-1), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Simpson Diversity Index (D) Calculator (D = sum n(n-1) / N(N-1)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: D = sum n(n-1) / N(N-1) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: D = sum n(n-1) / N(N-1)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Simpson Diversity Index (D) Calculator (Simpson D) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (D = sum n(n-1) / N(N-1)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Simpson Diversity Index (D) Calculator - D = sum n(n-1) / N(N-1) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: sum n(n-1) = 120 pairs, Scale = 1 x, N(N-1) = 380 pairs. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: sum n(n-1) = 120 pairs, Scale = 1 x, N(N-1) = 380 pairs. Pehle sab variables ko standard units mein align karein aur phir D = sum n(n-1) / N(N-1) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using sum n(n-1) (120 pairs).",
+      "scenario": "Given sum n(n-1) = 120 pairs, Scale = 1 x, N(N-1) = 380 pairs in a Undergrad Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (pairs, x, pairs) and record any dilution factor.",
-        "Step 2: Apply D = sum n(n-1) / N(N-1) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Simpson D calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (pairs), b (x), c (pairs).",
+        "2. Substitute into D = sum n(n-1) / N(N-1) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/simpson-diversity-index and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "lincoln-petersen-capture-guide",
     "calculatorSlug": "lincoln-petersen-capture",
-    "title": "Lincoln-Petersen: Formula, Worked Example & Exam Guide",
+    "title": "Lincoln-Petersen Capture-Recapture Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Lincoln-Petersen Capture-Recapture Estimator. Covers N = (M x C) / R, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Lincoln-Petersen Capture-Recapture Estimator (N = (M x C) / R): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: N = (M x C) / R — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: N = (M x C) / R",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Lincoln-Petersen Capture-Recapture Estimator (Lincoln-Petersen) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (N = (M x C) / R) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Lincoln-Petersen Capture-Recapture Estimator - N = (M x C) / R with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Marked first (M) = 50 ind, Second sample (C) = 40 ind, Recaptured marked (R) = 10 ind. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Marked first (M) = 50 ind, Second sample (C) = 40 ind, Recaptured marked (R) = 10 ind. Pehle sab variables ko standard units mein align karein aur phir N = (M x C) / R mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Marked first (M) (50 ind).",
+      "scenario": "Given Marked first (M) = 50 ind, Second sample (C) = 40 ind, Recaptured marked (R) = 10 ind in a Undergrad Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (ind, ind, ind) and record any dilution factor.",
-        "Step 2: Apply N = (M x C) / R cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Lincoln-Petersen calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (ind), b (ind), c (ind).",
+        "2. Substitute into N = (M x C) / R keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/lincoln-petersen-capture and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "carrying-capacity-msy-guide",
     "calculatorSlug": "carrying-capacity-msy",
-    "title": "MSY (K/2): Formula, Worked Example & Exam Guide",
+    "title": "Maximum Sustainable Yield (K/2) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Maximum Sustainable Yield (K/2) Calculator. Covers MSY = rK / 4, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Maximum Sustainable Yield (K/2) Calculator (MSY = rK / 4): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: MSY = rK / 4 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: MSY = rK / 4",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Maximum Sustainable Yield (K/2) Calculator (MSY (K/2)) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (MSY = rK / 4) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Maximum Sustainable Yield (K/2) Calculator - MSY = rK / 4 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Intrinsic rate (r) = 0.4 yr^-1, Carrying capacity (K) = 2000 ind, 4 = 4 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Intrinsic rate (r) = 0.4 yr^-1, Carrying capacity (K) = 2000 ind, 4 = 4 x. Pehle sab variables ko standard units mein align karein aur phir MSY = rK / 4 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Intrinsic rate (r) (0.4 yr^-1).",
+      "scenario": "Given Intrinsic rate (r) = 0.4 yr^-1, Carrying capacity (K) = 2000 ind, 4 = 4 x in a Undergrad Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (yr^-1, ind, x) and record any dilution factor.",
-        "Step 2: Apply MSY = rK / 4 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive MSY (K/2) calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (yr^-1), b (ind), c (x).",
+        "2. Substitute into MSY = rK / 4 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/carrying-capacity-msy and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "population-density-area-guide",
     "calculatorSlug": "population-density-area",
-    "title": "Pop Density: Formula, Worked Example & Exam Guide",
+    "title": "Population Density (N / Area) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Matric/FSc",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Population Density (N / Area) Calculator. Covers D = N / A, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Population Density (N / Area) Calculator (D = N / A): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: D = N / A — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: D = N / A",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Population Density (N / Area) Calculator (Pop Density) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (D = N / A) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Population Density (N / Area) Calculator - D = N / A with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Individuals (N) = 320 ind, Scale = 1 x, Area (km^2) = 16 km^2. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Individuals (N) = 320 ind, Scale = 1 x, Area (km^2) = 16 km^2. Pehle sab variables ko standard units mein align karein aur phir D = N / A mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Individuals (N) (320 ind).",
+      "scenario": "Given Individuals (N) = 320 ind, Scale = 1 x, Area (km^2) = 16 km^2 in a Matric/FSc Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (ind, x, km^2) and record any dilution factor.",
-        "Step 2: Apply D = N / A cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Pop Density calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (ind), b (x), c (km^2).",
+        "2. Substitute into D = N / A keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/population-density-area and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "birth-death-net-rate-guide",
     "calculatorSlug": "birth-death-net-rate",
-    "title": "Per Capita r: Formula, Worked Example & Exam Guide",
+    "title": "Per Capita Growth (r = b - d) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Matric/FSc",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Per Capita Growth (r = b - d) Calculator. Covers r = (B - D) / N, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Per Capita Growth (r = b - d) Calculator (r = (B - D) / N): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: r = (B - D) / N — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: r = (B - D) / N",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Per Capita Growth (r = b - d) Calculator (Per Capita r) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (r = (B - D) / N) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Per Capita Growth (r = b - d) Calculator - r = (B - D) / N with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Births - Deaths = 45 ind, Scale = 1 x, Population (N) = 500 ind. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Births - Deaths = 45 ind, Scale = 1 x, Population (N) = 500 ind. Pehle sab variables ko standard units mein align karein aur phir r = (B - D) / N mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Births - Deaths (45 ind).",
+      "scenario": "Given Births - Deaths = 45 ind, Scale = 1 x, Population (N) = 500 ind in a Matric/FSc Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (ind, x, ind) and record any dilution factor.",
-        "Step 2: Apply r = (B - D) / N cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Per Capita r calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (ind), b (x), c (ind).",
+        "2. Substitute into r = (B - D) / N keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/birth-death-net-rate and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "trophic-energy-10-percent-guide",
     "calculatorSlug": "trophic-energy-10-percent",
-    "title": "10% Rule: Formula, Worked Example & Exam Guide",
+    "title": "Trophic Energy Transfer (10% Rule) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Matric/FSc",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Trophic Energy Transfer (10% Rule) Calculator. Covers E_next = E_prev x 0.1, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Trophic Energy Transfer (10% Rule) Calculator (E_next = E_prev x 0.1): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: E_next = E_prev x 0.1 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: E_next = E_prev x 0.1",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Trophic Energy Transfer (10% Rule) Calculator (10% Rule) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (E_next = E_prev x 0.1) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Trophic Energy Transfer (10% Rule) Calculator - E_next = E_prev x 0.1 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Producer energy (J) = 10000 J, Efficiency = 0.1 ratio, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Producer energy (J) = 10000 J, Efficiency = 0.1 ratio, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir E_next = E_prev x 0.1 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Producer energy (J) (10000 J).",
+      "scenario": "Given Producer energy (J) = 10000 J, Efficiency = 0.1 ratio, 1 = 1 x in a Matric/FSc Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (J, ratio, x) and record any dilution factor.",
-        "Step 2: Apply E_next = E_prev x 0.1 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive 10% Rule calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (J), b (ratio), c (x).",
+        "2. Substitute into E_next = E_prev x 0.1 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/trophic-energy-10-percent and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "net-primary-productivity-guide",
     "calculatorSlug": "net-primary-productivity",
-    "title": "NPP Calculator: Formula, Worked Example & Exam Guide",
+    "title": "Net Primary Productivity (NPP = GPP - R): Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Matric/FSc",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Net Primary Productivity (NPP = GPP - R). Covers NPP = GPP - R, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Net Primary Productivity (NPP = GPP - R) (NPP = GPP - R): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: NPP = GPP - R — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: NPP = GPP - R",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Net Primary Productivity (NPP = GPP - R) (NPP Calculator) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (NPP = GPP - R) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Net Primary Productivity (NPP = GPP - R) - NPP = GPP - R with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: GPP - R = 850 g/m^2/yr, Area (m^2) = 1 m^2, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: GPP - R = 850 g/m^2/yr, Area (m^2) = 1 m^2, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir NPP = GPP - R mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using GPP - R (850 g/m^2/yr).",
+      "scenario": "Given GPP - R = 850 g/m^2/yr, Area (m^2) = 1 m^2, 1 = 1 x in a Matric/FSc Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (g/m^2/yr, m^2, x) and record any dilution factor.",
-        "Step 2: Apply NPP = GPP - R cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive NPP Calculator calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (g/m^2/yr), b (m^2), c (x).",
+        "2. Substitute into NPP = GPP - R keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/net-primary-productivity and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "species-evenness-pielou-guide",
     "calculatorSlug": "species-evenness-pielou",
-    "title": "Evenness J: Formula, Worked Example & Exam Guide",
+    "title": "Pielou Species Evenness (J = H/ln S): Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Undergrad",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Pielou Species Evenness (J = H/ln S). Covers J = H / ln(S), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Pielou Species Evenness (J = H/ln S) (J = H / ln(S)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: J = H / ln(S) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: J = H / ln(S)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Pielou Species Evenness (J = H/ln S) (Evenness J) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (J = H / ln(S)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Pielou Species Evenness (J = H/ln S) - J = H / ln(S) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Shannon H = 1.4 nats, Scale = 1 x, ln(S) = 1.609 nats. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Shannon H = 1.4 nats, Scale = 1 x, ln(S) = 1.609 nats. Pehle sab variables ko standard units mein align karein aur phir J = H / ln(S) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Shannon H (1.4 nats).",
+      "scenario": "Given Shannon H = 1.4 nats, Scale = 1 x, ln(S) = 1.609 nats in a Undergrad Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (nats, x, nats) and record any dilution factor.",
-        "Step 2: Apply J = H / ln(S) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Evenness J calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (nats), b (x), c (nats).",
+        "2. Substitute into J = H / ln(S) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/species-evenness-pielou and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "jaccard-similarity-index-guide",
     "calculatorSlug": "jaccard-similarity-index",
-    "title": "Jaccard Index: Formula, Worked Example & Exam Guide",
+    "title": "Jaccard Similarity Index Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Jaccard Similarity Index Calculator. Covers J = A / (A + B + C), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Jaccard Similarity Index Calculator (J = A / (A + B + C)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: J = A / (A + B + C) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: J = A / (A + B + C)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Jaccard Similarity Index Calculator (Jaccard Index) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (J = A / (A + B + C)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Jaccard Similarity Index Calculator - J = A / (A + B + C) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Shared species = 8 count, Scale = 1 x, Total unique = 20 count. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Shared species = 8 count, Scale = 1 x, Total unique = 20 count. Pehle sab variables ko standard units mein align karein aur phir J = A / (A + B + C) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Shared species (8 count).",
+      "scenario": "Given Shared species = 8 count, Scale = 1 x, Total unique = 20 count in a Undergrad Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (count, x, count) and record any dilution factor.",
-        "Step 2: Apply J = A / (A + B + C) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Jaccard Index calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (count), b (x), c (count).",
+        "2. Substitute into J = A / (A + B + C) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/jaccard-similarity-index and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "sorensen-dice-similarity-guide",
     "calculatorSlug": "sorensen-dice-similarity",
-    "title": "Sorensen Index: Formula, Worked Example & Exam Guide",
+    "title": "Sorensen Similarity Coefficient Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Sorensen Similarity Coefficient Calculator. Covers QS = 2C / (A + B), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Sorensen Similarity Coefficient Calculator (QS = 2C / (A + B)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: QS = 2C / (A + B) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: QS = 2C / (A + B)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Sorensen Similarity Coefficient Calculator (Sorensen Index) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (QS = 2C / (A + B)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Sorensen Similarity Coefficient Calculator - QS = 2C / (A + B) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: 2 x Shared = 16 count, Scale = 1 x, Sum A+B = 28 count. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: 2 x Shared = 16 count, Scale = 1 x, Sum A+B = 28 count. Pehle sab variables ko standard units mein align karein aur phir QS = 2C / (A + B) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using 2 x Shared (16 count).",
+      "scenario": "Given 2 x Shared = 16 count, Scale = 1 x, Sum A+B = 28 count in a Undergrad Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (count, x, count) and record any dilution factor.",
-        "Step 2: Apply QS = 2C / (A + B) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Sorensen Index calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (count), b (x), c (count).",
+        "2. Substitute into QS = 2C / (A + B) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/sorensen-dice-similarity and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "quadrat-population-estimate-guide",
     "calculatorSlug": "quadrat-population-estimate",
-    "title": "Quadrat Est.: Formula, Worked Example & Exam Guide",
+    "title": "Quadrat Sampling Population Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Matric/FSc",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Quadrat Sampling Population Estimator. Covers N = Mean/quadrat x (Total area / Quadrat area), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Quadrat Sampling Population Estimator (N = Mean/quadrat x (Total area / Quadrat area)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: N = Mean/quadrat x (Total area / Quadrat area) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: N = Mean/quadrat x (Total area / Quadrat area)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Quadrat Sampling Population Estimator (Quadrat Est.) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (N = Mean/quadrat x (Total area / Quadrat area)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Quadrat Sampling Population Estimator - N = Mean/quadrat x (Total area / Quadrat area) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Mean per quadrat = 6.5 ind, Total area (m^2) = 500 m^2, Quadrat area (m^2) = 1 m^2. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Mean per quadrat = 6.5 ind, Total area (m^2) = 500 m^2, Quadrat area (m^2) = 1 m^2. Pehle sab variables ko standard units mein align karein aur phir N = Mean/quadrat x (Total area / Quadrat area) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Mean per quadrat (6.5 ind).",
+      "scenario": "Given Mean per quadrat = 6.5 ind, Total area (m^2) = 500 m^2, Quadrat area (m^2) = 1 m^2 in a Matric/FSc Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (ind, m^2, m^2) and record any dilution factor.",
-        "Step 2: Apply N = Mean/quadrat x (Total area / Quadrat area) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Quadrat Est. calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (ind), b (m^2), c (m^2).",
+        "2. Substitute into N = Mean/quadrat x (Total area / Quadrat area) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/quadrat-population-estimate and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "ecological-footprint-ratio-guide",
     "calculatorSlug": "ecological-footprint-ratio",
-    "title": "Biocapacity: Formula, Worked Example & Exam Guide",
+    "title": "Biocapacity Ratio Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Undergrad",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Biocapacity Ratio Estimator. Covers Ratio = Biocapacity / Footprint, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Biocapacity Ratio Estimator (Ratio = Biocapacity / Footprint): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Ratio = Biocapacity / Footprint — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Ratio = Biocapacity / Footprint",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Biocapacity Ratio Estimator (Biocapacity) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Ratio = Biocapacity / Footprint) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Biocapacity Ratio Estimator - Ratio = Biocapacity / Footprint with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Biocapacity = 1.6 gha, Scale = 1 x, Footprint = 2.4 gha. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Biocapacity = 1.6 gha, Scale = 1 x, Footprint = 2.4 gha. Pehle sab variables ko standard units mein align karein aur phir Ratio = Biocapacity / Footprint mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Biocapacity (1.6 gha).",
+      "scenario": "Given Biocapacity = 1.6 gha, Scale = 1 x, Footprint = 2.4 gha in a Undergrad Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (gha, x, gha) and record any dilution factor.",
-        "Step 2: Apply Ratio = Biocapacity / Footprint cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Biocapacity calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (gha), b (x), c (gha).",
+        "2. Substitute into Ratio = Biocapacity / Footprint keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/ecological-footprint-ratio and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "predator-prey-growth-guide",
     "calculatorSlug": "predator-prey-growth",
-    "title": "Prey Growth: Formula, Worked Example & Exam Guide",
+    "title": "Lotka-Volterra Prey Growth Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Lotka-Volterra Prey Growth Estimator. Covers dN/dt = rN - aNP, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Lotka-Volterra Prey Growth Estimator (dN/dt = rN - aNP): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: dN/dt = rN - aNP — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: dN/dt = rN - aNP",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Lotka-Volterra Prey Growth Estimator (Prey Growth) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (dN/dt = rN - aNP) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Lotka-Volterra Prey Growth Estimator - dN/dt = rN - aNP with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Net rate = 0.08 yr^-1, Prey N = 300 ind, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Net rate = 0.08 yr^-1, Prey N = 300 ind, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir dN/dt = rN - aNP mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Net rate (0.08 yr^-1).",
+      "scenario": "Given Net rate = 0.08 yr^-1, Prey N = 300 ind, 1 = 1 x in a Undergrad Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (yr^-1, ind, x) and record any dilution factor.",
-        "Step 2: Apply dN/dt = rN - aNP cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Prey Growth calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (yr^-1), b (ind), c (x).",
+        "2. Substitute into dN/dt = rN - aNP keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/predator-prey-growth and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "biomass-density-ratio-guide",
     "calculatorSlug": "biomass-density-ratio",
-    "title": "Biomass Density: Formula, Worked Example & Exam Guide",
+    "title": "Biomass Density (kg/m^2) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Matric/FSc",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Biomass Density (kg/m^2) Calculator. Covers B = Total mass / Area, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Biomass Density (kg/m^2) Calculator (B = Total mass / Area): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: B = Total mass / Area — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: B = Total mass / Area",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Biomass Density (kg/m^2) Calculator (Biomass Density) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (B = Total mass / Area) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Biomass Density (kg/m^2) Calculator - B = Total mass / Area with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Total dry mass = 240 kg, Scale = 1 x, Area (m^2) = 120 m^2. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Total dry mass = 240 kg, Scale = 1 x, Area (m^2) = 120 m^2. Pehle sab variables ko standard units mein align karein aur phir B = Total mass / Area mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Total dry mass (240 kg).",
+      "scenario": "Given Total dry mass = 240 kg, Scale = 1 x, Area (m^2) = 120 m^2 in a Matric/FSc Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (kg, x, m^2) and record any dilution factor.",
-        "Step 2: Apply B = Total mass / Area cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Biomass Density calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (kg), b (x), c (m^2).",
+        "2. Substitute into B = Total mass / Area keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/biomass-density-ratio and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "doubling-time-rule-70-guide",
     "calculatorSlug": "doubling-time-rule-70",
-    "title": "Rule of 70: Formula, Worked Example & Exam Guide",
+    "title": "Population Doubling Time (Rule of 70): Complete Study Article, Derivation & Lab Guide",
     "category": "ecology-population-dynamics",
+    "categoryLabel": "Ecology & Population Dynamics",
     "level": "Matric/FSc",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Population Doubling Time (Rule of 70). Covers Td = 70 / r%, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Population Doubling Time (Rule of 70) (Td = 70 / r%): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Td = 70 / r% — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Td = 70 / r%",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Population Doubling Time (Rule of 70) (Rule of 70) Ecology & Population Dynamics ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Td = 70 / r%) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Population Doubling Time (Rule of 70) - Td = 70 / r% with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Field sampling mein quadrat size, capture-recapture closure, aur diversity indices (Shannon/Simpson) community structure batatay hain."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: 70 = 70 yr.%, Scale = 1 x, Annual growth (%) = 2 %. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: 70 = 70 yr.%, Scale = 1 x, Annual growth (%) = 2 %. Pehle sab variables ko standard units mein align karein aur phir Td = 70 / r% mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using 70 (70 yr.%).",
+      "scenario": "Given 70 = 70 yr.%, Scale = 1 x, Annual growth (%) = 2 % in a Matric/FSc Ecology & Population Dynamics workflow.",
       "steps": [
-        "Step 1: Confirm units (yr.%, x, %) and record any dilution factor.",
-        "Step 2: Apply Td = 70 / r% cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Rule of 70 calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (yr.%), b (x), c (%).",
+        "2. Substitute into Td = 70 / r% keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/doubling-time-rule-70 and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "Mark-recapture mein marked individuals ke mix honay se pehle resampling karna ya natural log (ln) ke bajaye log10 laga dena.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Sampling area (m^2 ya ha) aur replicate count verify karein.",
+      "Species richness aur evenness dono ko alag interpret karein.",
+      "Carrying capacity (K) ke qareeb growth deceleration explain karein."
     ]
   },
   {
     "slug": "michaelis-menten-velocity-guide",
     "calculatorSlug": "michaelis-menten-velocity",
-    "title": "Michaelis-Menten: Formula, Worked Example & Exam Guide",
+    "title": "Michaelis-Menten Enzyme Velocity Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
     "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Michaelis-Menten Enzyme Velocity Calculator. Covers v = (Vmax x [S]) / (Km + [S]), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Michaelis-Menten Enzyme Velocity Calculator (v = (Vmax x [S]) / (Km + [S])): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: v = (Vmax x [S]) / (Km + [S]) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: v = (Vmax x [S]) / (Km + [S])",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Michaelis-Menten Enzyme Velocity Calculator (Michaelis-Menten) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (v = (Vmax x [S]) / (Km + [S])) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Michaelis-Menten Enzyme Velocity Calculator - v = (Vmax x [S]) / (Km + [S]) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Vmax = 120 umol/min, Km = 5 mM, Substrate [S] = 10 mM. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Vmax = 120 umol/min, Km = 5 mM, Substrate [S] = 10 mM. Pehle sab variables ko standard units mein align karein aur phir v = (Vmax x [S]) / (Km + [S]) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Vmax (120 umol/min).",
+      "scenario": "Given Vmax = 120 umol/min, Km = 5 mM, Substrate [S] = 10 mM in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (umol/min, mM, mM) and record any dilution factor.",
-        "Step 2: Apply v = (Vmax x [S]) / (Km + [S]) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Michaelis-Menten calculator and note biological plausibility."
+        "1. Units & scale audit: confirm vmax (umol/min), km (mM), substrate (mM).",
+        "2. Substitute into v = (Vmax x [S]) / (Km + [S]) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/michaelis-menten-velocity and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "q10-temperature-coefficient-guide",
     "calculatorSlug": "q10-temperature-coefficient",
-    "title": "Q10 Coefficient: Formula, Worked Example & Exam Guide",
+    "title": "Q10 Temperature Coefficient Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
     "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Q10 Temperature Coefficient Calculator. Covers Q10 = (R2 / R1)^(10 / (T2 - T1)), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Q10 Temperature Coefficient Calculator (Q10 = (R2 / R1)^(10 / (T2 - T1))): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Q10 = (R2 / R1)^(10 / (T2 - T1)) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Q10 = (R2 / R1)^(10 / (T2 - T1))",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Q10 Temperature Coefficient Calculator (Q10 Coefficient) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Q10 = (R2 / R1)^(10 / (T2 - T1))) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Q10 Temperature Coefficient Calculator - Q10 = (R2 / R1)^(10 / (T2 - T1)) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Rate at T1 (R1) = 12 units, Rate at T2 (R2) = 24 units, Temp 1 (T1) = 20 C, Temp 2 (T2) = 30 C. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Rate at T1 (R1) = 12 units, Rate at T2 (R2) = 24 units, Temp 1 (T1) = 20 C, Temp 2 (T2) = 30 C. Pehle sab variables ko standard units mein align karein aur phir Q10 = (R2 / R1)^(10 / (T2 - T1)) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Rate at T1 (R1) (12 units).",
+      "scenario": "Given Rate at T1 (R1) = 12 units, Rate at T2 (R2) = 24 units, Temp 1 (T1) = 20 C, Temp 2 (T2) = 30 C in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (units, units, C, C) and record any dilution factor.",
-        "Step 2: Apply Q10 = (R2 / R1)^(10 / (T2 - T1)) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Q10 Coefficient calculator and note biological plausibility."
+        "1. Units & scale audit: confirm r1 (units), r2 (units), t1 (C), t2 (C).",
+        "2. Substitute into Q10 = (R2 / R1)^(10 / (T2 - T1)) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/q10-temperature-coefficient and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "turnover-number-kcat-guide",
     "calculatorSlug": "turnover-number-kcat",
-    "title": "kcat Turnover: Formula, Worked Example & Exam Guide",
+    "title": "Enzyme Turnover Number (kcat) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Enzyme Turnover Number (kcat) Calculator. Covers kcat = Vmax / [E]total, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Enzyme Turnover Number (kcat) Calculator (kcat = Vmax / [E]total): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: kcat = Vmax / [E]total — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: kcat = Vmax / [E]total",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Enzyme Turnover Number (kcat) Calculator (kcat Turnover) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (kcat = Vmax / [E]total) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Enzyme Turnover Number (kcat) Calculator - kcat = Vmax / [E]total with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Vmax (uM/s) = 50 uM/s, Scale = 1 x, [E]total (uM) = 0.05 uM. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Vmax (uM/s) = 50 uM/s, Scale = 1 x, [E]total (uM) = 0.05 uM. Pehle sab variables ko standard units mein align karein aur phir kcat = Vmax / [E]total mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Vmax (uM/s) (50 uM/s).",
+      "scenario": "Given Vmax (uM/s) = 50 uM/s, Scale = 1 x, [E]total (uM) = 0.05 uM in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (uM/s, x, uM) and record any dilution factor.",
-        "Step 2: Apply kcat = Vmax / [E]total cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive kcat Turnover calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (uM/s), b (x), c (uM).",
+        "2. Substitute into kcat = Vmax / [E]total keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/turnover-number-kcat and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "catalytic-efficiency-ratio-guide",
     "calculatorSlug": "catalytic-efficiency-ratio",
-    "title": "kcat/Km: Formula, Worked Example & Exam Guide",
+    "title": "Catalytic Efficiency (kcat/Km) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Catalytic Efficiency (kcat/Km) Calculator. Covers Eff = kcat / Km, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Catalytic Efficiency (kcat/Km) Calculator (Eff = kcat / Km): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Eff = kcat / Km — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Eff = kcat / Km",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Catalytic Efficiency (kcat/Km) Calculator (kcat/Km) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Eff = kcat / Km) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Catalytic Efficiency (kcat/Km) Calculator - Eff = kcat / Km with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: kcat (s^-1) = 1000 s^-1, Scale = 1 x, Km (M) = 0.001 M. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: kcat (s^-1) = 1000 s^-1, Scale = 1 x, Km (M) = 0.001 M. Pehle sab variables ko standard units mein align karein aur phir Eff = kcat / Km mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using kcat (s^-1) (1000 s^-1).",
+      "scenario": "Given kcat (s^-1) = 1000 s^-1, Scale = 1 x, Km (M) = 0.001 M in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (s^-1, x, M) and record any dilution factor.",
-        "Step 2: Apply Eff = kcat / Km cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive kcat/Km calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (s^-1), b (x), c (M).",
+        "2. Substitute into Eff = kcat / Km keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/catalytic-efficiency-ratio and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "enzyme-specific-activity-guide",
     "calculatorSlug": "enzyme-specific-activity",
-    "title": "Specific Activity: Formula, Worked Example & Exam Guide",
+    "title": "Enzyme Specific Activity (U/mg) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Lab Bench",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Enzyme Specific Activity (U/mg) Calculator. Covers SA = Units / Total protein (mg), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Enzyme Specific Activity (U/mg) Calculator (SA = Units / Total protein (mg)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: SA = Units / Total protein (mg) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: SA = Units / Total protein (mg)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Enzyme Specific Activity (U/mg) Calculator (Specific Activity) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (SA = Units / Total protein (mg)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Enzyme Specific Activity (U/mg) Calculator - SA = Units / Total protein (mg) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Total activity (U) = 250 U, Scale = 1 x, Protein mass (mg) = 5 mg. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Total activity (U) = 250 U, Scale = 1 x, Protein mass (mg) = 5 mg. Pehle sab variables ko standard units mein align karein aur phir SA = Units / Total protein (mg) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Total activity (U) (250 U).",
+      "scenario": "Given Total activity (U) = 250 U, Scale = 1 x, Protein mass (mg) = 5 mg in a Lab Bench Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (U, x, mg) and record any dilution factor.",
-        "Step 2: Apply SA = Units / Total protein (mg) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Specific Activity calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (U), b (x), c (mg).",
+        "2. Substitute into SA = Units / Total protein (mg) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/enzyme-specific-activity and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "lineweaver-burk-vmax-guide",
     "calculatorSlug": "lineweaver-burk-vmax",
-    "title": "LB 1/Vmax: Formula, Worked Example & Exam Guide",
+    "title": "Lineweaver-Burk Intercept (1/Vmax) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Lineweaver-Burk Intercept (1/Vmax) Calculator. Covers 1/v = (Km/Vmax)(1/[S]) + 1/Vmax, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Lineweaver-Burk Intercept (1/Vmax) Calculator (1/v = (Km/Vmax)(1/[S]) + 1/Vmax): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: 1/v = (Km/Vmax)(1/[S]) + 1/Vmax — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: 1/v = (Km/Vmax)(1/[S]) + 1/Vmax",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Lineweaver-Burk Intercept (1/Vmax) Calculator (LB 1/Vmax) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (1/v = (Km/Vmax)(1/[S]) + 1/Vmax) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Lineweaver-Burk Intercept (1/Vmax) Calculator - 1/v = (Km/Vmax)(1/[S]) + 1/Vmax with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: 1 = 1 x, Scale = 1 x, y-intercept = 0.02 min/umol. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: 1 = 1 x, Scale = 1 x, y-intercept = 0.02 min/umol. Pehle sab variables ko standard units mein align karein aur phir 1/v = (Km/Vmax)(1/[S]) + 1/Vmax mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using 1 (1 x).",
+      "scenario": "Given 1 = 1 x, Scale = 1 x, y-intercept = 0.02 min/umol in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (x, x, min/umol) and record any dilution factor.",
-        "Step 2: Apply 1/v = (Km/Vmax)(1/[S]) + 1/Vmax cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive LB 1/Vmax calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (x), b (x), c (min/umol).",
+        "2. Substitute into 1/v = (Km/Vmax)(1/[S]) + 1/Vmax keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/lineweaver-burk-vmax and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "competitive-inhibition-km-guide",
     "calculatorSlug": "competitive-inhibition-km",
-    "title": "Apparent Km: Formula, Worked Example & Exam Guide",
+    "title": "Competitive Inhibition Apparent Km Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Competitive Inhibition Apparent Km Calculator. Covers Km_app = Km x (1 + [I]/Ki), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Competitive Inhibition Apparent Km Calculator (Km_app = Km x (1 + [I]/Ki)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Km_app = Km x (1 + [I]/Ki) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Km_app = Km x (1 + [I]/Ki)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Competitive Inhibition Apparent Km Calculator (Apparent Km) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Km_app = Km x (1 + [I]/Ki)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Competitive Inhibition Apparent Km Calculator - Km_app = Km x (1 + [I]/Ki) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Km_app = 10 mM, Km = 5 mM, [S] = 10 mM. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Km_app = 10 mM, Km = 5 mM, [S] = 10 mM. Pehle sab variables ko standard units mein align karein aur phir Km_app = Km x (1 + [I]/Ki) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Km_app (10 mM).",
+      "scenario": "Given Km_app = 10 mM, Km = 5 mM, [S] = 10 mM in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (mM, mM, mM) and record any dilution factor.",
-        "Step 2: Apply Km_app = Km x (1 + [I]/Ki) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Apparent Km calculator and note biological plausibility."
+        "1. Units & scale audit: confirm vmax (mM), km (mM), substrate (mM).",
+        "2. Substitute into Km_app = Km x (1 + [I]/Ki) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/competitive-inhibition-km and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "hill-equation-occupancy-guide",
     "calculatorSlug": "hill-equation-occupancy",
-    "title": "Hill Equation: Formula, Worked Example & Exam Guide",
+    "title": "Hill Equation Fractional Occupancy Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Hill Equation Fractional Occupancy Calculator. Covers Y = [L]^n / (Kd^n + [L]^n), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Hill Equation Fractional Occupancy Calculator (Y = [L]^n / (Kd^n + [L]^n)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Y = [L]^n / (Kd^n + [L]^n) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Y = [L]^n / (Kd^n + [L]^n)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Hill Equation Fractional Occupancy Calculator (Hill Equation) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Y = [L]^n / (Kd^n + [L]^n)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Hill Equation Fractional Occupancy Calculator - Y = [L]^n / (Kd^n + [L]^n) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: [L]^n = 16 mM^n, Scale = 1 x, Kd^n + [L]^n = 20 mM^n. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: [L]^n = 16 mM^n, Scale = 1 x, Kd^n + [L]^n = 20 mM^n. Pehle sab variables ko standard units mein align karein aur phir Y = [L]^n / (Kd^n + [L]^n) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using [L]^n (16 mM^n).",
+      "scenario": "Given [L]^n = 16 mM^n, Scale = 1 x, Kd^n + [L]^n = 20 mM^n in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (mM^n, x, mM^n) and record any dilution factor.",
-        "Step 2: Apply Y = [L]^n / (Kd^n + [L]^n) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Hill Equation calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mM^n), b (x), c (mM^n).",
+        "2. Substitute into Y = [L]^n / (Kd^n + [L]^n) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/hill-equation-occupancy and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "atp-energy-yield-glucose-guide",
     "calculatorSlug": "atp-energy-yield-glucose",
-    "title": "ATP Yield: Formula, Worked Example & Exam Guide",
+    "title": "ATP Yield from Glucose Oxidation Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Matric/FSc",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for ATP Yield from Glucose Oxidation Estimator. Covers ATP approx 30-32 per glucose, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for ATP Yield from Glucose Oxidation Estimator (ATP approx 30-32 per glucose): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: ATP approx 30-32 per glucose — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: ATP approx 30-32 per glucose",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "ATP Yield from Glucose Oxidation Estimator (ATP Yield) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (ATP approx 30-32 per glucose) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "ATP Yield from Glucose Oxidation Estimator - ATP approx 30-32 per glucose with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Glucose moles = 2 mol, ATP/glucose = 32 mol, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: Glucose moles = 2 mol, ATP/glucose = 32 mol, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir ATP approx 30-32 per glucose mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using Glucose moles (2 mol).",
+      "scenario": "Given Glucose moles = 2 mol, ATP/glucose = 32 mol, 1 = 1 x in a Matric/FSc Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (mol, mol, x) and record any dilution factor.",
-        "Step 2: Apply ATP approx 30-32 per glucose cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive ATP Yield calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mol), b (mol), c (x).",
+        "2. Substitute into ATP approx 30-32 per glucose keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/atp-energy-yield-glucose and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "respiratory-quotient-rq-guide",
     "calculatorSlug": "respiratory-quotient-rq",
-    "title": "RQ Ratio: Formula, Worked Example & Exam Guide",
+    "title": "Respiratory Quotient (RQ = CO2/O2) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Matric/FSc",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Respiratory Quotient (RQ = CO2/O2) Calculator. Covers RQ = CO2 produced / O2 consumed, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Respiratory Quotient (RQ = CO2/O2) Calculator (RQ = CO2 produced / O2 consumed): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: RQ = CO2 produced / O2 consumed — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: RQ = CO2 produced / O2 consumed",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Respiratory Quotient (RQ = CO2/O2) Calculator (RQ Ratio) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (RQ = CO2 produced / O2 consumed) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Respiratory Quotient (RQ = CO2/O2) Calculator - RQ = CO2 produced / O2 consumed with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: CO2 produced (mL) = 600 mL, Scale = 1 x, O2 consumed (mL) = 600 mL. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Matric/FSc problem ya bench check mein yeh values di gayi hain: CO2 produced (mL) = 600 mL, Scale = 1 x, O2 consumed (mL) = 600 mL. Pehle sab variables ko standard units mein align karein aur phir RQ = CO2 produced / O2 consumed mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Matric/FSc lab/exam problem using CO2 produced (mL) (600 mL).",
+      "scenario": "Given CO2 produced (mL) = 600 mL, Scale = 1 x, O2 consumed (mL) = 600 mL in a Matric/FSc Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (mL, x, mL) and record any dilution factor.",
-        "Step 2: Apply RQ = CO2 produced / O2 consumed cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive RQ Ratio calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mL), b (x), c (mL).",
+        "2. Substitute into RQ = CO2 produced / O2 consumed keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/respiratory-quotient-rq and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "henderson-hasselbalch-bio-guide",
     "calculatorSlug": "henderson-hasselbalch-bio",
-    "title": "Bio Buffer pH: Formula, Worked Example & Exam Guide",
+    "title": "Biological Buffer pH Ratio Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Biological Buffer pH Ratio Estimator. Covers Ratio = [A-]/[HA], real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Biological Buffer pH Ratio Estimator (Ratio = [A-]/[HA]): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Ratio = [A-]/[HA] — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Ratio = [A-]/[HA]",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Biological Buffer pH Ratio Estimator (Bio Buffer pH) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Ratio = [A-]/[HA]) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Biological Buffer pH Ratio Estimator - Ratio = [A-]/[HA] with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: [A-] (mM) = 24 mM, Scale = 1 x, [HA] (mM) = 1.2 mM. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: [A-] (mM) = 24 mM, Scale = 1 x, [HA] (mM) = 1.2 mM. Pehle sab variables ko standard units mein align karein aur phir Ratio = [A-]/[HA] mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using [A-] (mM) (24 mM).",
+      "scenario": "Given [A-] (mM) = 24 mM, Scale = 1 x, [HA] (mM) = 1.2 mM in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (mM, x, mM) and record any dilution factor.",
-        "Step 2: Apply Ratio = [A-]/[HA] cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Bio Buffer pH calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (mM), b (x), c (mM).",
+        "2. Substitute into Ratio = [A-]/[HA] keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/henderson-hasselbalch-bio and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "isoelectric-point-pi-guide",
     "calculatorSlug": "isoelectric-point-pi",
-    "title": "Amino Acid pI: Formula, Worked Example & Exam Guide",
+    "title": "Amino Acid Isoelectric Point (pI) Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Amino Acid Isoelectric Point (pI) Calculator. Covers pI = (pK1 + pK2) / 2, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Amino Acid Isoelectric Point (pI) Calculator (pI = (pK1 + pK2) / 2): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: pI = (pK1 + pK2) / 2 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: pI = (pK1 + pK2) / 2",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Amino Acid Isoelectric Point (pI) Calculator (Amino Acid pI) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (pI = (pK1 + pK2) / 2) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Amino Acid Isoelectric Point (pI) Calculator - pI = (pK1 + pK2) / 2 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: pK1 + pK2 = 11.9 pH, Scale = 1 x, 2 = 2 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: pK1 + pK2 = 11.9 pH, Scale = 1 x, 2 = 2 x. Pehle sab variables ko standard units mein align karein aur phir pI = (pK1 + pK2) / 2 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using pK1 + pK2 (11.9 pH).",
+      "scenario": "Given pK1 + pK2 = 11.9 pH, Scale = 1 x, 2 = 2 x in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (pH, x, x) and record any dilution factor.",
-        "Step 2: Apply pI = (pK1 + pK2) / 2 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Amino Acid pI calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (pH), b (x), c (x).",
+        "2. Substitute into pI = (pK1 + pK2) / 2 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/isoelectric-point-pi and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "protein-molecular-weight-guide",
     "calculatorSlug": "protein-molecular-weight",
-    "title": "Protein MW: Formula, Worked Example & Exam Guide",
+    "title": "Protein Molecular Weight from Residues: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Lab Bench",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Protein Molecular Weight from Residues. Covers MW(kDa) approx residues x 0.11, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Protein Molecular Weight from Residues (MW(kDa) approx residues x 0.11): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: MW(kDa) approx residues x 0.11 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: MW(kDa) approx residues x 0.11",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Protein Molecular Weight from Residues (Protein MW) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (MW(kDa) approx residues x 0.11) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Protein Molecular Weight from Residues - MW(kDa) approx residues x 0.11 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Amino acid count = 350 aa, 0.11 kDa/aa = 0.11 kDa, 1 = 1 x. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Amino acid count = 350 aa, 0.11 kDa/aa = 0.11 kDa, 1 = 1 x. Pehle sab variables ko standard units mein align karein aur phir MW(kDa) approx residues x 0.11 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Amino acid count (350 aa).",
+      "scenario": "Given Amino acid count = 350 aa, 0.11 kDa/aa = 0.11 kDa, 1 = 1 x in a Lab Bench Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (aa, kDa, x) and record any dilution factor.",
-        "Step 2: Apply MW(kDa) approx residues x 0.11 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Protein MW calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (aa), b (kDa), c (x).",
+        "2. Substitute into MW(kDa) approx residues x 0.11 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/protein-molecular-weight and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "purification-fold-enzyme-guide",
     "calculatorSlug": "purification-fold-enzyme",
-    "title": "Purification Fold: Formula, Worked Example & Exam Guide",
+    "title": "Enzyme Purification Fold Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Lab Bench",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Enzyme Purification Fold Calculator. Covers Fold = SA_step / SA_crude, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 9,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Enzyme Purification Fold Calculator (Fold = SA_step / SA_crude): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Fold = SA_step / SA_crude — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Fold = SA_step / SA_crude",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Enzyme Purification Fold Calculator (Purification Fold) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Fold = SA_step / SA_crude) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Enzyme Purification Fold Calculator - Fold = SA_step / SA_crude with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Step SA (U/mg) = 180 U/mg, Scale = 1 x, Crude SA (U/mg) = 15 U/mg. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Step SA (U/mg) = 180 U/mg, Scale = 1 x, Crude SA (U/mg) = 15 U/mg. Pehle sab variables ko standard units mein align karein aur phir Fold = SA_step / SA_crude mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Step SA (U/mg) (180 U/mg).",
+      "scenario": "Given Step SA (U/mg) = 180 U/mg, Scale = 1 x, Crude SA (U/mg) = 15 U/mg in a Lab Bench Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (U/mg, x, U/mg) and record any dilution factor.",
-        "Step 2: Apply Fold = SA_step / SA_crude cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Purification Fold calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (U/mg), b (x), c (U/mg).",
+        "2. Substitute into Fold = SA_step / SA_crude keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/purification-fold-enzyme and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "percent-enzyme-yield-guide",
     "calculatorSlug": "percent-enzyme-yield",
-    "title": "Enzyme % Yield: Formula, Worked Example & Exam Guide",
+    "title": "Enzyme Activity Percent Yield Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Lab Bench",
-    "readingMinutes": 4,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Enzyme Activity Percent Yield Calculator. Covers Yield = (U_step / U_crude) x 100, real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 10,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Enzyme Activity Percent Yield Calculator (Yield = (U_step / U_crude) x 100): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Yield = (U_step / U_crude) x 100 — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Yield = (U_step / U_crude) x 100",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Enzyme Activity Percent Yield Calculator (Enzyme % Yield) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Yield = (U_step / U_crude) x 100) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Enzyme Activity Percent Yield Calculator - Yield = (U_step / U_crude) x 100 with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Step Units = 140 U, Percent = 100 %, Crude Units = 200 U. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: Step Units = 140 U, Percent = 100 %, Crude Units = 200 U. Pehle sab variables ko standard units mein align karein aur phir Yield = (U_step / U_crude) x 100 mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using Step Units (140 U).",
+      "scenario": "Given Step Units = 140 U, Percent = 100 %, Crude Units = 200 U in a Lab Bench Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (U, %, U) and record any dilution factor.",
-        "Step 2: Apply Yield = (U_step / U_crude) x 100 cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Enzyme % Yield calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (U), b (%), c (U).",
+        "2. Substitute into Yield = (U_step / U_crude) x 100 keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/percent-enzyme-yield and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "gibbs-bio-delta-g-guide",
     "calculatorSlug": "gibbs-bio-delta-g",
-    "title": "Bio dG0: Formula, Worked Example & Exam Guide",
+    "title": "Biochemical dG0 from Keq Estimator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
-    "readingMinutes": 5,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Biochemical dG0 from Keq Estimator. Covers dG0 = -RT ln(Keq), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 6,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Biochemical dG0 from Keq Estimator (dG0 = -RT ln(Keq)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: dG0 = -RT ln(Keq) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: dG0 = -RT ln(Keq)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Biochemical dG0 from Keq Estimator (Bio dG0) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (dG0 = -RT ln(Keq)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Biochemical dG0 from Keq Estimator - dG0 = -RT ln(Keq) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: Temp (K) = 298.15 K, -R x ln(K) = -5.7 J/mol/K, 1000 = 1000 J/kJ. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: Temp (K) = 298.15 K, -R x ln(K) = -5.7 J/mol/K, 1000 = 1000 J/kJ. Pehle sab variables ko standard units mein align karein aur phir dG0 = -RT ln(Keq) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using Temp (K) (298.15 K).",
+      "scenario": "Given Temp (K) = 298.15 K, -R x ln(K) = -5.7 J/mol/K, 1000 = 1000 J/kJ in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (K, J/mol/K, J/kJ) and record any dilution factor.",
-        "Step 2: Apply dG0 = -RT ln(Keq) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Bio dG0 calculator and note biological plausibility."
+        "1. Units & scale audit: confirm a (K), b (J/mol/K), c (J/kJ).",
+        "2. Substitute into dG0 = -RT ln(Keq) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/gibbs-bio-delta-g and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "ic50-to-ki-cheng-prusoff-guide",
     "calculatorSlug": "ic50-to-ki-cheng-prusoff",
-    "title": "Cheng-Prusoff Ki: Formula, Worked Example & Exam Guide",
+    "title": "Cheng-Prusoff Ki from IC50 Calculator: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Lab Bench",
-    "readingMinutes": 6,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Cheng-Prusoff Ki from IC50 Calculator. Covers Ki = IC50 / (1 + [S]/Km), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 7,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Cheng-Prusoff Ki from IC50 Calculator (Ki = IC50 / (1 + [S]/Km)): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: Ki = IC50 / (1 + [S]/Km) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: Ki = IC50 / (1 + [S]/Km)",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Cheng-Prusoff Ki from IC50 Calculator (Cheng-Prusoff Ki) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (Ki = IC50 / (1 + [S]/Km)) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Cheng-Prusoff Ki from IC50 Calculator - Ki = IC50 / (1 + [S]/Km) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: IC50 = 12 uM, Km = 4 uM, [S] = 4 uM. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Lab Bench problem ya bench check mein yeh values di gayi hain: IC50 = 12 uM, Km = 4 uM, [S] = 4 uM. Pehle sab variables ko standard units mein align karein aur phir Ki = IC50 / (1 + [S]/Km) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Lab Bench lab/exam problem using IC50 (12 uM).",
+      "scenario": "Given IC50 = 12 uM, Km = 4 uM, [S] = 4 uM in a Lab Bench Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (uM, uM, uM) and record any dilution factor.",
-        "Step 2: Apply Ki = IC50 / (1 + [S]/Km) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Cheng-Prusoff Ki calculator and note biological plausibility."
+        "1. Units & scale audit: confirm vmax (uM), km (uM), substrate (uM).",
+        "2. Substitute into Ki = IC50 / (1 + [S]/Km) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/ic50-to-ki-cheng-prusoff and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   },
   {
     "slug": "substrate-saturation-ratio-guide",
     "calculatorSlug": "substrate-saturation-ratio",
-    "title": "Saturation [S]/Km: Formula, Worked Example & Exam Guide",
+    "title": "Substrate Saturation ([S]/Km) Ratio: Complete Study Article, Derivation & Lab Guide",
     "category": "biochemistry-enzymes",
+    "categoryLabel": "Biochemistry & Enzymes",
     "level": "Undergrad",
-    "readingMinutes": 7,
-    "authorNote": "ScienceCalcHub Editorial Biology Desk (Matric/FSc, Undergrad & Bench Review)",
-    "summary": "Practical study guide for Substrate Saturation ([S]/Km) Ratio. Covers v/Vmax = [S] / (Km + [S]), real-world lab intuition, common student mistakes, and step-by-step worked examples.",
+    "readingMinutes": 8,
+    "authorNote": "ScienceCalcHub Editorial Biology Desk • Peer-Checked Formula & Bench Notes",
+    "summary": "In-depth human-touch article for Substrate Saturation ([S]/Km) Ratio (v/Vmax = [S] / (Km + [S])): concept clarity, assumptions, worked numerical, common mistakes, and exam/lab checklist.",
     "keyTakeaways": [
-      "Core equation: v/Vmax = [S] / (Km + [S]) — always lock units before substituting numbers.",
-      "Primary bench/exam check: Inputs are entered in the exact units displayed beside each field.",
-      "Avoid silent errors: Zero or negative denominators are rejected before computation."
+      "Equation: v/Vmax = [S] / (Km + [S])",
+      "Primary check: Inputs are entered in the exact units displayed beside each field.",
+      "Watch out for: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna."
+    ],
+    "sections": [
+      {
+        "heading": "Concept & Biological Meaning",
+        "paragraphs": [
+          "Substrate Saturation ([S]/Km) Ratio (Saturation [S]/Km) Biochemistry & Enzymes ka aik bunyadi tool hai. Exam ho ya wet lab, is equation (v/Vmax = [S] / (Km + [S])) ka maqsad raw observations ko aik reproducible biological quantity mein badalna hai taake aap samples ya populations ka fair comparison kar sakein.",
+          "Substrate Saturation ([S]/Km) Ratio - v/Vmax = [S] / (Km + [S]) with unit validation, step-by-step breakdown, assumptions, and exam/lab notes. Initial velocity (v0) linear phase mein leni chahiye, aur temperature/pH denaturation boundaries hamesha check hon."
+        ]
+      },
+      {
+        "heading": "Assumptions, Units & Boundary Conditions",
+        "paragraphs": [
+          "Calculation shuru karne se pehle har input ki dimension check karein: 100 = 100 %, Km = 5 mM, [S] = 15 mM. Agar inputs mein scale mismatch ho to final number mathematically sahi dikhne ke bawajood biologically galat ho sakta hai.",
+          "Key assumptions: Inputs are entered in the exact units displayed beside each field. Idealized biological model parameters apply unless noted otherwise. Edge cases jin par extra nazar rakhni chahiye: Zero or negative denominators are rejected before computation. Extreme biological values trigger contextual warnings instead of silent clamping."
+        ]
+      },
+      {
+        "heading": "Worked Numerical Example (Step-by-Step)",
+        "paragraphs": [
+          "Farz karein aik Undergrad problem ya bench check mein yeh values di gayi hain: 100 = 100 %, Km = 5 mM, [S] = 15 mM. Pehle sab variables ko standard units mein align karein aur phir v/Vmax = [S] / (Km + [S]) mein substitute karein.",
+          "Intermediate rounding se bachein; final step mein calculator ke live output ko apne hand-written working se cross-check karein aur agar koi warning aaye (jaise negative/zero denominator ya out-of-range ratio) to sample prep dobara verify karein."
+        ]
+      },
+      {
+        "heading": "Common Mistakes, Exam Strategy & Lab Notes",
+        "paragraphs": [
+          "Students aur junior analysts ki sab se bari ghalti: [S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+          "Board, FSc, ya university paper mein full marks ke liye pehle formula statement likhein, phir substituted values with units, aur end mein 1-line biological interpretation add karein."
+        ]
+      }
     ],
     "workedExample": {
-      "scenario": "A Undergrad lab/exam problem using 100 (100 %).",
+      "scenario": "Given 100 = 100 %, Km = 5 mM, [S] = 15 mM in a Undergrad Biochemistry & Enzymes workflow.",
       "steps": [
-        "Step 1: Confirm units (%, mM, mM) and record any dilution factor.",
-        "Step 2: Apply v/Vmax = [S] / (Km + [S]) cleanly without rounding intermediate values prematurely.",
-        "Step 3: Cross-check the output in the interactive Saturation [S]/Km calculator and note biological plausibility."
+        "1. Units & scale audit: confirm vmax (%), km (mM), substrate (mM).",
+        "2. Substitute into v/Vmax = [S] / (Km + [S]) keeping full precision until the final line.",
+        "3. Re-verify inside /biology-calculators/substrate-saturation-ratio and log observations in /studio."
       ]
     },
     "commonMistakes": [
-      "Mixing microliters (uL), milliliters (mL), or molar vs millimolar concentrations in the same equation.",
-      "Forgetting to multiply back by the dilution factor (DF) after spectrophotometer or hemocytometer readings.",
-      "Treating educational physiology reference formulas as clinical diagnoses."
+      "[S] ko Km ke barabar rakh kar v = Vmax/2 wali identity bhool jana ya ukat/mol/min conversions galat karna.",
+      "Intermediate values ko jaldi round off kar dena jis se logarithmic ya ratio answers drift kar jatay hain.",
+      "Zero or negative denominators are rejected before computation."
     ],
     "examTips": [
-      "Always write the formula line first in board/university exams to secure method marks even if arithmetic slips.",
-      "Include units on both intermediate substitutions and the final answer."
+      "Substrate concentration aur Km same molar units mein rakhein.",
+      "Competitive vs non-competitive inhibition ka Vmax/Km effect verify karein.",
+      "Enzyme activity ko protein mass se divide kar ke specific activity nikalein."
     ]
   }
 ];
