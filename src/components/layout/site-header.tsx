@@ -79,8 +79,7 @@ export function SiteHeader() {
           </Link>
 
           <a
-            href="/downloads/ScienceCalcHub.apk"
-            download="ScienceCalcHub.apk"
+            href="/downloads"
             aria-label="Download ScienceCalcHub APK"
             className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-lg border border-cyan-400/45 bg-gradient-to-r from-violet-600/35 via-fuchsia-500/25 to-cyan-500/35 px-2.5 py-1.5 font-mono text-[11px] font-extrabold text-cyan-100 shadow-sm shadow-cyan-500/20 transition hover:border-cyan-300 hover:text-white"
           >
