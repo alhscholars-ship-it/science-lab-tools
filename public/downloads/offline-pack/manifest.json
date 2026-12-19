@@ -1,24 +1,29 @@
 {
-  "generatedAt": "2026-12-19T11:21:24.171Z",
+  "generatedAt": "2026-12-19T11:40:22.620Z",
   "site": "https://sciencecalchub.com",
   "packageName": "com.sciencecalchub.twa",
-  "calculatorPagesDetected": 220,
-  "scienceAssetsDetected": 1,
-  "expectedBaseline": {
-    "totalTools": 327,
+  "counts": {
+    "calculatorRoutesDetected": 220,
+    "expectedTotalTools": 327,
     "biologyCalculators": 108,
     "biologyArticles": 108
   },
-  "chunkStrategy": {
-    "compression": "gzip-chunks",
-    "splitAssetPacks": true,
-    "verifySha256BeforeApply": true
-  },
-  "offlineCapabilities": {
-    "calculators": "bundled-local",
-    "biologyOs": "bundled-local",
-    "formulasAndTemplates": "bundled-local",
-    "searchIndex": "bundled-local",
-    "liveAiDrawer": "offline-mode-fallback-notice"
+  "chunks": [
+    {
+      "id": "catalog-json",
+      "path": "/downloads/offline-pack/catalog.json",
+      "sizeBytes": 12639,
+      "sha256": "9e78cf72c2943a8c0aabcaa96cd11ca360b858ee6c3975d6fd46cfe02fc6b09c"
+    },
+    {
+      "id": "catalog-gz",
+      "path": "/downloads/offline-pack/catalog.json.gz",
+      "sizeBytes": 2558,
+      "sha256": "cd2d88b6ee900a855a50b0abd85c9ca53b6ab3d730b734f49eb200accfdef7f1"
+    }
+  ],
+  "onlineOnlyFallbacks": {
+    "aiDrawer": "Offline Mode: Live AI unavailable; calculators aur Biology OS offline chal rahe hain.",
+    "labReportExport": "Offline Mode: Cloud lab report sync band hai; local draft/notes offline save rahen."
   }
 }
