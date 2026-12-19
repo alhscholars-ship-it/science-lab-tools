@@ -4,6 +4,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import sitemap from "../sitemap";
+import { BIOLOGY_CALCULATORS } from "@/content/biology/calculators";
+import { BIOLOGY_ARTICLES } from "@/content/articles/biology/registry";
 import { calculators } from "../../content/calculators/registry";
 import { scienceAITools } from "../../content/ai-tools/registry";
 import {
@@ -51,13 +53,19 @@ describe("sitemap", () => {
       ...scienceGuides.map(({ slug }) => `/guides/${slug}`),
     ];
 
-    const expectedRoutes = [
+    const expectedRoutes = Array.from(new Set([
       ...staticPageRoutes,
       ...dynamicPageRoutes,
-    ].sort();
+    , "/biology", "/biology-calculators", "/articles", "/articles/biology", ...BIOLOGY_CALCULATORS.map((c) => `/biology-calculators/${c.slug}`), ...BIOLOGY_ARTICLES.map((a) => `/articles/biology/${a.slug}`)])).filter((r): r is string => Boolean(r)).sort();
 
     expect(sitemapPaths).toEqual(expectedRoutes);
     expect(new Set(sitemapPaths).size).toBe(sitemapPaths.length);
+    for (const calc of BIOLOGY_CALCULATORS) {
+      expect(sitemapPaths).toContain(`/biology-calculators/${calc.slug}`);
+    }
+    for (const article of BIOLOGY_ARTICLES) {
+      expect(sitemapPaths).toContain(`/articles/biology/${article.slug}`);
+    }
   });
 
   it("uses only the canonical production origin", () => {

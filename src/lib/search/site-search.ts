@@ -21,6 +21,28 @@ export type SearchResource = {
   keywords: readonly string[];
 };
 
+import { BIOLOGY_CALCULATORS } from "@/content/biology/calculators";
+import { BIOLOGY_ARTICLES } from "@/content/articles/biology/registry";
+
+const biologySearchEntries: SearchResource[] = [
+  ...BIOLOGY_CALCULATORS.map((calc) => ({
+    title: calc.name,
+    description: calc.summary,
+    href: `/biology-calculators/${calc.slug}`,
+    type: "Calculator" as const,
+    category: "Biology",
+    keywords: ["biology", calc.category, calc.level.toLowerCase(), calc.slug],
+  })),
+  ...BIOLOGY_ARTICLES.map((article) => ({
+    title: article.title,
+    description: article.summary,
+    href: `/articles/biology/${article.slug}`,
+    type: "Lab Report Guide" as const,
+    category: "Biology Articles",
+    keywords: ["biology", "article", "guide", article.category, article.slug],
+  })),
+];
+
 const existingHrefs = new Set<string>(calculators.map((item) => item.href));
 
 const solverSearchEntries: SearchResource[] = SCIENCE_SOLVER_CATALOG
@@ -147,3 +169,5 @@ export function searchSite(query: string, limit = 30): SearchResource[] {
     .slice(0, limit)
     .map(({ resource }) => resource);
 }
+
+export const SITE_SEARCH_RESOURCES: SearchResource[] = [...biologySearchEntries];

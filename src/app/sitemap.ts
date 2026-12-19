@@ -24,6 +24,9 @@ function productionUrl(path: string): string {
   ).toString();
 }
 
+import { BIOLOGY_CALCULATORS } from "@/content/biology/calculators";
+import { BIOLOGY_ARTICLES } from "@/content/articles/biology/registry";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = sitemapRoutes.map(
     ({ path, changeFrequency, priority }) => ({
@@ -61,6 +64,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.75,
   }));
+  const biologyEntries: MetadataRoute.Sitemap = [
+    { url: productionUrl("/biology"), lastModified: lastModifiedDate, changeFrequency: "weekly", priority: 0.9 },
+    { url: productionUrl("/biology-calculators"), lastModified: lastModifiedDate, changeFrequency: "weekly", priority: 0.85 },
+    { url: productionUrl("/articles"), lastModified: lastModifiedDate, changeFrequency: "weekly", priority: 0.85 },
+    { url: productionUrl("/articles/biology"), lastModified: lastModifiedDate, changeFrequency: "weekly", priority: 0.85 },
+    ...BIOLOGY_CALCULATORS.map(({ slug }) => ({
+      url: productionUrl(`/biology-calculators/${slug}`),
+      lastModified: lastModifiedDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
+    ...BIOLOGY_ARTICLES.map(({ slug }) => ({
+      url: productionUrl(`/articles/biology/${slug}`),
+      lastModified: lastModifiedDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
 
   const aiToolEntries: MetadataRoute.Sitemap = scienceAITools.map(
     ({ href }) => ({
@@ -77,6 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...formulaEntries,
     ...guideEntries,
     ...aiToolEntries,
+    ...biologyEntries,
   ];
   const seenUrls = new Set<string>();
   return merged.filter((entry) => {
