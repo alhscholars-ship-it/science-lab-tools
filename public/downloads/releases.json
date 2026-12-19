@@ -1,0 +1,27 @@
+{
+  "packageName": "com.sciencecalchub.twa",
+  "generatedAt": "2026-12-19T11:22:56.042Z",
+  "offlineFallback": {
+    "aiDrawer": "offline-mode-notice",
+    "bundledCatalogs": [
+      "calculators-327",
+      "biology-os-108-calcs",
+      "biology-os-108-articles",
+      "formulas-templates",
+      "search-index"
+    ]
+  },
+  "channels": {
+    "standard": {
+      "mode": "standard-lite",
+      "version": "0.1.0",
+      "versionCode": 3,
+      "channel": "stable",
+      "minSupportedVersion": "0.1.0",
+      "sha256": "d38c72fbf8f97eecc0b3be42a55748f577377d81d5c0b05302db95ee0145ae62",
+      "sizeBytes": 1648136,
+      "downloadUrl": "/downloads/ScienceCalcHub.apk",
+      "changelog": "Preserved Standard / Online-Lite APK with TWA assetlinks support."
+    }
+  }
+}
