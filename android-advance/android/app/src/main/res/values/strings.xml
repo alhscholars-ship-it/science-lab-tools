@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ScienceCalcHub Advance</string>
+    <string name="title_activity_main">ScienceCalcHub Advance</string>
+    <string name="package_name">com.sciencecalchub.advance</string>
+    <string name="custom_url_scheme">com.sciencecalchub.advance</string>
+</resources>
