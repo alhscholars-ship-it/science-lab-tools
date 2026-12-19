@@ -4,6 +4,36 @@ import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
+function ToroidalBrandMark() {
+  return (
+    <span className="toroidal-brand-badge" aria-hidden="true">
+      <svg className="toroidal-brand-svg" viewBox="0 0 36 36" fill="none">
+        <defs>
+          <linearGradient id="toroidalCyanViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#22d3ee" />
+            <stop offset="55%" stopColor="#818cf8" />
+            <stop offset="100%" stopColor="#d946ef" />
+          </linearGradient>
+        </defs>
+        <g className="toroidal-layer-outer">
+          <circle cx="18" cy="18" r="14.5" stroke="url(#toroidalCyanViolet)" strokeWidth="1.6" strokeDasharray="6 4" />
+          <path d="M18 2.2L20.2 5.4H15.8L18 2.2Z" fill="#22d3ee" />
+          <path d="M18 33.8L15.8 30.6H20.2L18 33.8Z" fill="#d946ef" />
+        </g>
+        <g className="toroidal-layer-torus">
+          <ellipse cx="18" cy="18" rx="11.5" ry="5.6" stroke="#38bdf8" strokeWidth="1.6" />
+          <ellipse cx="18" cy="18" rx="11.5" ry="5.6" transform="rotate(60 18 18)" stroke="#a855f7" strokeWidth="1.5" />
+          <ellipse cx="18" cy="18" rx="11.5" ry="5.6" transform="rotate(-60 18 18)" stroke="#67e8f9" strokeWidth="1.5" />
+        </g>
+        <g className="toroidal-layer-core">
+          <circle cx="18" cy="18" r="3.6" fill="#091022" stroke="#67e8f9" strokeWidth="1.5" />
+          <circle cx="18" cy="18" r="1.5" fill="#e879f9" />
+        </g>
+      </svg>
+    </span>
+  );
+}
+
 export function SiteHeader() {
   const cats = Array.isArray(siteConfig.categories) ? siteConfig.categories : [];
 
@@ -11,24 +41,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-cyan-400/15 bg-[#050812]/90 text-[#f8fafc] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
         <Link href="/" className="group flex min-w-0 items-center gap-2 sm:gap-3">
-          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-cyan-400 text-white shadow-lg shadow-violet-600/35 transition-transform duration-300 group-hover:scale-105">
-            <svg
-              viewBox="0 0 36 36"
-              className="h-6 w-6 transition-transform duration-700 group-hover:rotate-90"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <circle cx="18" cy="18" r="12.5" stroke="rgba(255,255,255,0.45)" strokeWidth="1.1" strokeDasharray="2.5 3.5" />
-              <ellipse cx="18" cy="18" rx="11.5" ry="4.6" stroke="white" strokeWidth="1.5" transform="rotate(-28 18 18)" />
-              <ellipse cx="18" cy="18" rx="11.5" ry="4.6" stroke="white" strokeWidth="1.5" transform="rotate(32 18 18)" />
-              <circle cx="18" cy="18" r="3.1" fill="white" />
-              <circle cx="28.8" cy="12.8" r="1.7" fill="#67e8f9" />
-              <circle cx="7.4" cy="23.1" r="1.5" fill="#6ee7b7" />
-              <path d="M18 2.5v2.2M18 31.3v2.2M2.5 18h2.2M31.3 18h2.2" stroke="#a5f3fc" strokeWidth="1.3" strokeLinecap="round" />
-            </svg>
-            <span className="sr-only">ALH</span>
-          </span>
+          <ToroidalBrandMark />
           <span className="min-w-0 leading-tight">
             <span className="flex items-center gap-1.5 truncate text-xs sm:text-sm font-extrabold tracking-tight text-white">
               <span>ALH Science Hub</span>
