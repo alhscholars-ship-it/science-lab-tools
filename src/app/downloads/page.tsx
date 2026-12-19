@@ -18,7 +18,7 @@ export default function DownloadsPage() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <section className="rounded-2xl border p-5 space-y-3">
-          <h2 className="text-lg font-semibold">Standard APK (Same Old)</h2>
+          <h2 className="text-lg font-semibold">Standard APK</h2>
           <p className="text-sm opacity-80">
             Lightweight TWA shell. Purani APK unchanged aur SHA-256 backup preserved.
           </p>
