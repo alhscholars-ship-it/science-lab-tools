@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Reynolds Number Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Reynolds Number Calculator | Step-by-Step Phy";
 const pageDescription = "Determine laminar, transitional, or turbulent flow regime from fluid density, speed, diameter, and viscosity.";
 const pagePath = "/calculators/reynolds-number-calculator";
 

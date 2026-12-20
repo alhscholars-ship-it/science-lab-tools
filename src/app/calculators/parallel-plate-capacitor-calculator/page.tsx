@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Parallel Plate Capacitor Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Parallel Plate Capacitor Calculator | Step-by";
 const pageDescription = "Calculate plate capacitance, stored charge, or dielectric effect from plate area, separation, and permittivity.";
 const pagePath = "/calculators/parallel-plate-capacitor-calculator";
 

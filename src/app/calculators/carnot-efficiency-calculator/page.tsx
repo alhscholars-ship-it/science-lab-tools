@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Carnot Efficiency Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate maximum theoretical Carnot engine efficiency from hot and cold reservoir temperatures.";
+const pageTitle = "Carnot Efficiency Calculator | Step-by-Step P";
+const pageDescription = "Calculate maximum theoretical Carnot engine efficiency from hot and cold reservoir temperatures. Includes formulas, SI units, worked examples, and step-by-step guida";
 const pagePath = "/calculators/carnot-efficiency-calculator";
 
 export const metadata: Metadata = {

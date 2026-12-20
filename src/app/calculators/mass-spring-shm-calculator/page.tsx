@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Mass-Spring SHM Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Mass-Spring SHM Calculator | Step-by-Step Phy";
 const pageDescription = "Calculate oscillation period, angular frequency, maximum speed, or spring constant in simple harmonic motion.";
 const pagePath = "/calculators/mass-spring-shm-calculator";
 

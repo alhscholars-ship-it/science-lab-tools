@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Bohr & Rydberg Transition Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Bohr & Rydberg Transition Calculator | Step-b";
 const pageDescription = "Calculate emitted/absorbed photon wavelength, frequency, or energy for hydrogen-like atomic transitions.";
 const pagePath = "/calculators/bohr-rydberg-calculator";
 

@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Thin Lens & Magnification Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Thin Lens & Magnification Calculator | Step-b";
 const pageDescription = "Solve focal length, object distance, image distance, and linear magnification for converging or diverging lenses.";
 const pagePath = "/calculators/thin-lens-calculator";
 

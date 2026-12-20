@@ -4,7 +4,7 @@ import { BIOLOGY_CATEGORIES } from "@/content/biology/categories";
 import { BIOLOGY_CALCULATORS, BIOLOGY_CALCULATOR_COUNT } from "@/content/biology/calculators";
 
 export const metadata: Metadata = {
-  title: `All ${BIOLOGY_CALCULATOR_COUNT} Biology Calculators | ScienceCalcHub`,
+  title: "Biology Calculators",
   description:
     "Searchable directory of genetics, molecular biology, microscopy, physiology reference, ecology, and biochemistry calculators.",
   alternates: { canonical: "/biology-calculators" },
@@ -23,6 +23,7 @@ export default async function BiologyCalculatorsDirectoryPage({
 
   return (
     <main className="mx-auto max-w-6xl space-y-8 px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":"All <BIOLOGY_CALCULATOR_COUNT> Biology Calculators | ScienceCalcHub","url":"https://sciencecalchub.com/biology-calculators"}) }} />
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
           Biology Directory ({items.length} shown of {BIOLOGY_CALCULATOR_COUNT})

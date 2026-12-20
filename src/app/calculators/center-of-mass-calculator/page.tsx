@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Center of Mass Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate 1D or 2D center of mass coordinates for a system of discrete masses.";
+const pageTitle = "Center of Mass Calculator | Step-by-Step Phys";
+const pageDescription = "Calculate 1D or 2D center of mass coordinates for a system of discrete masses. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/center-of-mass-calculator";
 
 export const metadata: Metadata = {

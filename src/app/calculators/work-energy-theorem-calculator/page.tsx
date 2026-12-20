@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Work-Energy Theorem Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Relate net work done on a system to change in kinetic energy, initial speed, and final speed.";
+const pageTitle = "Work-Energy Theorem Calculator | Step-by-Step";
+const pageDescription = "Relate net work done on a system to change in kinetic energy, initial speed, and final speed. Includes formulas, SI units, worked examples, and step-by-step guidance";
 const pagePath = "/calculators/work-energy-theorem-calculator";
 
 export const metadata: Metadata = {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BIOLOGY_ARTICLE_COUNT } from "@/content/articles/biology/registry";
 
 export const metadata: Metadata = {
-  title: "Science Articles & Study Guides | ScienceCalcHub",
+  title: "Science Articles & Study Guides | ScienceCalc",
   description:
     "Editorial science articles, worked examples, common exam mistakes, and lab guides separated from interactive calculators.",
   alternates: { canonical: "/articles" },
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default function ArticlesHubPage() {
   return (
     <main className="mx-auto max-w-6xl space-y-8 px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":"Science Articles & Study Guides | ScienceCalcHub","url":"https://sciencecalchub.com/articles"}) }} />
       <section className="rounded-3xl border border-slate-200/80 bg-white/80 p-8 backdrop-blur dark:border-slate-800 dark:bg-slate-900/70">
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
           Editorial & Study Section

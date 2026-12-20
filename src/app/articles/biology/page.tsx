@@ -4,7 +4,7 @@ import { BIOLOGY_ARTICLES, BIOLOGY_ARTICLE_COUNT } from "@/content/articles/biol
 import { BIOLOGY_CATEGORIES } from "@/content/biology/categories";
 
 export const metadata: Metadata = {
-  title: `Biology Articles (${BIOLOGY_ARTICLE_COUNT} Study Guides) | ScienceCalcHub`,
+  title: "Biology Articles",
   description:
     "Human-touch biology guides covering genetics, PCR/DNA prep, microscopy, physiology reference, ecology, and enzyme kinetics.",
   alternates: { canonical: "/articles/biology" },
@@ -23,6 +23,7 @@ export default async function BiologyArticlesPage({
 
   return (
     <main className="mx-auto max-w-6xl space-y-8 px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":"Biology Articles (<BIOLOGY_ARTICLE_COUNT> Study Guides) | ScienceCalcHub","url":"https://sciencecalchub.com/articles/biology"}) }} />
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
           /articles/biology • {list.length} of {BIOLOGY_ARTICLE_COUNT} Guides

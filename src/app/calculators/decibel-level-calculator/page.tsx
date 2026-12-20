@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Decibel & Sound Intensity Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Convert sound or signal power/intensity ratios to decibels (dB) and back to linear ratios.";
+const pageTitle = "Decibel & Sound Intensity Calculator | Step-b";
+const pageDescription = "Convert sound or signal power/intensity ratios to decibels (dB) and back to linear ratios. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/decibel-level-calculator";
 
 export const metadata: Metadata = {

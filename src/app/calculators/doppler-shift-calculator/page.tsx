@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Doppler Effect Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Doppler Effect Calculator | Step-by-Step Phys";
 const pageDescription = "Calculate observed frequency or wavelength shift for moving sound sources, observers, or wave mediums.";
 const pagePath = "/calculators/doppler-shift-calculator";
 

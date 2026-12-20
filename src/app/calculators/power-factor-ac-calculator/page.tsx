@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "AC Power Factor Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate real power, apparent power, reactive power, and power factor in AC circuits.";
+const pageTitle = "AC Power Factor Calculator | Step-by-Step Phy";
+const pageDescription = "Calculate real power, apparent power, reactive power, and power factor in AC circuits. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/power-factor-ac-calculator";
 
 export const metadata: Metadata = {

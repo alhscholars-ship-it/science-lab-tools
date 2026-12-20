@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Photon Energy & Wavelength Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate photon energy in Joules or electron-volts (eV) from frequency or wavelength.";
+const pageTitle = "Photon Energy & Wavelength Calculator | Step";
+const pageDescription = "Calculate photon energy in Joules or electron-volts (eV) from frequency or wavelength. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/photon-energy-calculator";
 
 export const metadata: Metadata = {

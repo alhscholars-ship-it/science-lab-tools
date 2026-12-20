@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Diffraction Grating Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Diffraction Grating Calculator | Step-by-Step";
 const pageDescription = "Calculate diffraction angle, grating line spacing, spectral order, or wavelength for optical gratings.";
 const pagePath = "/calculators/diffraction-grating-calculator";
 

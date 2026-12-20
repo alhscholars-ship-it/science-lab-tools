@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Wire Resistivity & Resistance Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Wire Resistivity & Resistance Calculator | St";
 const pageDescription = "Calculate electrical resistance from material resistivity, conductor length, and cross-sectional area.";
 const pagePath = "/calculators/resistivity-resistance-calculator";
 

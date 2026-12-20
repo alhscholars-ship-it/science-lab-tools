@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Snell's Law & Refraction Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate refracted angle, incident angle, refractive index, or critical angle at a boundary.";
+const pageTitle = "Snell's Law & Refraction Calculator | Step-by";
+const pageDescription = "Calculate refracted angle, incident angle, refractive index, or critical angle at a boundary. Includes formulas, SI units, worked examples, and step-by-step guidance";
 const pagePath = "/calculators/snells-law-calculator";
 
 export const metadata: Metadata = {

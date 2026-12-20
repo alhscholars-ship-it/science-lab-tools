@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Universal Gravitation Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate gravitational attraction force between two masses separated by distance r.";
+const pageTitle = "Universal Gravitation Calculator | Step-by-St";
+const pageDescription = "Calculate gravitational attraction force between two masses separated by distance r. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/universal-gravitation-calculator";
 
 export const metadata: Metadata = {

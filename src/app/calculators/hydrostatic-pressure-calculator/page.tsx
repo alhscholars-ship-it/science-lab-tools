@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Hydrostatic Pressure Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate fluid gauge or absolute pressure at depth using fluid density, gravity, and depth.";
+const pageTitle = "Hydrostatic Pressure Calculator | Step-by-Ste";
+const pageDescription = "Calculate fluid gauge or absolute pressure at depth using fluid density, gravity, and depth. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/hydrostatic-pressure-calculator";
 
 export const metadata: Metadata = {

@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Bragg's Law Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate crystal lattice plane spacing, Bragg angle, diffraction order, or X-ray wavelength.";
+const pageTitle = "Bragg's Law Calculator | Step-by-Step Physics";
+const pageDescription = "Calculate crystal lattice plane spacing, Bragg angle, diffraction order, or X-ray wavelength. Includes formulas, SI units, worked examples, and step-by-step guidance";
 const pagePath = "/calculators/braggs-law-calculator";
 
 export const metadata: Metadata = {

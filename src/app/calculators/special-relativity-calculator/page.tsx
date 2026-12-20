@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Special Relativity Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Special Relativity Calculator | Step-by-Step";
 const pageDescription = "Calculate Lorentz factor gamma, time dilation, or relativistic length contraction from velocity ratio v/c.";
 const pagePath = "/calculators/special-relativity-calculator";
 

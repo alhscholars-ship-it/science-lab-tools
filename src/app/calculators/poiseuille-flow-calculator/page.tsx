@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Poiseuille Flow Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Poiseuille Flow Calculator | Step-by-Step Phy";
 const pageDescription = "Calculate volumetric flow rate or pressure drop for laminar viscous flow through a cylindrical pipe.";
 const pagePath = "/calculators/poiseuille-flow-calculator";
 

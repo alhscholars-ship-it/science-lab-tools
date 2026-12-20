@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Photoelectric Effect Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate maximum photoelectron kinetic energy, stopping potential, or threshold frequency.";
+const pageTitle = "Photoelectric Effect Calculator | Step-by-Ste";
+const pageDescription = "Calculate maximum photoelectron kinetic energy, stopping potential, or threshold frequency. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/photoelectric-effect-calculator";
 
 export const metadata: Metadata = {

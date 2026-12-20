@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Lorentz Force Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Lorentz Force Calculator | Step-by-Step Physi";
 const pageDescription = "Calculate magnetic or electromagnetic Lorentz force on a moving charge in electric and magnetic fields.";
 const pagePath = "/calculators/lorentz-force-calculator";
 

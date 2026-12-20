@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Heat Conduction Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Heat Conduction Calculator | Step-by-Step Phy";
 const pageDescription = "Calculate steady-state conductive heat transfer rate using thermal conductivity, area, thickness, and temperature gradient.";
 const pagePath = "/calculators/heat-conduction-calculator";
 

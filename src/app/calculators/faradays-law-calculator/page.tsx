@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Faraday's Law & Induced EMF Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate magnetic flux, rate of flux change, or induced electromotive force across a coil.";
+const pageTitle = "Faraday's Law & Induced EMF Calculator | Step";
+const pageDescription = "Calculate magnetic flux, rate of flux change, or induced electromotive force across a coil. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/faradays-law-calculator";
 
 export const metadata: Metadata = {

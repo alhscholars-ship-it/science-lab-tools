@@ -100,7 +100,7 @@ export function handleSocialAndSmallTalk(
   ) {
     return {
       introduction: "Science AI Assistant",
-      explanation: useRomanUrdu
+      explanation: (useRomanUrdu || /^(acha|achha|accha|theek|theek hai|thik hai|zabardast|sahi|ji|han|haan|shukriya)$/.test(q))
         ? "Bilkul! Jab bhi aap agla sawaal, misaal, code, ya topic poochhna chahein to likh dein."
         : "Sounds good! Whenever you're ready for the next question, example, code snippet, or topic, just ask.",
     };

@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Blackbody Radiation Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Blackbody Radiation Calculator | Step-by-Step";
 const pageDescription = "Calculate radiated power, Wien peak wavelength, or surface temperature for an ideal blackbody radiator.";
 const pagePath = "/calculators/blackbody-radiation-calculator";
 

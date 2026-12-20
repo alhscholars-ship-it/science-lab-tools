@@ -1,9 +1,24 @@
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import { ApkChooserTrigger } from '@/components/dual-mode/apk-chooser-trigger';
 import { DualModeSwitcher } from '@/components/dual-mode/mode-switcher';
+
+export const metadata: Metadata = {
+  title: "APK Downloads",
+  description: "Download Standard TWA APK and Advance Offline APK for ScienceCalcHub with calculators, Biology OS, and formulas.",
+  alternates: { canonical: "/downloads" },
+  openGraph: {
+    title: `APK Downloads | ${siteConfig.name}`,
+    description: "Download Standard TWA APK and Advance Offline APK for ScienceCalcHub.",
+    type: "website",
+    url: "/downloads",
+  },
+};
 
 export default function DownloadsPage() {
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: "APK Downloads", url: `${siteConfig.url}/downloads` }) }} />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">ALH Science Hub — APK Downloads</h1>

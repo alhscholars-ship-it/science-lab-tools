@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "De Broglie Wavelength Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate matter wavelength from particle mass and velocity or momentum.";
+const pageTitle = "De Broglie Wavelength Calculator | Step-by-St";
+const pageDescription = "Calculate matter wavelength from particle mass and velocity or momentum. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/de-broglie-wavelength-calculator";
 
 export const metadata: Metadata = {

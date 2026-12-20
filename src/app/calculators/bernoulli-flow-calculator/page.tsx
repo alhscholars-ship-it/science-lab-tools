@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Bernoulli Flow & Torricelli Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Bernoulli Flow & Torricelli Calculator | Step";
 const pageDescription = "Analyze fluid velocity, pressure, elevation head, and Torricelli efflux speed in steady inviscid flow.";
 const pagePath = "/calculators/bernoulli-flow-calculator";
 

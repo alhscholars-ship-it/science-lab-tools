@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Orbital Velocity & Period Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate circular orbital speed, orbital period, or orbital radius around a central mass.";
+const pageTitle = "Orbital Velocity & Period Calculator | Step-b";
+const pageDescription = "Calculate circular orbital speed, orbital period, or orbital radius around a central mass. Includes formulas, SI units, worked examples, and step-by-step guidance.";
 const pagePath = "/calculators/orbital-mechanics-calculator";
 
 export const metadata: Metadata = {

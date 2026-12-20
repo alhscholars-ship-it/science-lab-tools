@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Escape Velocity Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Escape Velocity Calculator | Step-by-Step Phy";
 const pageDescription = "Calculate escape speed from a planet, moon, or star using gravitational parameter or mass and radius.";
 const pagePath = "/calculators/escape-velocity-calculator";
 

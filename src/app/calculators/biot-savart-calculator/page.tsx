@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Biot-Savart Magnetic Field Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate magnetic field from a long straight current-carrying wire or circular current loop.";
+const pageTitle = "Biot-Savart Magnetic Field Calculator | Step";
+const pageDescription = "Calculate magnetic field from a long straight current-carrying wire or circular current loop. Includes formulas, SI units, worked examples, and step-by-step guidance";
 const pagePath = "/calculators/biot-savart-calculator";
 
 export const metadata: Metadata = {

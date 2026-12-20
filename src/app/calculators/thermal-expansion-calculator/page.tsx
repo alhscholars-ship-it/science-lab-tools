@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Thermal Expansion Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Thermal Expansion Calculator | Step-by-Step P";
 const pageDescription = "Calculate linear, area, or volumetric thermal expansion for solids and liquids across temperature changes.";
 const pagePath = "/calculators/thermal-expansion-calculator";
 

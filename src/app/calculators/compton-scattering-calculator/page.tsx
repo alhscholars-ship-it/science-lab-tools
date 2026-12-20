@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Compton Scattering Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate scattered photon wavelength shift and scattered energy at a given scattering angle.";
+const pageTitle = "Compton Scattering Calculator | Step-by-Step";
+const pageDescription = "Calculate scattered photon wavelength shift and scattered energy at a given scattering angle. Includes formulas, SI units, worked examples, and step-by-step guidance";
 const pagePath = "/calculators/compton-scattering-calculator";
 
 export const metadata: Metadata = {

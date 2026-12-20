@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Radioactive Decay & Half-Life Calculator | Step-by-Step Physics Tool";
+const pageTitle = "Radioactive Decay & Half-Life Calculator | St";
 const pageDescription = "Calculate remaining nuclei/activity, initial amount, elapsed time, or half-life in exponential decay.";
 const pagePath = "/calculators/radioactive-decay-calculator";
 

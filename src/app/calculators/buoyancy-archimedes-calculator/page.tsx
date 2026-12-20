@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Buoyancy & Archimedes Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate buoyant force, displaced fluid volume, or apparent weight using Archimedes principle.";
+const pageTitle = "Buoyancy & Archimedes Calculator | Step-by-St";
+const pageDescription = "Calculate buoyant force, displaced fluid volume, or apparent weight using Archimedes principle. Includes formulas, SI units, worked examples, and step-by-step guidan";
 const pagePath = "/calculators/buoyancy-archimedes-calculator";
 
 export const metadata: Metadata = {

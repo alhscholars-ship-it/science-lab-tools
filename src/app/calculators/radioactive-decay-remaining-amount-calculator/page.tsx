@@ -6,6 +6,7 @@ import { CalculatorTrustPanel } from "@/components/calculator-trust";
 import { RelatedCalculators } from "@/components/related-calculators";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
+import { absoluteUrl } from "@/lib/seo/url";
 
 const pagePath = "/calculators/radioactive-decay-remaining-amount-calculator";
 const pageTitle = "Radioactive Decay Remaining Amount Calculator";
@@ -14,12 +15,21 @@ const pageDescription = "Calculate radioactive decay remaining amount calculator
 export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
-  alternates: { canonical: pagePath },
+  alternates: { canonical: pagePath, },
   openGraph: {
     title: `${pageTitle} | ${siteConfig.name}`,
     description: pageDescription,
     type: "website",
-    url: pagePath,
+    url: absoluteUrl(pagePath),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -38,6 +48,7 @@ export default function RadioactiveDecayRemainingAmountCalculatorPage() {
   const faqSchema = createFaqSchema(faqItems);
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <section className="tool-page-hero">
         <Container>
           <CalculatorBreadcrumb category="Chemistry" title="Radioactive Decay Remaining Amount Calculator" />

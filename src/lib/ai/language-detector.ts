@@ -152,6 +152,13 @@ export function detectConversationResponseLanguage(
     return currentLanguage;
   }
 
+  for (const message of [...conversation].reverse()) {
+    if (message.role !== "user") continue;
+    const text = message.content.trim();
+    if (isRomanUrduSwitchRequest(text)) return "Roman Urdu";
+    if (isEnglishSwitchRequest(text)) return "English";
+  }
+
   // If the current question clearly uses English words and has no Roman Urdu markers, keep it English
   if (currentLanguage === "English") {
     return "English";

@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Double-Slit Interference Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate fringe spacing, bright/dark fringe positions, slit separation, or wavelength in Young&apos;s experiment.";
+const pageTitle = "Double-Slit Interference Calculator";
+const pageDescription = "Calculate Double Slit Interference Calculator with verified formulas, SI units, worked numerical examples, and step-by-step guidance on Science Lab Tools.";
 const pagePath = "/calculators/double-slit-interference-calculator";
 
 export const metadata: Metadata = {

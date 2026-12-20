@@ -7,6 +7,7 @@ export type SitemapRoute = {
 export const sitemapRoutes: readonly SitemapRoute[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/about", changeFrequency: "yearly", priority: 0.5 },
+  { path: "/downloads", changeFrequency: "weekly", priority: 0.7 },
   { path: "/editorial-policy", changeFrequency: "yearly", priority: 0.4 },
   { path: "/disclaimer", changeFrequency: "yearly", priority: 0.3 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },

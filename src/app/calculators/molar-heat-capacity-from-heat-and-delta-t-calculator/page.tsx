@@ -6,20 +6,30 @@ import { CalculatorTrustPanel } from "@/components/calculator-trust";
 import { RelatedCalculators } from "@/components/related-calculators";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
+import { absoluteUrl } from "@/lib/seo/url";
 
 const pagePath = "/calculators/molar-heat-capacity-from-heat-and-delta-t-calculator";
-const pageTitle = "Molar Heat Capacity From Heat and Delta T Calculator";
+const pageTitle = "Molar Heat Capacity From Heat and Delta T";
 const pageDescription = "Calculate molar heat capacity from heat and delta t calculator with chemistry formulas, examples, and step-by-step guidance.";
 
 export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
-  alternates: { canonical: pagePath },
+  alternates: { canonical: pagePath, },
   openGraph: {
     title: `${pageTitle} | ${siteConfig.name}`,
     description: pageDescription,
     type: "website",
-    url: pagePath,
+    url: absoluteUrl(pagePath),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -38,6 +48,7 @@ export default function MolarHeatCapacityFromHeatAndDeltaTCalculatorPage() {
   const faqSchema = createFaqSchema(faqItems);
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <section className="tool-page-hero">
         <Container>
           <CalculatorBreadcrumb category="Chemistry" title="Molar Heat Capacity From Heat and Delta T Calculator" />

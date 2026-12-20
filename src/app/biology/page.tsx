@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function BiologyHubPage() {
   return (
     <main className="mx-auto max-w-6xl space-y-10 px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":"Biology Hub & Science OS | ScienceCalcHub","url":"https://sciencecalchub.com/biology"}) }} />
       <section className="rounded-3xl border border-emerald-200/70 bg-white/75 p-8 shadow-sm backdrop-blur dark:border-emerald-900/50 dark:bg-slate-900/70">
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
           ScienceCalcHub Operating System • Biology Branch

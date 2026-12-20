@@ -174,10 +174,17 @@ export default function AskScienceAiDrawer({
   const liveUserPrompts = messages.filter((m) => m.role === "user");
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const syncedPromptRef = useRef<string>("");
 
   useEffect(() => {
-    if (open && initialPrompt && initialPrompt.trim()) {
-      setInput(initialPrompt.trim());
+    const trimmed = initialPrompt?.trim() ?? "";
+    if (!open) {
+      syncedPromptRef.current = "";
+      return;
+    }
+    if (trimmed && syncedPromptRef.current !== trimmed) {
+      syncedPromptRef.current = trimmed;
+      queueMicrotask(() => setInput(trimmed));
     }
   }, [open, initialPrompt]);
 

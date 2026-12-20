@@ -14,8 +14,8 @@ import {
 } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/seo/url";
 
-const pageTitle = "Simple Pendulum Calculator | Step-by-Step Physics Tool";
-const pageDescription = "Calculate period, frequency, length, or local gravitational acceleration for a simple pendulum.";
+const pageTitle = "Simple Pendulum Calculator | Step-by-Step Phy";
+const pageDescription = "Calculate period, frequency, length, or local gravitational acceleration for a simple pendulum. Includes formulas, SI units, worked examples, and step-by-step guidan";
 const pagePath = "/calculators/simple-pendulum-calculator";
 
 export const metadata: Metadata = {
