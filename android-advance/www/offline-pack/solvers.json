@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-20T07:42:34.942Z",
+  "solvers": {
+    "molarity": {
+      "title": "Molarity (M = n / V)",
+      "unit": "mol/L",
+      "fields": [
+        "moles",
+        "volumeL"
+      ],
+      "formula": "n / V"
+    },
+    "density": {
+      "title": "Density (ρ = m / V)",
+      "unit": "kg/m³",
+      "fields": [
+        "massKg",
+        "volumeM3"
+      ],
+      "formula": "m / V"
+    },
+    "force": {
+      "title": "Force (F = m × a)",
+      "unit": "N",
+      "fields": [
+        "massKg",
+        "accelMs2"
+      ],
+      "formula": "m * a"
+    },
+    "ohmsLaw": {
+      "title": "Ohm Law (V = I × R)",
+      "unit": "V",
+      "fields": [
+        "currentA",
+        "resistanceOhm"
+      ],
+      "formula": "I * R"
+    },
+    "kineticEnergy": {
+      "title": "Kinetic Energy (KE = ½mv²)",
+      "unit": "J",
+      "fields": [
+        "massKg",
+        "velocityMs"
+      ],
+      "formula": "0.5 * m * v * v"
+    }
+  }
+}
