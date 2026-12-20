@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:40:22.620Z",
+  "generatedAt": "2026-12-20T07:34:23.243Z",
   "site": "https://sciencecalchub.com",
   "packageName": "com.sciencecalchub.twa",
   "counts": {
@@ -13,13 +13,13 @@
       "id": "catalog-json",
       "path": "/downloads/offline-pack/catalog.json",
       "sizeBytes": 12639,
-      "sha256": "9e78cf72c2943a8c0aabcaa96cd11ca360b858ee6c3975d6fd46cfe02fc6b09c"
+      "sha256": "b9463bec88e354b2bff70441aecce50cda9effb824927954d40fa09ef6002c8c"
     },
     {
       "id": "catalog-gz",
       "path": "/downloads/offline-pack/catalog.json.gz",
       "sizeBytes": 2558,
-      "sha256": "cd2d88b6ee900a855a50b0abd85c9ca53b6ab3d730b734f49eb200accfdef7f1"
+      "sha256": "35e698798eaa35683b86441648995a51fc4c597bdb41d7367625862be92d2f7f"
     }
   ],
   "onlineOnlyFallbacks": {
