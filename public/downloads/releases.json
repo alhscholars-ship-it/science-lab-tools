@@ -1,6 +1,6 @@
 {
   "packageName": "com.sciencecalchub.twa",
-  "generatedAt": "2026-12-20T07:45:14.876Z",
+  "generatedAt": "2026-12-20T07:47:44.377Z",
   "offlineFallback": {
     "aiDrawer": "offline-mode-notice",
     "bundledCatalogs": [
@@ -15,7 +15,7 @@
     "standard": {
       "mode": "standard-lite",
       "version": "0.1.0",
-      "versionCode": 5,
+      "versionCode": 6,
       "channel": "stable",
       "minSupportedVersion": "0.1.0",
       "sha256": "d38c72fbf8f97eecc0b3be42a55748f577377d81d5c0b05302db95ee0145ae62",
@@ -26,11 +26,11 @@
     "advance": {
       "mode": "advance-offline",
       "version": "0.1.0",
-      "versionCode": 5,
+      "versionCode": 6,
       "channel": "stable",
       "minSupportedVersion": "0.1.0",
-      "sha256": "1d3b59f93e3088ab4dcfb0bc4364eb0871ec2e07a38274e5c0ebc06a63246e84",
-      "sizeBytes": 4761959,
+      "sha256": "a6b4ed3bfc79a5cc10c25c3e23199620f48bd7567d11de4e4982450a35928db3",
+      "sizeBytes": 4782260,
       "downloadUrl": "/downloads/ScienceCalcHub-Advance.apk",
       "changelog": "Advance Offline APK with 327 calculators, Biology OS (108 calcs + 108 articles), formulas, templates, and local search."
     }

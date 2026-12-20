@@ -5,53 +5,92 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>ALH Science Hub — Advance Offline</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #070b18; color: #f8fafc; margin: 0; padding: 16px; }
-    .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 12px; }
-    .card { border: 1px solid rgba(34,211,238,.25); background: #0d152b; border-radius: 12px; padding: 14px; }
-    input, select, button { padding: 9px 11px; border-radius: 8px; border: 1px solid #334155; background: #070b18; color: #fff; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; max-height: 240px; overflow: auto; }
-    li button { width: 100%; text-align: left; cursor: pointer; }
-    .muted { color: #94a3b8; font-size: 12px; }
+    :root { --bg:#050812; --card:#0c1428; --line:rgba(34,211,238,.22); --cyan:#67e8f9; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:14px; }
+    .app { max-width:960px; margin:0 auto; display:grid; gap:12px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+    .top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; }
+    .badge { font-size:11px; padding:4px 9px; border-radius:999px; border:1px solid var(--line); color:var(--cyan); }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; }
+    .tabs button { padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:#070c1b; color:var(--text); cursor:pointer; font-weight:600; }
+    .tabs button.active { background:rgba(34,211,238,.16); border-color:var(--cyan); color:#fff; }
+    .hidden { display:none; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:10px; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+    input, select, textarea, button.action { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #26344d; background:#060a16; color:var(--text); }
+    button.action { background:rgba(34,211,238,.18); border-color:var(--cyan); font-weight:700; cursor:pointer; margin-top:10px; }
+    .result { margin-top:12px; padding:12px; border-radius:10px; background:#060a16; border:1px solid var(--line); font-size:18px; font-weight:700; color:var(--cyan); }
+    ul { list-style:none; padding:0; margin:8px 0 0; display:grid; gap:6px; max-height:300px; overflow:auto; }
+    li button { width:100%; text-align:left; padding:9px 11px; border-radius:10px; border:1px solid #1e293b; background:#070c1b; color:var(--text); cursor:pointer; display:flex; flex-direction:column; gap:2px; }
+    li button span { font-size:11px; color:var(--muted); }
+    #routes-list li { padding:7px 10px; border-radius:8px; background:#070c1b; font-size:12px; color:#cbd5e1; }
+    .excerpt { white-space:pre-line; line-height:1.55; font-size:13px; color:#e2e8f0; }
+    .muted { color:var(--muted); font-size:12px; }
+    .notice { border-left:3px solid #f59e0b; padding-left:10px; font-size:12px; color:#fde68a; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1 style="margin:0 0 4px;font-size:20px;">ALH Science Hub — Advance Offline</h1>
-      <div id="status" class="muted">Loading offline pack...</div>
-      <div class="muted" style="margin-top:4px;">AI &amp; Cloud Lab Report Sync: Offline notice mode (other calculators &amp; guidance cached).</div>
-    </div>
-    <div class="card">
-      <h2 style="margin:0 0 6px;font-size:16px;">Offline Calculator Deck</h2>
-      <div class="row">
-        <select id="calc-mode">
-          <option value="molarity">Molarity (n / V)</option>
-          <option value="density">Density (m / V)</option>
-          <option value="force">Force (m × a)</option>
-          <option value="ohms">Ohm Law (I × R)</option>
-          <option value="ke">Kinetic Energy (½mv²)</option>
-        </select>
-        <input id="calc-a" type="number" step="any" placeholder="Input A" />
-        <input id="calc-b" type="number" step="any" placeholder="Input B" />
-        <button id="calc-run" type="button">Calculate</button>
+  <div class="app">
+    <div class="card top">
+      <div>
+        <h1 style="margin:0;font-size:20px;">ALH Science Hub — Advance Offline</h1>
+        <div id="meta" class="muted" style="margin-top:4px;">Loading offline pack...</div>
       </div>
-      <div id="calc-out" style="margin-top:8px;font-weight:600;color:#67e8f9;"></div>
+      <div id="status" class="badge">Initializing...</div>
     </div>
+
+    <div class="card notice">
+      <strong>Offline Fallback:</strong> Cloud AI Drawer aur live server Lab Report sync offline mode mein pause hain; local calculators, guidance articles, aur device notes active hain.
+    </div>
+
     <div class="card">
-      <input id="search" type="search" style="width:100%;box-sizing:border-box;" placeholder="Search calculators, lab reports, Biology OS guides..." />
-      <div class="row" style="align-items:flex-start;">
-        <div style="flex:1;min-width:260px;">
-          <h3 style="margin:8px 0 4px;font-size:14px;">Guidance Pages &amp; Articles (Tap to Read Offline)</h3>
-          <ul id="guides"></ul>
-        </div>
-        <div style="flex:1;min-width:260px;">
-          <h3 style="margin:8px 0 4px;font-size:14px;">Calculator Routes</h3>
-          <ul id="list"></ul>
-        </div>
+      <div class="tabs">
+        <button type="button" class="active" data-tab="solver">Offline Solver Deck</button>
+        <button type="button" data-tab="guides">Guidance &amp; Reader</button>
+        <button type="button" data-tab="routes">Catalog Index</button>
+        <button type="button" data-tab="notes">Lab Notes</button>
+      </div>
+      <div style="margin-top:10px;">
+        <input id="search" type="search" placeholder="Search guidance articles, lab report guides, Biology OS, or calculator routes..." />
       </div>
     </div>
-    <div id="reader" class="card"><p class="muted">Kisi guidance page ya article par tap karein taake offline reader mein khul jaye.</p></div>
+
+    <section class="card" data-panel="solver">
+      <h2 style="margin:0 0 8px;font-size:16px;">Offline Calculator Deck</h2>
+      <label for="solver-select">Select Formula</label>
+      <select id="solver-select"></select>
+      <div id="solver-formula" class="muted" style="margin-top:6px;"></div>
+      <div class="grid2">
+        <div><label id="label-a" for="input-a">Input A</label><input id="input-a" type="number" step="any" /></div>
+        <div><label id="label-b" for="input-b">Input B</label><input id="input-b" type="number" step="any" /></div>
+      </div>
+      <div id="solver-result" class="result">—</div>
+    </section>
+
+    <section class="card hidden" data-panel="guides">
+      <div class="grid2">
+        <div>
+          <h2 style="margin:0;font-size:16px;">Guidance Pages &amp; Articles</h2>
+          <ul id="guides-list"></ul>
+        </div>
+        <div class="card" style="margin:0;background:#070c1b;">
+          <div id="reader-body"><p class="muted">Select an article to read offline.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hidden" data-panel="routes">
+      <h2 style="margin:0;font-size:16px;">Bundled Calculator Routes</h2>
+      <ul id="routes-list"></ul>
+    </section>
+
+    <section class="card hidden" data-panel="notes">
+      <h2 style="margin:0;font-size:16px;">Local Device Lab Notes</h2>
+      <textarea id="notes-box" rows="7" style="margin-top:8px;" placeholder="Write offline observations, formulas, or lab drafts..."></textarea>
+      <button id="save-notes" type="button" class="action">Save Notes Offline</button>
+      <div id="notes-status" class="muted" style="margin-top:6px;"></div>
+    </section>
   </div>
   <script src="./app.js"></script>
 </body>
