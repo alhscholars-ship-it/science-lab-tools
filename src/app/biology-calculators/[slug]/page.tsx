@@ -62,7 +62,7 @@ export default async function BiologyCalculatorPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
 
-      <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+      <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-400 dark:text-slate-300">
         <Link href="/biology" className="hover:underline">Biology Hub</Link>
         <span>/</span>
         <Link href="/biology-calculators" className="hover:underline">Calculators</Link>

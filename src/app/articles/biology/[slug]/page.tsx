@@ -49,7 +49,7 @@ export default async function BiologyArticleDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
       />
 
-      <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+      <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-400 dark:text-slate-300">
         <Link href="/" className="hover:underline">Home</Link>
         <span>/</span>
         <Link href="/articles" className="hover:underline">Articles</Link>
@@ -70,7 +70,7 @@ export default async function BiologyArticleDetailPage({
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           {article.title}
         </h1>
-        <p className="text-xs text-slate-500">{article.authorNote}</p>
+        <p className="text-xs text-slate-400 dark:text-slate-300">{article.authorNote}</p>
         <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
           {article.summary}
         </p>

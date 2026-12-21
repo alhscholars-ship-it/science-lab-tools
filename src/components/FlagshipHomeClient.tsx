@@ -315,29 +315,24 @@ export default function FlagshipHomeClient({ totalCalculators = 130 }: { totalCa
                   return (
                     <div
                       key={item.id}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => setActiveCalc(item.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          setActiveCalc(item.id);
-                        }
-                      }}
-                      className={`flex cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 transition ${
+                      className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 transition ${
                         active
                           ? "border-cyan-400/60 bg-gradient-to-r from-violet-600/20 to-cyan-500/15 text-white shadow-sm shadow-cyan-500/20"
                           : "border-white/5 bg-[#070b17] text-slate-300 hover:border-white/20"
                       }`}
                     >
-                      <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setActiveCalc(item.id)}
+                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
+                      >
                         <span className="font-mono text-xs font-bold text-cyan-300">{item.code}</span>
-                        <span className="text-sm font-bold">{item.name}</span>
-                      </div>
+                        <span className="truncate text-sm font-bold">{item.name}</span>
+                      </button>
                       <Link
                         href={item.href}
-                        onClick={(e) => e.stopPropagation()}
-                        className="text-xs font-bold text-cyan-300 hover:underline"
+                        aria-label={`Open ${item.name}`}
+                        className="shrink-0 text-xs font-bold text-cyan-300 hover:underline"
                       >
                         ↗
                       </Link>

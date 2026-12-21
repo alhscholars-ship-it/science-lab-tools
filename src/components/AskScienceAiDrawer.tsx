@@ -14,23 +14,6 @@ type AiMessage = {
 
 const HISTORY_STORAGE_KEY = "ask_science_ai_drawer_history_v1";
 
-const SAMPLES_DISABLED = [
-  {
-    id: "molarity",
-    label: "Molarity (0.5 mol / 0.25 L)",
-    q: "Calculate molarity for 0.5 mol solute in 0.25 L solution with formula, steps, and SI unit check."
-  },
-  {
-    id: "projectile",
-    label: "Projectile Range (v=20 m/s, θ=45°)",
-    q: "Find horizontal range for v = 20 m/s at 45 degrees with g = 9.81 m/s^2 and show step-by-step reasoning."
-  },
-  {
-    id: "newton",
-    label: "Force (m=12 kg, a=3.5 m/s²)",
-    q: "Explain Newton second law force calculation for m = 12 kg and a = 3.5 m/s^2 with real lab example."
-  }
-];
 
 function formatApiReply(data: unknown): {
   text: string;

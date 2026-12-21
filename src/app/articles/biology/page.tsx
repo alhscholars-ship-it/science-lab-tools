@@ -64,7 +64,7 @@ export default async function BiologyArticlesPage({
             href={`/articles/biology/${article.slug}`}
             className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 transition hover:border-emerald-500 dark:border-slate-800 dark:bg-slate-900/70"
           >
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex items-center justify-between text-xs text-slate-400 dark:text-slate-300">
               <span>{article.level}</span>
               <span>{article.readingMinutes} min read</span>
             </div>
