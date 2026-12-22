@@ -408,6 +408,7 @@ export function ScienceTutorBox() {
                   </div>
                 )}
                 {msg.imagePreview && (
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={msg.imagePreview}
                     alt={msg.imageName || "Uploaded image"}
@@ -453,6 +454,7 @@ export function ScienceTutorBox() {
 
           {selectedImage && (
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={selectedImage.dataUrl}
                 alt={selectedImage.name}
