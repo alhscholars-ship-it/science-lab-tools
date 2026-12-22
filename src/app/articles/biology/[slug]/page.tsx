@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BIOLOGY_ARTICLES, getBiologyArticleBySlug } from "@/content/articles/biology/registry";
+import {
+  getBiologyResearchCitations,
+  getRelatedBiologyArticles,
+} from "@/content/biology/cross-links";
 import { getBiologyCalculatorBySlug } from "@/content/biology/calculators";
 
 export function generateStaticParams() {
@@ -126,6 +130,32 @@ export default async function BiologyArticleDetailPage({
             {article.examTips.map((tip) => <li key={tip}>{tip}</li>)}
           </ul>
         </div>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 dark:border-slate-800 dark:bg-slate-900/70">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Related Biology Articles</h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {getRelatedBiologyArticles(article, 4).map((rel) => (
+            <Link
+              key={rel.slug}
+              href={`/articles/biology/${rel.slug}`}
+              className="rounded-xl border border-slate-200/80 p-3.5 text-sm font-semibold text-emerald-800 transition hover:border-emerald-500/60 dark:border-slate-700 dark:text-emerald-200"
+            >
+              {rel.title}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 dark:border-slate-800 dark:bg-slate-900/70">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+          Research Citations &amp; Verification Standards
+        </h2>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
+          {getBiologyResearchCitations(article).standards.map((std) => (
+            <li key={std}>{std}</li>
+          ))}
+        </ul>
       </section>
 
       <div className="flex flex-wrap gap-3">

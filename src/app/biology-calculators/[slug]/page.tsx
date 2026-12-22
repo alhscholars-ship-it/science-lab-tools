@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BiologyCalculatorClient } from "@/components/biology/BiologyCalculatorClient";
 import { BIOLOGY_CALCULATORS, getBiologyCalculatorBySlug } from "@/content/biology/calculators";
+import { getBiologyResearchCitations } from "@/content/biology/cross-links";
 
 export function generateStaticParams() {
   return BIOLOGY_CALCULATORS.map((c) => ({ slug: c.slug }));
@@ -115,6 +116,22 @@ export default async function BiologyCalculatorPage({
           </div>
         </section>
       ) : null}
+      <section className="rounded-2xl border border-slate-200/80 bg-white/75 p-5 dark:border-slate-800 dark:bg-slate-900/60">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+          Reference &amp; Unit Standards
+        </h2>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
+          {getBiologyResearchCitations({
+            slug: spec.slug,
+            calculatorSlug: spec.slug,
+            category: spec.category,
+            categoryLabel: spec.category.replace(/-/g, " "),
+          }).standards.map((std) => (
+            <li key={std}>{std}</li>
+          ))}
+        </ul>
+      </section>
+
     </main>
   );
 }
