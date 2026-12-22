@@ -19,6 +19,7 @@ export function BiologyCalculatorClient({ spec }: Props) {
   }, [spec.inputs]);
 
   const [values, setValues] = useState<Record<string, number>>(initialValues);
+  const [copied, setCopied] = useState(false);
   const output = useMemo(() => evaluateBiologyCalculator(spec, values), [spec, values]);
 
   return (
@@ -68,6 +69,31 @@ export function BiologyCalculatorClient({ spec }: Props) {
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 dark:border-emerald-900 dark:bg-emerald-950/40">
         {output.ok ? (
           <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setValues(initialValues);
+                    setCopied(false);
+                  }}
+                  className="rounded-lg border border-slate-300 bg-white/80 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  Reset Defaults
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const summary = `${spec.name}: ${output.primaryValue} ${output.unit} (${spec.formulaDisplay})`;
+                    navigator.clipboard?.writeText(summary).catch(() => {});
+                    setCopied(true);
+                  }}
+                  className="rounded-lg border border-emerald-500/50 bg-white/80 px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-50 dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-200"
+                >
+                  {copied ? "Copied" : "Copy Summary"}
+                </button>
+              </div>
+            </div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                 {output.primaryLabel}
