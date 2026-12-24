@@ -7,7 +7,7 @@ import { ApkChooserTrigger } from "@/components/dual-mode/apk-chooser-trigger";
 export const metadata: Metadata = {
   title: "APK Downloads",
   description:
-    "Download Standard TWA APK for ScienceCalcHub with calculators, Biology OS, and formulas.",
+    "Download the official Standard TWA APK for ScienceCalcHub to access 219+ science calculators, Biology OS tools, lab templates, and formulas.",
   alternates: { canonical: "/downloads" },
   openGraph: {
     title: `APK Downloads | ${siteConfig.name}`,
