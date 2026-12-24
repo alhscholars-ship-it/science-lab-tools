@@ -1,6 +1,6 @@
 {
   "packageName": "com.sciencecalchub.twa",
-  "generatedAt": "2026-12-24T15:46:45.000Z",
+  "generatedAt": "2026-12-24T15:55:46.000Z",
   "channels": {
     "standard": {
       "mode": "standard-lite",
@@ -8,10 +8,10 @@
       "versionCode": 7,
       "channel": "stable",
       "minSupportedVersion": "0.1.0",
-      "sha256": "561e038fa952f3399934a17cf5725f39ba20ef7c4ff845dde009b68ee3c987a5",
-      "sizeBytes": 1582195,
+      "sha256": "ec2ca478605c803440154717df4d6fd2f1ac58937faf81df0d9b80ce39756bd6",
+      "sizeBytes": 1627656,
       "downloadUrl": "/downloads/ScienceCalcHub.apk",
-      "changelog": "Updated TWA APK with #050812 dark splash, portrait lock, and synced release digest."
+      "changelog": "Signed TWA APK with #050812 dark splash, portrait lock, and synced digest."
     }
   }
 }
