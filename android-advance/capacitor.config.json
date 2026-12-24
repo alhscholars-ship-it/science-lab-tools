@@ -1,8 +1,0 @@
-{
-  "appId": "com.sciencecalchub.advance",
-  "appName": "ScienceCalcHub Advance",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  }
-}

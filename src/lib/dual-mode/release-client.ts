@@ -1,4 +1,4 @@
-export type AppMode = 'standard-lite' | 'advance-offline';
+export type AppMode = 'standard-lite';
 
 export interface ReleaseChannelEntry {
   mode: AppMode;
@@ -21,7 +21,6 @@ export interface ReleasesManifest {
   };
   channels: {
     standard?: ReleaseChannelEntry;
-    advance?: ReleaseChannelEntry;
   };
 }
 
@@ -36,7 +35,7 @@ const MODE_STORAGE_KEY = 'alh_science_hub_app_mode_v1';
 export function getSavedAppMode(): AppMode | null {
   if (typeof window === 'undefined') return null;
   const val = window.localStorage.getItem(MODE_STORAGE_KEY);
-  return val === 'advance-offline' || val === 'standard-lite' ? val : null;
+  return val === 'standard-lite' ? val : null;
 }
 
 export function saveAppMode(mode: AppMode): void {
@@ -56,11 +55,11 @@ export async function fetchReleasesManifest(): Promise<ReleasesManifest | null> 
 
 export function evaluateReleaseUpdate(
   manifest: ReleasesManifest,
-  mode: AppMode,
+  _mode: AppMode,
   currentVersionCode: number,
   currentVersion = '0.1.0',
 ): UpdateCheckResult {
-  const target = mode === 'advance-offline' ? manifest.channels.advance : manifest.channels.standard;
+  const target = manifest.channels.standard;
   if (!target) {
     return { hasUpdate: false, requiresForceUpdate: false };
   }
@@ -71,5 +70,5 @@ export function evaluateReleaseUpdate(
 }
 
 export function getOfflineAiFallbackMessage(): string {
-  return 'Offline Mode: Live cloud AI routes unavailable hain. Bundled calculators, Biology OS (108 calcs + 108 articles), formulas, aur local search offline kaam kar rahe hain.';
+  return 'Offline Mode: Live cloud AI routes unavailable hain. Standard web/TWA app ke liye internet connection zaroori hai.';
 }

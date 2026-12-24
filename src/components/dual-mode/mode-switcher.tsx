@@ -47,8 +47,7 @@ function getOfflineSnapshot(): boolean {
 }
 
 export function DualModeSwitcher() {
-  const rawMode = useSyncExternalStore(subscribeMode, getModeSnapshot, () => 'standard-lite' as AppMode);
-  const mode: AppMode = rawMode === 'advance-offline' ? 'advance-offline' : 'standard-lite';
+  const mode = useSyncExternalStore(subscribeMode, getModeSnapshot, () => 'standard-lite' as AppMode);
   const isOffline = useSyncExternalStore(subscribeOnlineStatus, getOfflineSnapshot, () => false);
   const [manifest, setManifest] = useState<ReleasesManifest | null>(null);
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
@@ -75,35 +74,25 @@ export function DualModeSwitcher() {
     }
   };
 
-  const activeEntry =
-    mode === 'advance-offline' ? manifest?.channels?.advance : manifest?.channels?.standard;
+  const activeEntry = manifest?.channels?.standard;
 
   return (
-    <section aria-label="Dual-Mode APK & Offline Switcher" className="rounded-xl border p-4 space-y-3">
+    <section aria-label="APK & Offline Status" className="rounded-xl border p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold">ALH Science Hub — Dual-Mode</h2>
+          <h2 className="text-base font-semibold">ALH Science Hub — Standard Release</h2>
           <p className="text-xs opacity-80">
-            Active: <strong>{mode === 'advance-offline' ? 'Advance Offline' : 'Standard / Online-Lite'}</strong>
+            Active: <strong>Standard / Online-Lite</strong>
             {activeEntry ? ` · v${activeEntry.version} (#${activeEntry.versionCode})` : ''}
           </p>
         </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => chooseMode('standard-lite')}
-            className="rounded-md border px-3 py-1.5 text-xs font-medium"
-          >
-            Standard / Online-Lite
-          </button>
-          <button
-            type="button"
-            onClick={() => chooseMode('advance-offline')}
-            className="rounded-md border px-3 py-1.5 text-xs font-medium"
-          >
-            Advance Offline
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => chooseMode('standard-lite')}
+          className="rounded-md border px-3 py-1.5 text-xs font-medium"
+        >
+          Standard / Online-Lite
+        </button>
       </div>
 
       {updateInfo?.hasUpdate && updateInfo.target && (
