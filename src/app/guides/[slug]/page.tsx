@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
 import { scienceGuides } from "@/content/guides/registry";
-import { scienceFormulas } from "@/content/formulas/registry";
+import { scienceFormulas } from "@/engines/content";
 import {
   createArticleSchema,
   createBreadcrumbSchema,

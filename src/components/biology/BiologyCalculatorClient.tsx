@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { evaluateBiologyCalculator } from "@/lib/biology/engine";
+import { evaluateBiologyCalculator } from "@/engines/bio";
 import type { BiologyCalculatorSpec } from "@/lib/biology/types";
 
 type Props = {

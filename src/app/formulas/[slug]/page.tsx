@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/container";
-import { scienceFormulas } from "@/content/formulas/registry";
+import { scienceFormulas } from "@/engines/content";
 import {
   createArticleSchema,
   createBreadcrumbSchema,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BiologyCalculatorClient } from "@/components/biology/BiologyCalculatorClient";
-import { BIOLOGY_CALCULATORS, getBiologyCalculatorBySlug } from "@/content/biology/calculators";
+import { BIOLOGY_CALCULATORS, getBiologyCalculatorBySlug } from "@/engines/bio";
 import { getBiologyResearchCitations } from "@/content/biology/cross-links";
 
 export function generateStaticParams() {

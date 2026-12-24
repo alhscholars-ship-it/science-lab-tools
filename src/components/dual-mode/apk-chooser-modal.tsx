@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { fetchReleasesManifest, type ReleasesManifest } from '@/lib/dual-mode/release-client';
+import { fetchReleasesManifest, type ReleasesManifest } from '@/engines/release';
 
 interface ApkChooserModalProps {
   open: boolean;

@@ -10,7 +10,7 @@ import {
   getOfflineAiFallbackMessage,
   getSavedAppMode,
   saveAppMode,
-} from '@/lib/dual-mode/release-client';
+} from '@/engines/release';
 
 const CURRENT_VERSION_CODE = 1;
 const CURRENT_VERSION = '0.1.0';

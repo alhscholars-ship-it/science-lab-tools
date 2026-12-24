@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BIOLOGY_CATEGORIES } from "@/content/biology/categories";
-import { BIOLOGY_CALCULATORS, BIOLOGY_CALCULATOR_COUNT } from "@/content/biology/calculators";
+import { BIOLOGY_CALCULATORS, BIOLOGY_CALCULATOR_COUNT } from "@/engines/bio";
 
 export const metadata: Metadata = {
   title: "Biology Calculators",
