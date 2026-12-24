@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { createFaqSchema } from "@/lib/seo/schema";
+import { createBreadcrumbSchema, createFaqSchema, createWebApplicationSchema, serializeJsonLd } from "@/lib/seo/schema";
 import { CalculatorBreadcrumb } from "@/components/calculator-breadcrumb";
 import { CombustionHydrogenMolesFromH2oCalculator } from "@/components/calculators/combustion-hydrogen-moles-from-h2o-calculator";
 import { CalculatorTrustPanel } from "@/components/calculator-trust";
@@ -46,9 +46,13 @@ const faqItems = [
 
 export default function CombustionHydrogenMolesFromH2oCalculatorPage() {
   const faqSchema = createFaqSchema(faqItems);
+  const webAppSchema = createWebApplicationSchema({ name: pageTitle, description: pageDescription, path: pagePath });
+  const breadcrumbSchema = createBreadcrumbSchema({ pageName: pageTitle, pagePath, parentName: "Calculators", parentPath: "/calculators" });
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(webAppSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }} />
       <section className="tool-page-hero">
         <Container>
           <CalculatorBreadcrumb category="Chemistry" title="Combustion Hydrogen Moles From H2O Calculator" />

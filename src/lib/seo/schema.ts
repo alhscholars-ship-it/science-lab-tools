@@ -185,6 +185,18 @@ export function createArticleSchema({
     headline,
     description,
     url: absoluteUrl(path),
+    datePublished: "2026-12-01",
+    dateModified: "2026-12-24",
+    author: {
+      "@type": "Organization",
+      name: "ScienceCalcHub Editorial Team",
+      url: absoluteUrl("/about"),
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "ScienceCalcHub",
+      url: absoluteUrl("/"),
+    },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": absoluteUrl(path),

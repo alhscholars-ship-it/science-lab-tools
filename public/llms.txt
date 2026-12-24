@@ -1,0 +1,30 @@
+# ScienceCalcHub (sciencecalchub.com)
+
+> Free interactive science calculators, biology tools, chemistry & physics solvers, formula libraries, lab report guides, and printable experiment templates for students and educators.
+
+## Core Hubs
+- Homepage: https://sciencecalchub.com/
+- All Calculators (219+): https://sciencecalchub.com/calculators
+- Physics Calculators: https://sciencecalchub.com/physics-calculators
+- Chemistry Calculators: https://sciencecalchub.com/chemistry-calculators
+- Laboratory Calculators: https://sciencecalchub.com/laboratory-calculators
+- Biology Hub: https://sciencecalchub.com/biology
+- Biology Calculators: https://sciencecalchub.com/biology-calculators
+- Biology Articles: https://sciencecalchub.com/articles/biology
+- Science Formulas Library: https://sciencecalchub.com/formulas
+- Science Guides: https://sciencecalchub.com/guides
+- AI Science Tools: https://sciencecalchub.com/ai-tools
+- Experiment Lab: https://sciencecalchub.com/experiment-lab
+- Science Studio: https://sciencecalchub.com/studio
+
+## Lab Reports & Templates
+- Lab Reports Hub: https://sciencecalchub.com/lab-reports
+- How to Write a Lab Report: https://sciencecalchub.com/lab-reports/how-to-write-a-lab-report
+- Lab Report Template: https://sciencecalchub.com/lab-reports/lab-report-template
+- Printable Templates Hub: https://sciencecalchub.com/templates
+- Scientific Method Hub: https://sciencecalchub.com/scientific-method
+- Downloads (Android APK & Resources): https://sciencecalchub.com/downloads
+
+## Machine-Readable Discovery
+- Sitemap: https://sciencecalchub.com/sitemap.xml
+- Robots: https://sciencecalchub.com/robots.txt
