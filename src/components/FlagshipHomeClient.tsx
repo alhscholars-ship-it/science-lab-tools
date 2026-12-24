@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionIcon } from "@/components/layout/section-icons";
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
@@ -246,7 +248,7 @@ export default function FlagshipHomeClient({ totalCalculators = 130 }: { totalCa
               >
                 Build Experiment Plan
               </Link>
-              <Link href="/biology" className="rounded-xl border border-emerald-400/50 bg-emerald-600/20 px-5 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/30">Biology System</Link>
+              <Link href="/biology" className="rounded-xl border border-emerald-400/50 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 px-5 py-2.5 text-sm font-semibold text-emerald-200 shadow-[0_0_20px_rgba(16,185,129,0.16)] transition hover:border-emerald-300/70 hover:bg-emerald-500/30"><span className="inline-flex items-center gap-1.5"><SectionIcon name="biology" className="h-3.5 w-3.5" framed={false} /><span>Biology System</span></span></Link>
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}

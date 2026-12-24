@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { SectionIcon, type SectionIconKey } from "@/components/layout/section-icons";
 
 function ToroidalBrandMark() {
   return (
@@ -34,22 +35,34 @@ function ToroidalBrandMark() {
   );
 }
 
+function resolveCategoryIcon(href: string): SectionIconKey {
+  if (href.includes("calculators") || href.includes("calculate")) return "calculators";
+  if (href.includes("formulas")) return "formulas";
+  if (href.includes("lab-reports") || href.includes("report")) return "reports";
+  if (href.includes("experiment")) return "experiments";
+  if (href.includes("studio")) return "studio";
+  if (href.includes("biology")) return "biology";
+  if (href.includes("template")) return "templates";
+  if (href.includes("download")) return "downloads";
+  return "guides";
+}
+
 export function SiteHeader() {
   const cats = Array.isArray(siteConfig.categories) ? siteConfig.categories : [];
 
   return (
     <header className="sticky top-0 z-40 border-b border-cyan-400/15 bg-[#050812]/90 text-[#f8fafc] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
-        <Link href="/" className="group flex min-w-0 items-center gap-2 sm:gap-3">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap">
           <ToroidalBrandMark />
-          <span className="min-w-0 leading-tight">
-            <span className="flex items-center gap-1.5 truncate text-xs sm:text-sm font-extrabold tracking-tight text-white">
+          <span className="flex flex-col leading-tight whitespace-nowrap">
+            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold tracking-tight text-white whitespace-nowrap">
               <span>ALH Science Hub</span>
-              <span className="hidden md:inline-block rounded border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.2 font-mono text-[9px] font-bold tracking-wider text-cyan-200">
+              <span className="hidden md:inline-block rounded border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-cyan-200">
                 ALH
               </span>
             </span>
-            <span className="hidden sm:block font-mono text-[10px] tracking-widest text-cyan-300/85 uppercase">
+            <span className="hidden sm:block font-mono text-[10px] tracking-widest text-cyan-300/85 uppercase whitespace-nowrap">
               Command • Calculate • Verify
             </span>
           </span>
@@ -57,15 +70,16 @@ export function SiteHeader() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-5 text-xs font-semibold text-slate-300 lg:flex"
+          className="hidden items-center gap-2 text-[11px] font-semibold text-slate-200 lg:flex"
         >
           {cats.map((cat) => (
             <Link
               key={cat.href}
               href={cat.href}
-              className="transition hover:text-cyan-300"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/5 bg-white/[0.02] px-2.5 py-1.5 transition hover:border-cyan-400/35 hover:bg-cyan-400/10 hover:text-cyan-200"
             >
-              {cat.name}
+              <SectionIcon name={resolveCategoryIcon(cat.href)} className="h-3.5 w-3.5 text-cyan-300/80" />
+              <span>{cat.name}</span>
             </Link>
           ))}
         </nav>
@@ -75,7 +89,10 @@ export function SiteHeader() {
             href="/search"
             className="whitespace-nowrap rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 sm:px-3.5 py-1.5 text-xs font-bold text-cyan-200 transition hover:border-cyan-400/60 hover:bg-cyan-400/20"
           >
-            Search Tools
+            <span className="inline-flex items-center gap-1.5">
+              <SectionIcon name="search" className="h-3.5 w-3.5" framed={false} />
+              <span>Search Tools</span>
+            </span>
           </Link>
 
           <a
@@ -95,9 +112,10 @@ export function SiteHeader() {
                   <Link
                     key={cat.href}
                     href={cat.href}
-                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-2"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2"
                   >
-                    {cat.name}
+                    <SectionIcon name={resolveCategoryIcon(cat.href)} className="h-3.5 w-3.5 text-cyan-300/80" />
+                    <span>{cat.name}</span>
                   </Link>
                 ))}
               </div>
