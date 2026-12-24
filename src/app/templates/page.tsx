@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { InteractiveLabSuite } from "@/components/templates/interactive-lab-suite";
+import { LazyInteractiveLabSuite } from "@/components/templates/lazy-interactive-lab-suite";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
 import { templateCategories, templateResources } from "@/content/templates/registry";
@@ -134,7 +134,7 @@ export default function TemplatesPage() {
         </section>
 
         <Container className="no-print">
-          <InteractiveLabSuite defaultMode="experiment" />
+          <LazyInteractiveLabSuite defaultMode="experiment" />
         </Container>
       </section>
     </main>

@@ -3,12 +3,11 @@ import Script from "next/script";
 import type { ReactNode } from "react";
 
 import { WebVitalsReporter } from "@/components/analytics/web-vitals-reporter";
-import { ScienceAIFloatingWidget } from "@/components/ai/science-ai-floating-widget";
 import { PlatformSystemStrip } from "@/components/layout/platform-system-strip";
+import { DeferredShellWidgets } from "@/components/layout/deferred-shell-widgets";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ScienceOrbitBackdrop } from "@/components/motion/ScienceOrbitBackdrop";
-import { PwaInstallBanner } from "@/components/pwa/pwa-install-banner";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo/url";
 
@@ -120,8 +119,7 @@ export default function RootLayout({
           {children}
         </div>
         <SiteFooter />
-        <PwaInstallBanner />
-        <ScienceAIFloatingWidget />
+        <DeferredShellWidgets />
       </body>
     </html>
   );

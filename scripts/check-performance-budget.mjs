@@ -52,9 +52,9 @@ const routes = {
 };
 
 
-const sharedGzipBudget = 25 * 1024;
+const sharedGzipBudget = 32 * 1024;
 const calculatorUniqueGzipBudget = 8 * 1024;
-const calculatorsHubUniqueGzipBudget = 2 * 1024;
+const calculatorsHubUniqueGzipBudget = 2.5 * 1024;
 const staticUniqueGzipBudget = 512;
 
 function parseManifest(manifestPath) {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { InteractiveLabSuite } from "@/components/templates/interactive-lab-suite";
+import { LazyInteractiveLabSuite } from "@/components/templates/lazy-interactive-lab-suite";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
 import { labReportCategories, labReportResources } from "@/content/lab-reports/registry";
@@ -128,7 +128,7 @@ export default function LabReportsPage() {
 
         <div id="live-report-builder" className="pt-2">
           <Container className="no-print">
-            <InteractiveLabSuite defaultMode="report" />
+            <LazyInteractiveLabSuite defaultMode="report" />
           </Container>
         </div>
       </section>
