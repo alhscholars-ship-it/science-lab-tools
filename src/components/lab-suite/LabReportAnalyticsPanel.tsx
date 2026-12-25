@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { LabRegressionChart } from "./LabRegressionChart";
 import {
   analyzeLabTrials,
   computeReportChecksum,
@@ -73,6 +74,7 @@ export function LabReportAnalyticsPanel({
         </div>
       </div>
 
+      <LabRegressionChart trials={trials} outliers={report.outliers} xLabel="Independent (X)" yLabel="Dependent (Y)" />
       {report.qcWarnings.length > 0 && (
         <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-amber-300 print:text-amber-800">
           {report.qcWarnings.map((warn) => (
