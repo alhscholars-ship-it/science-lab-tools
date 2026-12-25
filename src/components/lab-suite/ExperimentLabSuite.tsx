@@ -513,7 +513,7 @@ export default function ExperimentLabSuite() {
                 ))}
               </tbody>
             </table>
-            <LabReportAnalyticsPanel title={title} subject={subject} trials={trials.map((t) => ({ label: t.label, independentValue: t.independentValue, dependentValue: t.dependentValue }))} />
+            <LabReportAnalyticsPanel title={title} subject={subject} independentLabel={independentVar} dependentLabel={dependentVar} trials={trials.map((t) => ({ label: t.label, independentValue: t.independentValue, dependentValue: t.dependentValue }))} />
           </div>
 
           <div>

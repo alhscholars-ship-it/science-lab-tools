@@ -11,12 +11,16 @@ import {
 interface LabReportAnalyticsPanelProps {
   title: string;
   subject: string;
+  independentLabel?: string;
+  dependentLabel?: string;
   trials: LabTrialInput[];
 }
 
 export function LabReportAnalyticsPanel({
   title,
   subject,
+  independentLabel,
+  dependentLabel,
   trials,
 }: LabReportAnalyticsPanelProps) {
   const [checksum, setChecksum] = useState<string>("computing...");
@@ -74,7 +78,7 @@ export function LabReportAnalyticsPanel({
         </div>
       </div>
 
-      <LabRegressionChart trials={trials} outliers={report.outliers} xLabel="Independent (X)" yLabel="Dependent (Y)" />
+      <LabRegressionChart trials={trials} outliers={report.outliers} xLabel={independentLabel || subject} yLabel={dependentLabel || "Trial Value"} />
       {report.qcWarnings.length > 0 && (
         <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-amber-300 print:text-amber-800">
           {report.qcWarnings.map((warn) => (
