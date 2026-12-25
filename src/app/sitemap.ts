@@ -7,7 +7,7 @@ import { sitemapRoutes } from "@/content/site-routes";
 import { scienceAITools } from "@/content/ai-tools/registry";
 
 const productionOrigin = "https://sciencecalchub.com";
-const lastModifiedDate = new Date("2026-12-24T00:00:00.000Z");
+const lastModifiedDate = new Date();
 
 const flagshipPaths = new Set<string>([
   "/calculators/measurement-uncertainty-calculator",

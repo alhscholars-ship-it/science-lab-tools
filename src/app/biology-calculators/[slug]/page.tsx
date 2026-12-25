@@ -17,10 +17,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const spec = getBiologyCalculatorBySlug(slug);
   if (!spec) return { title: "Biology Calculator Not Found" };
+  const canonicalPath = `/biology-calculators/${spec.slug}`;
+  const fullTitle = `${spec.name} | ScienceCalcHub`;
   return {
-    title: `${spec.name} | ScienceCalcHub`,
+    title: fullTitle,
     description: spec.summary,
-    alternates: { canonical: `/biology-calculators/${spec.slug}` },
+    alternates: { canonical: canonicalPath },
+    openGraph: {
+      title: fullTitle,
+      description: spec.summary,
+      url: `https://sciencecalchub.com${canonicalPath}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: spec.summary,
+    },
   };
 }
 
