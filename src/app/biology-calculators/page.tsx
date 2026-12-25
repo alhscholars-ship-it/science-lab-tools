@@ -23,7 +23,7 @@ export default async function BiologyCalculatorsDirectoryPage({
 
   return (
     <main className="mx-auto max-w-6xl space-y-8 px-4 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":"All <BIOLOGY_CALCULATOR_COUNT> Biology Calculators | ScienceCalcHub","url":"https://sciencecalchub.com/biology-calculators"}) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"WebPage",name: `All ${BIOLOGY_CALCULATOR_COUNT} Biology Calculators | ScienceCalcHub`,"url":"https://sciencecalchub.com/biology-calculators"}) }} />
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
           Biology Directory ({items.length} shown of {BIOLOGY_CALCULATOR_COUNT})
