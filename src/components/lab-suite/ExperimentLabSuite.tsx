@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { LabReportAnalyticsPanel } from "./LabReportAnalyticsPanel";
 
 type TrialRow = {
   id: number;
@@ -512,6 +513,7 @@ export default function ExperimentLabSuite() {
                 ))}
               </tbody>
             </table>
+            <LabReportAnalyticsPanel title={title} subject={subject} trials={trials.map((t) => ({ label: t.label, independentValue: t.independentValue, dependentValue: t.dependentValue }))} />
           </div>
 
           <div>
