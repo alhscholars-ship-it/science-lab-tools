@@ -23,6 +23,12 @@ export const siteConfig = {
   creator: "ALH Scholars",
   categories: [
     {
+      name: "Biology OS & Hub",
+      description:
+        "Explore biology calculators, worked derivations, and full study articles in our 1st priority track.",
+      href: "/biology",
+    },
+    {
       name: "Calculate",
       description:
         "Solve common chemistry, physics, and laboratory calculations with guided steps.",

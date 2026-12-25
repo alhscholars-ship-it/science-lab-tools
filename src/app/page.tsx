@@ -7,11 +7,26 @@ import { BIOLOGY_CALCULATOR_COUNT } from "@/content/biology/calculators";
 import { BIOLOGY_ARTICLE_COUNT } from "@/content/articles/biology/registry";
 
 export const metadata: Metadata = {
-  title: "ALH Science Hub — Interactive Calculators, Formulas & Lab Workspace",
+  title: "Free Science Calculators, Biology OS & Lab Solver | ALH Science Hub",
   description:
-    "Solve chemistry, physics, biology, and lab calculations with step-by-step reasoning, formula guides, experiment planning, and printable lab report templates.",
+    "200+ free chemistry, physics, biology, and lab calculators with step-by-step worked examples, formulas, experiment planners, and printable PDF lab report templates.",
   robots: { index: true, follow: true },
-  alternates: { canonical: "/" }
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Free Science Calculators, Biology OS & Lab Solver | ALH Science Hub",
+    description:
+      "Solve chemistry, physics, biology, and lab calculations instantly with step-by-step workings, worked examples, and printable lab templates.",
+    url: "https://sciencecalchub.com/",
+    siteName: "ALH Science Hub",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Science Calculators, Biology OS & Lab Solver",
+    description:
+      "200+ interactive science calculators with step-by-step workings, formula guides, and printable lab templates.",
+  },
 };
 
 const jsonLd = {
