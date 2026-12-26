@@ -7,11 +7,7 @@ import sitemap from "../sitemap";
 import { BIOLOGY_CALCULATORS } from "@/content/biology/calculators";
 import { BIOLOGY_ARTICLES } from "@/content/articles/biology/registry";
 import { calculators } from "../../content/calculators/registry";
-import { scienceAITools } from "../../content/ai-tools/registry";
-import {
-  formulaCategories,
-  scienceFormulas,
-} from "../../content/formulas/registry";
+import { scienceFormulas } from "../../content/formulas/registry";
 import { scienceGuides } from "../../content/guides/registry";
 
 const productionOrigin = "https://sciencecalchub.com";
@@ -45,11 +41,7 @@ describe("sitemap", () => {
     const staticPageRoutes = discoverPageRoutes();
 
     const dynamicPageRoutes = [
-      ...scienceAITools.map(({ slug }) => `/ai-tools/${slug}`),
       ...scienceFormulas.map(({ slug }) => `/formulas/${slug}`),
-      ...formulaCategories.map(
-        (category) => `/formulas/category/${category.toLowerCase()}`,
-      ),
       ...scienceGuides.map(({ slug }) => `/guides/${slug}`),
     ];
 

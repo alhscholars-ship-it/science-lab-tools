@@ -4,7 +4,6 @@ import { calculators } from "@/content/calculators/registry";
 import { scienceFormulas } from "@/content/formulas/registry";
 import { scienceGuides } from "@/content/guides/registry";
 import { sitemapRoutes } from "@/content/site-routes";
-import { scienceAITools } from "@/content/ai-tools/registry";
 
 const productionOrigin = "https://sciencecalchub.com";
 const lastModifiedDate = new Date();
@@ -84,14 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
 
-  const aiToolEntries: MetadataRoute.Sitemap = scienceAITools.map(
-    ({ href }) => ({
-      url: productionUrl(href),
-      lastModified: lastModifiedDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }),
-  );
+  const aiToolEntries: MetadataRoute.Sitemap = [];
 
   const merged = [
     ...staticEntries,
