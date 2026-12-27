@@ -39,6 +39,11 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-xs">
             <li><Link href="/about" className="hover:text-cyan-300">About</Link></li>
             <li><Link href="/editorial-policy" className="hover:text-cyan-300">Editorial Policy</Link></li>
+            <li><Link href="/authors" className="hover:text-cyan-300">Authors</Link></li>
+            <li><Link href="/methodology" className="hover:text-cyan-300">Methodology</Link></li>
+            <li><Link href="/references" className="hover:text-cyan-300">References</Link></li>
+            <li><Link href="/disclaimer" className="hover:text-cyan-300">Disclaimer</Link></li>
+            <li><Link href="/contact" className="hover:text-cyan-300">Contact</Link></li>
             <li><Link href="/privacy-policy" className="hover:text-cyan-300">Privacy Policy</Link></li>
             <li><Link href="/terms-of-use" className="hover:text-cyan-300">Terms of Use</Link></li>
           </ul>
