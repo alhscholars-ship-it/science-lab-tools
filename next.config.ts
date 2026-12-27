@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
         headers: embedHeaders,
       },
       {
-        source: "/(.*)",
+        source: "/((?!embed(?:/|$)).*)",
         headers: baseHeaders,
       },
     ];
