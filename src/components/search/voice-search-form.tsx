@@ -54,7 +54,7 @@ export function VoiceSearchForm({ initialQuery, quickQueries }: VoiceSearchFormP
 
     const Ctor = getSpeechRecognitionCtor();
     if (!Ctor) {
-      setVoiceStatus("Voice search is not supported in this browser.");
+      setVoiceStatus("Firefox voice search support nahi karta — Chrome, Edge ya Safari mein try karein.");
       return;
     }
 
@@ -68,7 +68,7 @@ export function VoiceSearchForm({ initialQuery, quickQueries }: VoiceSearchFormP
       const transcript = last?.[0]?.transcript?.trim() ?? "";
       if (transcript) {
         setQuery(transcript);
-        setVoiceStatus(last.isFinal ? `Heard: "${transcript}"` : "Listening...");
+        setVoiceStatus(last.isFinal ? `Heard: "${transcript}" — searching...` : `Listening: "${transcript}"`);
         if (last.isFinal) {
           setTimeout(() => {
             formRef.current?.requestSubmit();
@@ -79,7 +79,7 @@ export function VoiceSearchForm({ initialQuery, quickQueries }: VoiceSearchFormP
 
     recognition.onerror = () => {
       setListening(false);
-      setVoiceStatus("Mic permission denied or no speech detected.");
+      setVoiceStatus("Mic permission allow karein ya dobara bolein.");
     };
 
     recognition.onend = () => {
@@ -88,7 +88,7 @@ export function VoiceSearchForm({ initialQuery, quickQueries }: VoiceSearchFormP
 
     recognitionRef.current = recognition;
     setListening(true);
-    setVoiceStatus("Speak now (e.g., molarity, density, ohm)...");
+    setVoiceStatus("Bolna shuru karein (e.g., molarity, density, ohm)...");
     recognition.start();
   }
 
@@ -107,49 +107,51 @@ export function VoiceSearchForm({ initialQuery, quickQueries }: VoiceSearchFormP
         What do you need help with?
       </label>
 
-      <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-        <div className="relative flex flex-1 items-center">
-          <input
-            id="site-search-query"
-            name="q"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Try molarity, hypothesis, graphing, or percent error"
-            maxLength={100}
-            autoFocus
-            className="w-full rounded-xl border border-white/15 bg-[#060a15] py-3 pr-12 pl-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
-          />
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+        <input
+          id="site-search-query"
+          name="q"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Try molarity, hypothesis, graphing, or percent error"
+          maxLength={100}
+          autoFocus
+          className="flex-1 rounded-xl border border-white/15 bg-[#060a15] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+        />
+
+        <div className="flex gap-2">
           <button
             type="button"
             onClick={toggleVoiceSearch}
             aria-pressed={listening}
             aria-label={listening ? "Stop voice search" : "Search by voice"}
-            title={listening ? "Stop listening" : "Bol kar search karein (Voice Search)"}
-            className={`absolute right-2 flex h-9 w-9 items-center justify-center rounded-lg border transition ${
+            title={listening ? "Stop listening" : "Voice Search"}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition ${
               listening
-                ? "animate-pulse border-rose-400 bg-rose-500/20 text-rose-200"
-                : "border-cyan-400/35 bg-cyan-500/10 text-cyan-200 hover:border-cyan-300 hover:bg-cyan-500/20"
+                ? "animate-pulse border-rose-400 bg-rose-500/20 text-rose-200 shadow-lg shadow-rose-500/25"
+                : "border-cyan-400/40 bg-gradient-to-b from-cyan-500/20 to-blue-600/10 text-cyan-200 shadow-lg shadow-cyan-500/10 hover:border-cyan-300 hover:from-cyan-400/30 hover:text-white"
             }`}
           >
-            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-none stroke-current" strokeWidth="2.2">
               <rect x="9" y="2" width="6" height="11" rx="3" />
               <path d="M5 10a7 7 0 0 0 14 0" />
               <line x1="12" y1="19" x2="12" y2="22" />
             </svg>
+            <span>{listening ? "Stop" : "Voice"}</span>
+          </button>
+
+          <button
+            type="submit"
+            className="flex-1 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-fuchsia-600/25 transition hover:brightness-110 sm:flex-none"
+          >
+            Search
           </button>
         </div>
-
-        <button
-          type="submit"
-          className="rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-fuchsia-600/25 transition hover:brightness-110"
-        >
-          Search
-        </button>
       </div>
 
       {voiceStatus ? (
-        <p role="status" className="mt-2 font-mono text-xs text-cyan-300">
+        <p role="status" className="mt-2.5 font-mono text-xs text-cyan-300">
           {voiceStatus}
         </p>
       ) : null}

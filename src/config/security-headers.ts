@@ -32,7 +32,7 @@ export function createSecurityHeaders(): SecurityHeader[] {
     {
       key: "Permissions-Policy",
       value:
-        "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "camera=(), microphone=(self), geolocation=(), payment=(), usb=()",
     },
     {
       key: "Cross-Origin-Opener-Policy",
