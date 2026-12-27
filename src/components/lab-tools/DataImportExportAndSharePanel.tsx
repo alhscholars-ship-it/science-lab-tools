@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   computeDataStats,
   parseTabularData,
@@ -8,7 +8,7 @@ import {
   toCsv,
   toLatexTable,
 } from "@/lib/data-export/formats";
-import { buildShareableLabUrl } from "@/lib/lab-share/url-state";
+import { buildShareableLabUrl, decodeLabState } from "@/lib/lab-share/url-state";
 
 const DEFAULT_DATA = "0.25\t1.01\n0.50\t2.02\n0.75\t3.04\n1.00\t4.02\n1.25\t5.05";
 
@@ -18,6 +18,21 @@ export function DataImportExportAndSharePanel() {
   const [yLabel, setYLabel] = useState("T² (s²)");
   const [rawData, setRawData] = useState(DEFAULT_DATA);
   const [statusMsg, setStatusMsg] = useState("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const token = new URLSearchParams(window.location.search).get("labState");
+    if (!token) return;
+    const decoded = decodeLabState(token);
+    if (!decoded) return;
+    queueMicrotask(() => {
+      setTitle(decoded.title);
+      setXLabel(decoded.xLabel);
+      setYLabel(decoded.yLabel);
+      setRawData(decoded.rawData);
+      setStatusMsg("Shared lab report loaded from URL.");
+    });
+  }, []);
 
   const points = useMemo(() => parseTabularData(rawData), [rawData]);
   const stats = useMemo(() => computeDataStats(points), [points]);

@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import ExperimentLabSuite from "@/components/lab-suite/ExperimentLabSuite";
-import { VirtualLabSimulators } from "@/components/simulations/VirtualLabSimulators";
-import { WorksheetGenerator } from "@/components/worksheets/WorksheetGenerator";
-import { DataImportExportAndSharePanel } from "@/components/lab-tools/DataImportExportAndSharePanel";
-import { EmbedCodeGenerator } from "@/components/embeds/EmbedCodeGenerator";
+import { ExperimentLabTabs } from "@/components/lab-tools/ExperimentLabTabs";
 
 export const metadata: Metadata = {
   title: "Experiment Lab & Virtual Simulators",
   description:
-    "Run interactive physics and chemistry virtual lab simulators (pendulum, projectile motion, acid-base titration, Ohm's law circuits), record data tables, and export printable PDF lab sheets.",
+    "Run interactive physics and chemistry virtual lab simulators (pendulum, projectile motion, acid-base titration, Ohm's law circuits), generate A4 classroom worksheets, export APA 7/LaTeX/CSV data, and embed widgets.",
   alternates: {
     canonical: "https://sciencecalchub.com/experiment-lab",
   },
@@ -35,8 +31,8 @@ export default function ExperimentLabPage() {
       <header className="page-header">
         <h1>Experiment Lab &amp; Virtual Simulators</h1>
         <p>
-          Explore interactive HTML5 simulations, design controlled experiments,
-          organize measurement tables, and export clean laboratory sheets.
+          Explore interactive HTML5 simulations, generate branded A4 worksheets,
+          analyze &amp; export lab data, or embed widgets into your course.
         </p>
         <nav aria-label="Related science tools">
           <Link href="/calculators">Science Calculators</Link>
@@ -44,19 +40,7 @@ export default function ExperimentLabPage() {
           <Link href="/lab-reports">Lab Report Guides</Link>
         </nav>
       </header>
-      <div className="mb-8">
-        <VirtualLabSimulators />
-      </div>
-      <div className="mb-8">
-        <WorksheetGenerator />
-      </div>
-      <div className="mb-8">
-        <DataImportExportAndSharePanel />
-      </div>
-      <div className="mb-8">
-        <EmbedCodeGenerator />
-      </div>
-      <ExperimentLabSuite />
+      <ExperimentLabTabs />
     </>
   );
 }

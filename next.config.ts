@@ -3,6 +3,18 @@ import type { NextConfig } from "next";
 import { createAllCanonicalHostRedirects } from "./src/config/canonical-host";
 import { createSecurityHeaders } from "./src/config/security-headers";
 
+const baseHeaders = createSecurityHeaders();
+const embedHeaders = baseHeaders
+  .filter((h) => h.key !== "X-Frame-Options")
+  .map((h) =>
+    h.key === "Content-Security-Policy"
+      ? {
+          ...h,
+          value: h.value.replace(/frame-ancestors\s+[^;]+/i, "frame-ancestors *"),
+        }
+      : h,
+  );
+
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
@@ -21,8 +33,12 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/embed/:path*",
+        headers: embedHeaders,
+      },
+      {
         source: "/(.*)",
-        headers: createSecurityHeaders(),
+        headers: baseHeaders,
       },
     ];
   },

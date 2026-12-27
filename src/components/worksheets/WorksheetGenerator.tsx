@@ -24,6 +24,7 @@ export function WorksheetGenerator() {
   const [count, setCount] = useState(5);
   const [seed, setSeed] = useState(101);
   const [showKey, setShowKey] = useState(false);
+  const [schoolName, setSchoolName] = useState("");
 
   const sheet = useMemo(
     () => generateWorksheet(topic, difficulty, count, seed),
@@ -47,14 +48,14 @@ export function WorksheetGenerator() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => openPrintWindow(buildPrintableWorksheetHtml(sheet, "student"))}
+            onClick={() => openPrintWindow(buildPrintableWorksheetHtml(sheet, "student", schoolName))}
             className="rounded-lg bg-sky-700 px-3.5 py-2 text-sm font-medium text-white hover:bg-sky-800"
           >
             Print Student A4 PDF
           </button>
           <button
             type="button"
-            onClick={() => openPrintWindow(buildPrintableWorksheetHtml(sheet, "teacher"))}
+            onClick={() => openPrintWindow(buildPrintableWorksheetHtml(sheet, "teacher", schoolName))}
             className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
           >
             Print Teacher Key
@@ -62,6 +63,18 @@ export function WorksheetGenerator() {
         </div>
       </div>
 
+      <div className="mt-4">
+        <label className="block text-sm">
+          <span className="font-medium text-slate-700">School / Academy Name (optional, printed on A4 header)</span>
+          <input
+            type="text"
+            value={schoolName}
+            onChange={(e) => setSchoolName(e.target.value)}
+            placeholder="e.g., Al Haram Scholars (R), Pindi Bhattian"
+            className="mt-1 w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
+          />
+        </label>
+      </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-4">
         <label className="block text-sm">
           <span className="font-medium text-slate-700">Topic</span>

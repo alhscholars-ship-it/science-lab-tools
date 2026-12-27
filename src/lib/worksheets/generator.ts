@@ -147,6 +147,7 @@ export function generateWorksheet(
 export function buildPrintableWorksheetHtml(
   sheet: GeneratedWorksheet,
   mode: "student" | "teacher",
+  schoolName?: string,
 ): string {
   const heading =
     mode === "student"
@@ -185,6 +186,7 @@ export function buildPrintableWorksheetHtml(
 </head>
 <body>
   <header>
+    ${schoolName?.trim() ? `<div style="font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#0369a1;margin-bottom:4px;">${escapeHtml(schoolName.trim())}</div>` : ""}
     <h1 style="margin:0;font-size:20px;">${escapeHtml(heading)}</h1>
     <div class="meta">Difficulty: ${escapeHtml(sheet.difficulty.toUpperCase())} · Date: ${escapeHtml(sheet.generatedAtIso)} · sciencecalchub.com</div>
     ${mode === "student" ? `<div class="meta" style="margin-top:6px;">Name: _______________________ &nbsp;&nbsp; Roll / ID: _____________ &nbsp;&nbsp; Score: _____ / ${sheet.questions.length}</div>` : ""}
