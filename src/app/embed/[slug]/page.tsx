@@ -32,7 +32,9 @@ export default async function EmbedCalculatorPage({ params }: EmbedPageProps) {
   }
 
   return (
-    <main className="mx-auto max-w-2xl p-4">
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: "Embed Calculator" }) }} />
+      <main className="mx-auto max-w-2xl p-4">
       <div className="rounded-xl border border-slate-200 bg-white p-5">
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
@@ -66,5 +68,6 @@ export default async function EmbedCalculatorPage({ params }: EmbedPageProps) {
         </footer>
       </div>
     </main>
+      </>
   );
 }

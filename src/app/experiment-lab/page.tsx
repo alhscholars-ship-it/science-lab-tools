@@ -5,8 +5,7 @@ import { ExperimentLabTabs } from "@/components/lab-tools/ExperimentLabTabs";
 
 export const metadata: Metadata = {
   title: "Experiment Lab & Virtual Simulators",
-  description:
-    "Run interactive physics and chemistry virtual lab simulators (pendulum, projectile motion, acid-base titration, Ohm's law circuits), generate A4 classroom worksheets, export APA 7/LaTeX/CSV data, and embed widgets.",
+  description: "Run physics and chemistry virtual lab simulators, generate A4 worksheets, export CSV/LaTeX data, and embed widgets.",
   alternates: {
     canonical: "https://sciencecalchub.com/experiment-lab",
   },

@@ -1,3 +1,4 @@
+import vm from "node:vm";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -61,11 +62,20 @@ function parseManifest(manifestPath) {
   const source = fs.readFileSync(manifestPath, "utf8");
   const match = source.match(/=\s*(\{.*\});?\s*$/s);
 
-  if (!match) {
+  if (match) {
+    return JSON.parse(match[1]);
+  }
+
+  const sandbox = { globalThis: {} };
+  vm.runInNewContext(source, sandbox, { filename: manifestPath });
+  const manifests = sandbox.globalThis.__RSC_MANIFEST || {};
+  const firstKey = Object.keys(manifests)[0];
+
+  if (!firstKey || !manifests[firstKey]) {
     throw new Error(`Could not parse manifest: ${manifestPath}`);
   }
 
-  return JSON.parse(match[1]);
+  return manifests[firstKey];
 }
 
 function normalizeChunk(chunk) {

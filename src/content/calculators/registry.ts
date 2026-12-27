@@ -1972,7 +1972,23 @@ export const calculators: readonly CalculatorDefinition[] = [
       "heat energy transfer calculator",
       "calorimetry q mc delta t calculator",
     ],
+  },  {
+    slug: "scientific-calculator",
+    name: "Scientific Calculator",
+    shortDescription:
+      "Free online scientific calculator with DEG/RAD, trig, log, powers, factorials, memory, and SCI notation.",
+    category: "Physics",
+    href: "/calculators/scientific-calculator",
+    keywords: [
+      "scientific calculator",
+      "calculator scientific online",
+      "fx-570 calculator",
+      "classwiz calculator",
+      "deg rad calculator",
+      "scientific notation calculator",
+    ],
   },
+
   {
     slug: "scientific-notation-calculator",
     name: "Scientific Notation Calculator",
