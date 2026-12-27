@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { createBreadcrumbSchema, serializeJsonLd } from "@/lib/seo/schema";
 import { searchSite, siteSearchIndex } from "@/lib/search/site-search";
+import { VoiceSearchForm } from "@/components/search/voice-search-form";
+import { StarFeedbackWidget } from "@/components/search/star-feedback-widget";
 
 const pageTitle = "Search Science Lab Tools";
 const pageDescription = "Search science calculators, laboratory report guides, scientific-method resources, and printable classroom templates.";
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
   alternates: { canonical: "/search" },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const breadcrumbSchema = createBreadcrumbSchema({ pageName: pageTitle, pagePath: "/search", parentName: "Science Resources", parentPath: "/" });
@@ -62,21 +64,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       </section>
 
       <section className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6">
-        <form className="rounded-2xl border border-cyan-400/25 bg-[#0b1124]/95 p-5 shadow-xl shadow-black/50 sm:p-6" action="/search" method="get" role="search">
-          <label htmlFor="site-search-query" className="block font-mono text-xs font-bold tracking-wider text-cyan-300 uppercase">
-            What do you need help with?
-          </label>
-          <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-            <input id="site-search-query" name="q" type="search" defaultValue={query} placeholder="Try molarity, hypothesis, graphing, or percent error" maxLength={100} autoFocus className="flex-1 rounded-xl border border-white/15 bg-[#060a15] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20" />
-            <button type="submit" className="rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-fuchsia-600/25 transition hover:brightness-110">Search</button>
-          </div>
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
-            <span className="font-mono text-[11px] text-slate-400">Quick queries:</span>
-            {QUICK_QUERIES.map((term) => (
-              <Link key={term} href={`/search?q=${encodeURIComponent(term)}`} className="rounded-lg border border-white/10 bg-[#060a15] px-3 py-1 font-mono text-xs font-semibold text-cyan-200 transition hover:border-cyan-400/50 hover:bg-cyan-400/10">{term}</Link>
-            ))}
-          </div>
-        </form>
+        <VoiceSearchForm initialQuery={query} quickQueries={QUICK_QUERIES} />
 
         {query ? (
           <section aria-labelledby="search-results-heading" className="space-y-5">
@@ -128,6 +116,8 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             </div>
           </section>
         )}
+
+        <StarFeedbackWidget pageUrl="https://sciencecalchub.com/search" totalTools={siteSearchIndex.length} />
       </section>
     </main>
   );
