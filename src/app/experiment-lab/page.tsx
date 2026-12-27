@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import ExperimentLabSuite from "@/components/lab-suite/ExperimentLabSuite";
+import { VirtualLabSimulators } from "@/components/simulations/VirtualLabSimulators";
+import { WorksheetGenerator } from "@/components/worksheets/WorksheetGenerator";
+import { DataImportExportAndSharePanel } from "@/components/lab-tools/DataImportExportAndSharePanel";
+import { EmbedCodeGenerator } from "@/components/embeds/EmbedCodeGenerator";
 
 export const metadata: Metadata = {
-  title: "Experiment Lab & PDF Builder",
+  title: "Experiment Lab & Virtual Simulators",
   description:
-    "Plan science experiments, record structured laboratory data tables, and generate printable PDF lab sheets with Science Lab Tools.",
+    "Run interactive physics and chemistry virtual lab simulators (pendulum, projectile motion, acid-base titration, Ohm's law circuits), record data tables, and export printable PDF lab sheets.",
   alternates: {
     canonical: "https://sciencecalchub.com/experiment-lab",
   },
@@ -15,7 +19,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Experiment Lab & PDF Sheet Builder",
+  name: "Experiment Lab & Virtual Lab Simulators",
   url: "https://sciencecalchub.com/experiment-lab",
   applicationCategory: "EducationalApplication",
   operatingSystem: "Any",
@@ -29,10 +33,10 @@ export default function ExperimentLabPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <header className="page-header">
-        <h1>Experiment Lab &amp; Printable PDF Sheet Builder</h1>
+        <h1>Experiment Lab &amp; Virtual Simulators</h1>
         <p>
-          Design controlled experiments, organize measurement tables, and export
-          clean laboratory sheets.
+          Explore interactive HTML5 simulations, design controlled experiments,
+          organize measurement tables, and export clean laboratory sheets.
         </p>
         <nav aria-label="Related science tools">
           <Link href="/calculators">Science Calculators</Link>
@@ -40,6 +44,18 @@ export default function ExperimentLabPage() {
           <Link href="/lab-reports">Lab Report Guides</Link>
         </nav>
       </header>
+      <div className="mb-8">
+        <VirtualLabSimulators />
+      </div>
+      <div className="mb-8">
+        <WorksheetGenerator />
+      </div>
+      <div className="mb-8">
+        <DataImportExportAndSharePanel />
+      </div>
+      <div className="mb-8">
+        <EmbedCodeGenerator />
+      </div>
       <ExperimentLabSuite />
     </>
   );
