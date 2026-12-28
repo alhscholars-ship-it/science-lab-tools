@@ -66,7 +66,7 @@ export function AdvanceToolGate({
   }
 
   const badgeText =
-    snapshot?.plan === 'owner'
+    Boolean((snapshot as { isOwner?: boolean; plan?: string } | null)?.isOwner || String(snapshot?.plan) === "owner")
       ? 'Owner Free Access'
       : snapshot?.access === 'subscribed'
         ? `Active: ${snapshot.plan}`
