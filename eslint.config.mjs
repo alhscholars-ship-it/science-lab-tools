@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "deploy/**",
     "next-env.d.ts",
     "android-advance/**",
+    "src/prisma/contract.d.ts",
+    "src/prisma/contract.json",
   ]),
 ]);
 

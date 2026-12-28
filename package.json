@@ -17,12 +17,23 @@
     "check:a11y": "node scripts/check-accessibility.mjs",
     "seo:audit": "node scripts/seo/audit-pages.mjs",
     "seo:audit:live": "node scripts/seo/audit-live-site.mjs",
-    "deploy": "bash scripts/deploy.sh"
+    "deploy": "bash scripts/deploy.sh",
+    "contract:emit": "prisma contract emit"
   },
   "dependencies": {
+    "@prisma/client": "^7.10.1",
+    "@prisma/orm-family-sql": "^8.0.1",
+    "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-postgres": "^8.0.1",
+    "@prisma/orm-target-postgres": "^8.0.1",
+    "@prisma/orm-toolchain": "^8.0.1",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
     "next": "16.5.3",
+    "pg": "^8.23.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "temporal-polyfill": "^1.0.9"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",
@@ -36,6 +47,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.9",
     "playwright-core": "^1.61.1",
+    "prisma": "^8.0.1",
     "tailwindcss": "4.3.1",
     "typescript": "5.9.3",
     "vitest": "^4.1.9"

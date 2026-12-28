@@ -55,3 +55,6 @@ science-lab-tools-hostinger.zip
 # Generated SEO audit reports
 reports/
 .local-data/
+node_modules/
+dist/
+.env

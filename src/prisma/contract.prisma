@@ -1,0 +1,62 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+id                   String       @id @onCreate(uuid())
+email                String       @unique
+name                 String
+role                 String       @default("user")
+plan                 String       @default("free")
+billingCycle         String       @default("monthly")
+isActiveSubscription Boolean      @default(false)
+periodStart          DateTime?
+periodEnd            DateTime?
+createdAt            DateTime     @onCreate(now())
+updatedAt            DateTime     @onCreate(now()) @onUpdate(now())
+trialUsages          TrialUsage[]
+payments             Payment[]
+}
+
+model TrialUsage {
+id         String   @id @onCreate(uuid())
+userId     String
+toolSlug   String
+usedCount  Int      @default(0)
+maxAllowed Int      @default(3)
+updatedAt  DateTime @onCreate(now()) @onUpdate(now())
+user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+@@unique([userId, toolSlug])
+}
+
+model Payment {
+id             String    @id @onCreate(uuid())
+userId         String?
+userEmail      String
+provider       String
+planRequested  String
+billingCycle   String
+amountPkr      Int?
+amountUsdCents Int?
+referenceId    String    @unique
+proofUrl       String?
+status         String    @default("pending")
+adminNote      String?
+reviewedBy     String?
+reviewedAt     DateTime?
+createdAt      DateTime  @onCreate(now())
+user           User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+id         String   @id @onCreate(uuid())
+actorEmail String
+action     String
+targetId   String?
+metadata   Json?
+createdAt  DateTime @onCreate(now())
+}
