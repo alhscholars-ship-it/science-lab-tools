@@ -2,6 +2,7 @@ import { calculators } from "@/content/calculators/registry";
 import type { Metadata } from "next";
 import Link from "next/link";
 import FlagshipHomeClient from "@/components/FlagshipHomeClient";
+import AdvanceToolsSection from "@/components/home/AdvanceToolsSection";
 import { BIOLOGY_CATEGORIES } from "@/content/biology/categories";
 import { BIOLOGY_CALCULATOR_COUNT } from "@/content/biology/calculators";
 import { BIOLOGY_ARTICLE_COUNT } from "@/content/articles/biology/registry";
@@ -47,6 +48,8 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <FlagshipHomeClient totalCalculators={totalTools} />
+
+      <AdvanceToolsSection coreCalculatorCount={calculators.length} biologyCalculatorCount={BIOLOGY_CALCULATOR_COUNT} />
 
       <section
         id="biology-os"
