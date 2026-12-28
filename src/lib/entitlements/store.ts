@@ -1,3 +1,22 @@
+// EROFS_SAFE_STORE
+import os from 'node:os';
+
+const MEMORY_STORE_KEY = '__science_lab_entitlements_memory__';
+function getMemoryStore(): string | null {
+  const g = globalThis as Record<string, unknown>;
+  return typeof g[MEMORY_STORE_KEY] === 'string' ? (g[MEMORY_STORE_KEY] as string) : null;
+}
+function setMemoryStore(raw: string): void {
+  const g = globalThis as Record<string, unknown>;
+  g[MEMORY_STORE_KEY] = raw;
+}
+function resolveEntitlementsFile(): string {
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return path.join(os.tmpdir(), 'science-lab-tools', 'entitlements.json');
+  }
+  return resolveEntitlementsFile();
+}
+
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -67,7 +86,7 @@ export interface EntitlementsDatabase {
   auditLogs: AuditLogEntry[];
 }
 
-const DATA_FILE = path.join(process.cwd(), '.local-data', 'entitlements.json');
+const DATA_FILE = resolveEntitlementsFile();
 
 const DEFAULT_DB: EntitlementsDatabase = {
   users: [],
