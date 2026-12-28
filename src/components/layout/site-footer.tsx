@@ -58,7 +58,7 @@ export function SiteFooter() {
         <a href="/physics/class-9">Class 9 Physics</a>
         <a href="/physics/class-10">Class 10 Physics</a>
         <a href="/physics/class-11">Class 11 Physics</a>
-        <a href="/embed/scientific-calculator">Embed Scientific Calculator</a>
+        <Link href="/embed/scientific-calculator">Embed Scientific Calculator</Link>
       </div>
 </footer>
   );

@@ -102,4 +102,5 @@ export const sitemapRoutes: readonly SitemapRoute[] = [
   { path: "/physics/class-9", changeFrequency: "weekly", priority: 0.85 },
   { path: "/physics/class-10", changeFrequency: "weekly", priority: 0.85 },
   { path: "/physics/class-11", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/advance-labs", changeFrequency: "weekly", priority: 0.7 },
 ];
