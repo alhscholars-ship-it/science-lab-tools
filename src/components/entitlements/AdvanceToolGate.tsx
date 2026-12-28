@@ -26,9 +26,12 @@ export function AdvanceToolGate({
     setLoading(true);
     setError(null);
     try {
-      const targetEmail = signedInEmail ?? email.trim().toLowerCase();
+      const targetEmail = (signedInEmail ?? email).trim().toLowerCase();
       if (!targetEmail) {
-        throw new Error('Advance tool ke liye Gmail address enter karein.');
+        throw new Error('Trial ya Paid access ke liye apna @gmail.com address enter karein.');
+      }
+      if (!targetEmail.endsWith('@gmail.com')) {
+        throw new Error('Sirf @gmail.com address allowed hai.');
       }
 
       const res = await fetch('/api/entitlements/check', {
@@ -42,7 +45,7 @@ export function AdvanceToolGate({
         }),
       });
 
-      const data = (await res.json()) as EntitlementSnapshot & { error?: string };
+      const data = (await res.json()) as EntitlementSnapshot & { error?: string; isOwner?: boolean };
       if (!res.ok && res.status !== 402) {
         throw new Error(data.error || 'Entitlement check failed');
       }
@@ -50,7 +53,7 @@ export function AdvanceToolGate({
       setSignedInEmail(targetEmail);
       setSnapshot(data);
 
-      if (data.access === 'subscribed' || data.access === 'trial_allowed') {
+      if (data.access === 'subscribed' || data.access === 'trial_allowed' || data.isOwner) {
         setUnlockedForRun(true);
       } else {
         setUnlockedForRun(false);
@@ -62,22 +65,25 @@ export function AdvanceToolGate({
     }
   }
 
+  const badgeText =
+    snapshot?.plan === 'owner'
+      ? 'Owner Free Access'
+      : snapshot?.access === 'subscribed'
+        ? `Active: ${snapshot.plan}`
+        : `Trials Left: ${snapshot?.remainingTrials ?? 3}/3`;
+
   return (
-    <div className="space-y-4 rounded-xl border p-5">
+    <div className="space-y-4 rounded-2xl border border-cyan-400/30 bg-slate-900/85 p-5 text-slate-100 shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">{toolTitle} (Advance Tool)</h2>
-          <p className="text-xs text-gray-600">
-            Gmail login required · Har advance tool mein 3 free trials · Phir Student/Teacher Pro.
+          <h2 className="text-lg font-semibold text-white">{toolTitle} (Advance Tool)</h2>
+          <p className="text-xs text-slate-300">
+            Gmail zaroori hai · 3 free trials (baghair form) · Phir Paid upgrade form.
           </p>
         </div>
-        {snapshot && (
-          <span className="rounded-full border px-3 py-1 text-xs font-medium">
-            {snapshot.access === 'subscribed'
-              ? `Active: ${snapshot.plan}`
-              : `Trials Left: ${snapshot.remainingTrials}/3`}
-          </span>
-        )}
+        <span className="rounded-full border border-cyan-400/40 bg-slate-950/70 px-3 py-1 text-xs font-semibold text-cyan-200">
+          {badgeText}
+        </span>
       </div>
 
       {!signedInEmail ? (
@@ -87,28 +93,30 @@ export function AdvanceToolGate({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="apna@gmail.com"
-            className="min-w-[220px] flex-1 rounded-lg border px-3 py-2 text-sm"
+            className="min-w-[220px] flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder:text-slate-400"
           />
           <button
             type="button"
             disabled={loading}
             onClick={() => void checkOrConsume(false)}
-            className="rounded-lg bg-black px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+            className="rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-50"
           >
-            {loading ? 'Checking...' : 'Continue with Gmail'}
+            {loading ? 'Checking...' : 'Verify Gmail & Start Trial'}
           </button>
         </div>
       ) : (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-gray-50 px-3 py-2 text-xs">
-          <span>Signed in: <strong>{signedInEmail}</strong></span>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-xs text-slate-200">
+          <span>
+            Verified Gmail: <strong className="text-white">{signedInEmail}</strong>
+          </span>
           <div className="flex gap-2">
             <button
               type="button"
               disabled={loading}
               onClick={() => void checkOrConsume(true)}
-              className="rounded bg-black px-3 py-1.5 text-white disabled:opacity-50"
+              className="rounded bg-cyan-600 px-3 py-1.5 font-semibold text-white hover:bg-cyan-500 disabled:opacity-50"
             >
-              {loading ? 'Running...' : 'Use 1 Trial / Run Tool'}
+              {loading ? 'Running...' : 'Run Tool (Consume 1 Trial)'}
             </button>
             <button
               type="button"
@@ -117,7 +125,7 @@ export function AdvanceToolGate({
                 setSnapshot(null);
                 setUnlockedForRun(false);
               }}
-              className="rounded border px-2.5 py-1.5"
+              className="rounded border border-slate-600 px-2.5 py-1.5 text-slate-200 hover:bg-slate-800"
             >
               Switch Gmail
             </button>
@@ -125,19 +133,19 @@ export function AdvanceToolGate({
         </div>
       )}
 
-      {error && <p className="text-sm font-medium text-red-600">{error}</p>}
+      {error && <p className="text-sm font-medium text-rose-400">{error}</p>}
 
       {snapshot?.access === 'upgrade_required' && (
-        <div className="rounded-lg border border-amber-400 bg-amber-50 p-4 text-sm">
-          <p className="font-semibold">3 Free Trials Complete</p>
-          <p className="mt-1 text-gray-700">
-            Unlimited access ke liye Student Pro ($2.99/mo) ya Teacher Pro ($7.99/mo) activate karein.
+        <div className="rounded-lg border border-amber-400/60 bg-amber-950/60 p-4 text-sm text-amber-100">
+          <p className="font-semibold text-amber-200">3 Free Trials Complete</p>
+          <p className="mt-1 text-slate-200">
+            Unlimited access ke liye Paid upgrade form open karein (Student Pro $2.99/mo / Teacher Pro $7.99/mo).
           </p>
           <Link
             href="/checkout/pk"
-            className="mt-3 inline-block rounded-lg bg-black px-4 py-2 text-xs font-medium text-white"
+            className="mt-3 inline-block rounded-lg bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-300"
           >
-            Upgrade via JazzCash / Easypaisa / Meezan
+            Open Paid Upgrade Form
           </Link>
         </div>
       )}

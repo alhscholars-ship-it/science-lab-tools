@@ -1,9 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isOwnerEmail } from '@/lib/entitlements/admin-auth';
 import {
   consumeAdvanceToolTrial,
   getEntitlementSnapshot,
   upsertGoogleUser,
 } from '@/lib/entitlements/store';
+
+function isValidGmail(email: string): boolean {
+  return /^[a-z0-9._%+-]+@gmail\.com$/i.test(email.trim());
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -23,6 +28,25 @@ export async function POST(req: NextRequest) {
     const email = body.email?.trim().toLowerCase() || null;
     const isAdvanceTool = Boolean(body.isAdvanceTool);
 
+    if (isAdvanceTool && email && !isValidGmail(email) && !isOwnerEmail(email)) {
+      return NextResponse.json(
+        { error: 'Valid @gmail.com address is required for Trial and Paid access' },
+        { status: 400 }
+      );
+    }
+
+    if (email && isOwnerEmail(email)) {
+      return NextResponse.json({
+        access: 'granted',
+        plan: 'owner',
+        trialsRemaining: 999,
+        trialsUsed: 0,
+        isOwner: true,
+        email,
+        toolSlug,
+      });
+    }
+
     if (email && isAdvanceTool) {
       await upsertGoogleUser({ email, name: body.name });
     }
@@ -30,7 +54,7 @@ export async function POST(req: NextRequest) {
     if (body.consume && isAdvanceTool) {
       if (!email) {
         return NextResponse.json(
-          { error: 'Google login required to use advance tools' },
+          { error: 'Gmail verification required to use advance tools' },
           { status: 401 }
         );
       }

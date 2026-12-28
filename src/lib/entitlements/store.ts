@@ -1,4 +1,6 @@
 // EROFS_SAFE_STORE
+import { Pool } from 'pg';
+
 import os from 'node:os';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -111,17 +113,26 @@ return false;
 return new Date(user.periodEnd).getTime() > Date.now();
 }
 
-type DbClient = typeof db & {
-query?: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>;
-};
+let _pgPool: Pool | undefined;
+
+function getPgPool(): Pool {
+  if (_pgPool) return _pgPool;
+  const url = process.env.DATABASE_URL?.trim();
+  if (!url) {
+    throw new Error('DATABASE_URL is not configured');
+  }
+  _pgPool = new Pool({
+    connectionString: url,
+    ssl: url.includes('localhost') ? undefined : { rejectUnauthorized: false },
+    max: 3,
+  });
+  return _pgPool;
+}
 
 async function queryPg(sql: string, params: unknown[] = []): Promise<Record<string, unknown>[]> {
-const client = db as DbClient;
-if (typeof client.query === 'function') {
-const res = await client.query(sql, params);
-return res.rows ?? [];
-}
-throw new Error('Prisma 8 db client does not expose raw query(); adapt calls to your db runtime API.');
+  const pool = getPgPool();
+  const res = await pool.query<Record<string, unknown>>(sql, params);
+  return res.rows ?? [];
 }
 
 function mapUserRow(row: Record<string, unknown>): StoredUser {
