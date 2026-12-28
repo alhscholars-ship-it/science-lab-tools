@@ -14,7 +14,7 @@ function resolveEntitlementsFile(): string {
   if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
     return path.join(os.tmpdir(), 'science-lab-tools', 'entitlements.json');
   }
-  return resolveEntitlementsFile();
+  return path.join(process.cwd(), '.local-data', 'entitlements.json');
 }
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
