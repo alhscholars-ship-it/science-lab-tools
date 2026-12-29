@@ -77,6 +77,21 @@ function formatResult(val: number, sciMode: boolean): string {
   return Number(val.toPrecision(12)).toString();
 }
 
+function normalizeScientificExpression(raw: string, lastAns: number): string {
+  let expr = raw
+    .replace(/÷/g, "/")
+    .replace(/×/g, "*")
+    .replace(/[−–—]/g, "-")
+    .replace(/\^/g, "**")
+    .replace(/\bANS\b/gi, `(${lastAns})`)
+    .replace(/π/g, "(Math.PI)")
+    .replace(/\be\b/g, "(Math.E)")
+    .replace(/√\s*\(/g, "Math.sqrt(")
+    .replace(/(\d+(?:\.\d+)?)!/g, "fact($1)");
+  expr = expr.replace(/(\d)(\()/g, "$1*($2").replace(/(\))(\d)/g, "$1*$2");
+  return expr.trim();
+}
+
 export default function ScientificCalculatorClient() {
   const [expression, setExpression] = useState("");
   const [display, setDisplay] = useState("0");
