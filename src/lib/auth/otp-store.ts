@@ -26,8 +26,8 @@ export async function issueOtp(email: string): Promise<{ expiresInSec: number; d
   const ttlMs = 10 * 60 * 1000;
   store.set(normalized, { email: normalized, codeHash, expiresAt: Date.now() + ttlMs, attempts: 0 });
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const fromEmail = process.env.OTP_FROM_EMAIL?.trim() || 'onboarding@resend.dev';
+  const apiKey = process.env.RESEND_API_KEY?.replace(/\s+/g, '') || '';
+  const fromEmail = (process.env.OTP_FROM_EMAIL || 'onboarding@resend.dev').trim();
 
   if (apiKey) {
     const res = await fetch('https://api.resend.com/emails', {
@@ -41,7 +41,8 @@ export async function issueOtp(email: string): Promise<{ expiresInSec: number; d
       }),
     });
     if (!res.ok) {
-      throw new Error('Failed to send OTP email via provider');
+      const details = await res.text().catch(() => '');
+      throw new Error(`Resend ${res.status}: ${details.slice(0, 180) || 'send failed'}`);
     }
     return { expiresInSec: 600 };
   }

@@ -127,9 +127,15 @@ export default function AdvanceLabsClientPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: clean }),
       });
-      const data = (await res.json()) as { error?: string; devCode?: string };
+      const raw = await res.text();
+      let data: { error?: string; devCode?: string } = {};
+      try {
+        data = JSON.parse(raw) as { error?: string; devCode?: string };
+      } catch {
+        data = { error: raw.slice(0, 160) || `HTTP ${res.status}` };
+      }
       if (!res.ok) {
-        setErrorMsg(data.error || 'OTP bhejne mein masla aaya.');
+        setErrorMsg(data.error || `OTP bhejne mein masla aaya (HTTP ${res.status}).`);
         return;
       }
       setOtpSent(true);
@@ -138,6 +144,8 @@ export default function AdvanceLabsClientPage() {
           ? `6-digit code bhej diya gaya (Dev Mode Code: ${data.devCode}).`
           : `6-digit code ${clean} par bhej diya gaya hai. Inbox/Spam check karein.`
       );
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Network error while sending OTP.');
     } finally {
       setBusy(false);
     }
