@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { listAdminOverview } from '@/lib/entitlements/store';
 import { isAuthorizedAdmin } from '@/lib/entitlements/admin-auth';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 
 export async function GET(req: NextRequest) {
   const auth = isAuthorizedAdmin(req);
-  if (!auth.ok) {
+  const cookieAuthed = await isAdminAuthenticated();
+  if (!auth.ok && !cookieAuthed) {
     return NextResponse.json({ error: 'Unauthorized admin access' }, { status: 403 });
   }
 
