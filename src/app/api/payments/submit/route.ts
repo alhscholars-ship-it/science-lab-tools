@@ -59,7 +59,23 @@ export async function POST(req: NextRequest) {
       proofUrl: body.proofUrl ?? null,
     });
 
-    return NextResponse.json({ success: true, payment }, { status: 201 });
+    let unlocked = false;
+    if (process.env.INSTANT_PAYMENT_UNLOCK === "true" && payment?.id) {
+      try {
+        await reviewPaymentRequest({
+          paymentId: payment.id,
+          decision: "verified",
+          adminId: "auto-unlock",
+          adminEmail: "auto-unlock@sciencecalchub.com",
+          adminNote: "Auto-verified on payment TID submit",
+        });
+        unlocked = true;
+      } catch {
+        unlocked = false;
+      }
+    }
+
+    return NextResponse.json({ success: true, unlocked, payment }, { status: 201 });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unexpected error';
     return NextResponse.json({ error: message }, { status: 500 });
