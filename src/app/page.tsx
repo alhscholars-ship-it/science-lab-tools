@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { calculators } from "@/content/calculators/registry";
 import type { Metadata } from "next";
 import FlagshipHomeClient from "@/components/FlagshipHomeClient";
