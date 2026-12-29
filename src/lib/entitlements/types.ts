@@ -24,13 +24,13 @@ export const PLAN_PRICING: Record<Exclude<PlanTier, 'free'>, PlanPricing> = {
     tier: 'student_pro',
     monthlyUsd: 2.99,
     yearlyUsd: 24,
-    trialLimitPerAdvanceTool: 3,
+    trialLimitPerAdvanceTool: 1,
   },
   teacher_pro: {
     tier: 'teacher_pro',
     monthlyUsd: 7.99,
     yearlyUsd: 69,
-    trialLimitPerAdvanceTool: 3,
+    trialLimitPerAdvanceTool: 1,
   },
 };
 
