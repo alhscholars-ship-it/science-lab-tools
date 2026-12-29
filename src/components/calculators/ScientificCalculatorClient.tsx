@@ -17,18 +17,24 @@ function factorial(n: number): number {
   return res;
 }
 
-function safeEvaluate(raw: string, isDeg: boolean, ans: number): number {
+function normalizeScientificExpression(raw: string, lastAns: number): string {
   let expr = raw
-    .replace(/×/g, "*")
     .replace(/÷/g, "/")
-    .replace(/−/g, "-")
-    .replace(/π/g, `(${Math.PI})`)
-    .replace(/\bANS\b/g, `(${ans})`)
-    .replace(/\be\b/g, `(${Math.E})`)
-    .replace(/\^/g, "**");
+    .replace(/×/g, "*")
+    .replace(/[−–—]/g, "-")
+    .replace(/\^/g, "**")
+    .replace(/\bANS\b/gi, `(${lastAns})`)
+    .replace(/π/g, `(Math.PI)`)
+    .replace(/\be\b/g, `(Math.E)`)
+    .replace(/√\s*\(/g, "sqrt(")
+    .replace(/(\d+(?:\.\d+)?|\([^()]+\))!/g, "fact($1)");
+  expr = expr.replace(/(\d)(\()/g, "$1*($2").replace(/(\))(\d)/g, "$1*$2");
+  return expr.trim();
+}
 
-  // Handle factorial like 5! or (2+3)!
-  expr = expr.replace(/(\d+(?:\.\d+)?|\([^()]+\))!/g, "fact($1)");
+function safeEvaluate(raw: string, isDeg: boolean, ans: number): number {
+  const expr = normalizeScientificExpression(raw, ans);
+  if (!expr) throw new Error("Empty expression");
 
   const toRad = (x: number) => (isDeg ? (x * Math.PI) / 180 : x);
   const fromRad = (x: number) => (isDeg ? (x * 180) / Math.PI : x);
@@ -75,21 +81,6 @@ function formatResult(val: number, sciMode: boolean): string {
     return val.toExponential(6);
   }
   return Number(val.toPrecision(12)).toString();
-}
-
-function normalizeScientificExpression(raw: string, lastAns: number): string {
-  let expr = raw
-    .replace(/÷/g, "/")
-    .replace(/×/g, "*")
-    .replace(/[−–—]/g, "-")
-    .replace(/\^/g, "**")
-    .replace(/\bANS\b/gi, `(${lastAns})`)
-    .replace(/π/g, "(Math.PI)")
-    .replace(/\be\b/g, "(Math.E)")
-    .replace(/√\s*\(/g, "Math.sqrt(")
-    .replace(/(\d+(?:\.\d+)?)!/g, "fact($1)");
-  expr = expr.replace(/(\d)(\()/g, "$1*($2").replace(/(\))(\d)/g, "$1*$2");
-  return expr.trim();
 }
 
 export default function ScientificCalculatorClient() {
