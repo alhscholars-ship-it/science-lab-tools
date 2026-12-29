@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { calculators } from "@/content/calculators/registry";
+import { BIOLOGY_CALCULATOR_COUNT } from "@/content/biology/calculators";
 import type { Metadata } from "next";
 import FlagshipHomeClient from "@/components/FlagshipHomeClient";
 
