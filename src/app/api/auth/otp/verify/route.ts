@@ -1,7 +1,7 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { isValidGmail, verifyOtp } from '@/lib/auth/otp-store';
 
-export async function POST(req: NextResponse) {
+export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => ({}))) as { email?: string; code?: string };
   const email = (body.email || '').trim().toLowerCase();
   const code = (body.code || '').trim();
