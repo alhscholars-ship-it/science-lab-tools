@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { submitPaymentRequest } from '@/lib/entitlements/store';
+import { submitPaymentRequest, reviewPaymentRequest } from '@/lib/entitlements/store';
 import type { BillingCycle, PaymentProvider, PlanTier } from '@/lib/entitlements/types';
 
 const ALLOWED_PROVIDERS: PaymentProvider[] = [

@@ -157,10 +157,10 @@ export default function AdminClientPage() {
     }
   }
 
-  const payments = overview.payments ?? [];
-  const users = overview.users ?? [];
-  const trialUsages = overview.trialUsages ?? [];
-  const auditLogs = overview.auditLogs ?? [];
+  const payments = useMemo(() => overview.payments ?? [], [overview.payments]);
+  const users = useMemo(() => overview.users ?? [], [overview.users]);
+  const trialUsages = useMemo(() => overview.trialUsages ?? [], [overview.trialUsages]);
+  const auditLogs = useMemo(() => overview.auditLogs ?? [], [overview.auditLogs]);
 
   const filteredPayments = useMemo(() => {
     const q = search.trim().toLowerCase();
